@@ -6,7 +6,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "salesforce-qa-studio",
     name: "Salesforce QA Studio",
-    clientOrBrand: "shahronit/SF-QA-WEB",
+    clientOrBrand: "Repo · SF-QA-WEB",
     category: "AI & QA Innovation",
     period: { start: "2024-01", end: "present" },
     coverLabel: "QA Studio",
@@ -32,7 +32,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "permission-set-intelligence",
     name: "Permission Set Intelligence",
-    clientOrBrand: "shahronit/salesforce-permission-intelligence",
+    clientOrBrand: "Repo · permission-intelligence",
     category: "AI & QA Innovation",
     period: { start: "2024-06", end: "present" },
     coverLabel: "SPI",
@@ -58,7 +58,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "api-testing-agent",
     name: "API Testing Agent",
-    clientOrBrand: "shahronit/API-SF-QA-Agent",
+    clientOrBrand: "Repo · API-SF-QA-Agent",
     category: "Test Automation",
     period: { start: "2024-08", end: "present" },
     coverLabel: "API QA",
@@ -84,7 +84,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "utam-ai-agent",
     name: "UTAM AI Agent",
-    clientOrBrand: "shahronit/UTAM-AI-Agent",
+    clientOrBrand: "Repo · UTAM-AI-Agent",
     category: "Test Automation",
     period: { start: "2024-03", end: "present" },
     coverLabel: "UTAM",
@@ -109,7 +109,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "data-layer-layerlens",
     name: "LayerLens",
-    clientOrBrand: "shahronit/data-layer-agent",
+    clientOrBrand: "Repo · data-layer-agent",
     category: "Test Automation",
     period: { start: "2024-05", end: "present" },
     coverLabel: "LayerLens",
@@ -134,7 +134,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "ai-accessibility-agent",
     name: "A11yAgent",
-    clientOrBrand: "shahronit/AI-Accessibility-Agent",
+    clientOrBrand: "Repo · AI-Accessibility-Agent",
     category: "AI & QA Innovation",
     period: { start: "2024-01", end: "present" },
     coverLabel: "A11y",
@@ -159,7 +159,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "ai-performance-agent",
     name: "AI Performance Agent",
-    clientOrBrand: "shahronit/AI-Performance-Agent",
+    clientOrBrand: "Repo · AI-Performance-Agent",
     category: "Test Automation",
     period: { start: "2024-02", end: "present" },
     coverLabel: "Perf",
@@ -184,7 +184,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "accessibility-voice-scanner",
     name: "Accessibility Voice Scanner",
-    clientOrBrand: "shahronit/Accessibility-Ai-Voice-Scanner",
+    clientOrBrand: "Repo · Accessibility-Ai-Voice-Scanner",
     category: "AI & QA Innovation",
     period: { start: "2024-01", end: "present" },
     coverLabel: "Voice A11y",
@@ -209,7 +209,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "coal-erp-web",
     name: "VK Trading ERP (Web)",
-    clientOrBrand: "shahronit/Coal-ERP-Web",
+    clientOrBrand: "Repo · Coal-ERP-Web",
     category: "Web & ERP",
     period: { start: "2023-06", end: "present" },
     coverLabel: "Coal ERP",
@@ -234,7 +234,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "magento-automation",
     name: "Magento Automation",
-    clientOrBrand: "shahronit/magento-automation",
+    clientOrBrand: "Repo · magento-automation",
     category: "E-commerce",
     period: { start: "2023-01", end: "present" },
     coverLabel: "Magento",

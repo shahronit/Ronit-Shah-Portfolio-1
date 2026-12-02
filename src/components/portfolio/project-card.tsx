@@ -21,7 +21,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
     <Wrapper {...wrapperProps}>
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-sm transition-shadow hover:shadow-xl">
-        <div className="relative aspect-[16/10] overflow-hidden bg-charcoal">
+        <div className="relative aspect-[16/10] min-h-[140px] overflow-hidden bg-charcoal">
           {project.coverImage ? (
             <Image
               src={project.coverImage}
@@ -33,35 +33,40 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-charcoal via-violet/90 to-charcoal" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
-          <div className="absolute inset-0 flex flex-col justify-between p-6 text-ivory">
-            {project.brandLogo ? (
-              <BrandLogo src={project.brandLogo} alt="" size="sm" />
-            ) : (
-              <span className="text-xs uppercase tracking-widest text-lime/90">{project.category}</span>
-            )}
-            <div className="flex items-end justify-between gap-2">
-              <span className="font-heading text-2xl font-semibold drop-shadow-sm">{project.coverLabel}</span>
-              <span className="text-xs uppercase tracking-widest text-ivory/80">{project.category}</span>
-            </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-charcoal/10" />
+          <div className="absolute inset-0 flex flex-col justify-end gap-3 p-4 sm:p-5">
+            <span className="w-fit max-w-full truncate rounded-full bg-black/35 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-lime backdrop-blur-sm sm:text-xs">
+              {project.category}
+            </span>
+            <p className="font-heading text-lg font-semibold leading-tight text-ivory drop-shadow-md sm:text-xl line-clamp-2">
+              {project.coverLabel}
+            </p>
           </div>
+          {project.brandLogo ? (
+            <div className="absolute left-4 top-4 sm:left-5 sm:top-5">
+              <BrandLogo src={project.brandLogo} alt="" size="sm" />
+            </div>
+          ) : null}
         </div>
-        <div className="flex flex-1 flex-col p-6">
-          <p className="text-xs font-medium uppercase tracking-wide text-violet">
+        <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+          <p
+            className="truncate text-xs font-medium uppercase tracking-wide text-violet"
+            title={project.clientOrBrand}
+          >
             {project.clientOrBrand}
           </p>
-          <h3 className="mt-2 font-heading text-xl font-semibold text-charcoal">
+          <h3 className="mt-2 font-heading text-lg font-semibold leading-snug text-charcoal sm:text-xl line-clamp-2">
             {project.name}
           </h3>
           <p className="mt-2 text-sm text-muted">{formatPeriod(project.period)}</p>
-          <p className="mt-3 flex-1 text-sm text-charcoal/80 line-clamp-3">
+          <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal/80 line-clamp-3">
             {project.objective}
           </p>
           <Link
             href={`/work/${project.slug}`}
             className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-violet hover:underline"
           >
-            View case study <ArrowUpRight className="size-4" />
+            View case study <ArrowUpRight className="size-4 shrink-0" />
           </Link>
         </div>
       </article>
