@@ -18,24 +18,12 @@ test("resume download link is present", async ({ page }) => {
   await expect(download).toHaveAttribute("href", /Ronit-Shah-Resume\.pdf/);
 });
 
-test("contact form validation", async ({ page }) => {
+test("contact inquiry tabs", async ({ page }) => {
   await page.goto("/contact");
-  await page.getByRole("button", { name: /Send message/i }).click();
-  const name = page.locator("#name");
-  await expect(name).toHaveJSProperty("validationMessage", "Please fill out this field.");
-});
-
-test("contact API unconfigured response", async ({ request }) => {
-  const res = await request.post("/api/contact", {
-    data: {
-      name: "Test User",
-      email: "test@example.com",
-      inquiryType: "General Inquiry",
-      message: "Hello from Playwright automated test.",
-      website: "",
-    },
-  });
-  expect([200, 503, 429]).toContain(res.status());
+  await expect(page.getByRole("tablist", { name: /Inquiry type/i })).toBeVisible();
+  await page.getByRole("tab", { name: "Automation" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText(/Playwright/i);
+  await expect(page.getByRole("link", { name: /Email Ronit/i })).toBeVisible();
 });
 
 test("case study shows GitHub panel", async ({ page }) => {

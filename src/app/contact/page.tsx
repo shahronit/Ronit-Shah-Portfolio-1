@@ -1,8 +1,9 @@
 import { profile } from "@/content/profile";
-import { ContactForm } from "@/components/contact/contact-form";
+import { ContactDetailsTabs } from "@/components/contact/contact-details-tabs";
 import { buildMetadata } from "@/lib/seo";
 import { PageShell3D } from "@/components/layout/page-shell-3d";
 import { Panel3D } from "@/components/3d/panel-3d";
+import Link from "next/link";
 
 export const metadata = buildMetadata({
   title: "Contact",
@@ -21,7 +22,8 @@ export default function ContactPage() {
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
         <Panel3D innerClassName="border-charcoal/10 bg-white p-8" tilt={4}>
-          <dl className="space-y-4 text-sm">
+          <h2 className="font-serif text-lg text-charcoal">Direct details</h2>
+          <dl className="mt-4 space-y-4 text-sm">
             <div>
               <dt className="font-medium text-charcoal">Email</dt>
               <dd>
@@ -51,14 +53,35 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="text-violet hover:underline"
                 >
-                  Profile
+                  linkedin.com/in/ronitshah20
                 </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-charcoal">GitHub</dt>
+              <dd>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-violet hover:underline"
+                >
+                  github.com/shahronit
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-charcoal">Resume</dt>
+              <dd>
+                <Link href={profile.resumePath} className="text-violet hover:underline">
+                  Download PDF
+                </Link>
               </dd>
             </div>
           </dl>
         </Panel3D>
         <Panel3D innerClassName="border-charcoal/10 bg-white p-8" tilt={5} depth="md">
-          <ContactForm />
+          <ContactDetailsTabs />
         </Panel3D>
       </div>
     </PageShell3D>

@@ -24,7 +24,7 @@ Open [http://localhost:3847](http://localhost:3847).
 
 ## Environment variables
 
-See README sections in prior docs: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
+Optional: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`. Contact is email/LinkedIn via the Contact page (no server-side form).
 
 ## Resume updates
 
