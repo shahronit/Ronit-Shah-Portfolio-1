@@ -24,7 +24,15 @@ Open [http://localhost:3847](http://localhost:3847).
 
 ## Environment variables
 
-Optional: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Set by Render (default 10000); local fallback `3847` |
+| `NEXT_PUBLIC_SITE_URL` | Production canonical URL (required on Render for SEO) |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional Google Analytics |
+
+## Production
+
+See [docs/DEPLOY.md](docs/DEPLOY.md). Quick path: apply **`render.yaml`** on [Render](https://render.com) from **Ronit-Shah-Portfolio-1** on GitHub.
 
 ## Publish to GitHub (`shahronit`)
 
