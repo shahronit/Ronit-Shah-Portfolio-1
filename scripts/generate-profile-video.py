@@ -72,6 +72,37 @@ def paste_logo(img: Image.Image, logo: Image.Image, x: int, y: int) -> None:
     img.paste(logo, (x, y), logo)
 
 
+def paste_logo_panel(
+    img: Image.Image,
+    d: ImageDraw.ImageDraw,
+    logo_path: Path,
+    card_x: int,
+    card_y: int,
+    card_h: int,
+    *,
+    panel_w: int = 280,
+    panel_h: int = 80,
+    logo_max_w: int = 248,
+    logo_max_h: int = 56,
+) -> int:
+    """Light logo tile on dark cards; returns x for body text."""
+    pad_x = card_x + 20
+    pad_y = card_y + (card_h - panel_h) // 2
+    d.rounded_rectangle(
+        [pad_x, pad_y, pad_x + panel_w, pad_y + panel_h],
+        radius=14,
+        fill=IVORY,
+        outline=(210, 208, 204),
+        width=1,
+    )
+    logo = load_logo(logo_path, logo_max_w, logo_max_h)
+    if logo:
+        lx = pad_x + (panel_w - logo.width) // 2
+        ly = pad_y + (panel_h - logo.height) // 2
+        paste_logo(img, logo, lx, ly)
+    return pad_x + panel_w + 36
+
+
 def draw_bullets(d: ImageDraw.ImageDraw, items: list[str], x: int, y: int, size: int = 28, gap: int = 42) -> int:
     for item in items:
         for line in textwrap.wrap(item, width=52):
@@ -133,6 +164,7 @@ def draw_experience() -> Image.Image:
             "role": "QA Consultant — Salesforce QA",
             "period": "Jun 2025 — Present",
             "line": "Multicloud Salesforce QA · Playwright · Jira",
+            "logo_max_w": 230,
         },
         {
             "logo": ROOT / "public/images/brands/tech-mahindra.png",
@@ -140,6 +172,7 @@ def draw_experience() -> Image.Image:
             "role": "Senior Test Engineer (QA Lead)",
             "period": "Jan 2022 — May 2025",
             "line": "Salesforce e-commerce · Team scaled 2 → 25+",
+            "logo_max_w": 220,
         },
         {
             "logo": ROOT / "public/images/brands/lodestone.png",
@@ -147,21 +180,31 @@ def draw_experience() -> Image.Image:
             "role": "QA Analyst",
             "period": "Oct 2020 — Jan 2022",
             "line": "BDD · SQL validation · E-commerce QA",
+            "logo_max_w": 248,
         },
     ]
-    y = 200
+    card_x = 56
+    card_w = W - 112
+    card_h = 198
+    gap = 16
+    y = 186
     for emp in employers:
-        d.rounded_rectangle([56, y, W - 56, y + 210], radius=18, fill=CARD, outline=(70, 70, 75))
-        max_logo_w = 280 if emp["logo"].name == "lodestone.png" else 200
-        logo = load_logo(emp["logo"], max_logo_w, 72)
-        if logo:
-            paste_logo(img, logo, 90, y + 56)
-        tx = 340
-        d.text((tx, y + 24), emp["org"], font=font(36, True), fill=LIME)
-        d.text((tx, y + 72), emp["role"], font=font(28), fill=IVORY)
-        d.text((tx, y + 112), emp["period"], font=font(26), fill=MUTED)
-        d.text((tx, y + 152), emp["line"], font=font(24), fill=VIOLET)
-        y += 230
+        d.rounded_rectangle([card_x, y, card_x + card_w, y + card_h], radius=18, fill=CARD, outline=(70, 70, 75))
+        tx = paste_logo_panel(
+            img,
+            d,
+            emp["logo"],
+            card_x,
+            y,
+            card_h,
+            logo_max_w=emp.get("logo_max_w", 248),
+            logo_max_h=52,
+        )
+        d.text((tx, y + 22), emp["org"], font=font(34, True), fill=LIME)
+        d.text((tx, y + 66), emp["role"], font=font(26), fill=IVORY)
+        d.text((tx, y + 102), emp["period"], font=font(24), fill=MUTED)
+        d.text((tx, y + 138), emp["line"], font=font(22), fill=VIOLET)
+        y += card_h + gap
     return img
 
 
