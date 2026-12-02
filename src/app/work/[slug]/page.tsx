@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { WorkCoverImage } from "@/components/portfolio/work-cover-image";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/content/projects";
 import { formatPeriod } from "@/lib/experience";
@@ -58,11 +58,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
         ) : null}
         <div className="relative mt-10 flex aspect-[16/9] items-end overflow-hidden rounded-2xl bg-charcoal text-ivory">
           {project.coverImage ? (
-            <Image
+            <WorkCoverImage
               src={project.coverImage}
-              alt=""
-              fill
-              className="object-cover"
+              variant="hero"
               sizes="(max-width: 768px) 100vw, 720px"
               priority
             />

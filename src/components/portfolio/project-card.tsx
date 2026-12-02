@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { WorkCoverImage } from "@/components/portfolio/work-cover-image";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { PortfolioProject } from "@/types";
@@ -23,13 +23,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-sm transition-shadow hover:shadow-xl">
         <div className="relative aspect-[16/10] min-h-[140px] overflow-hidden bg-charcoal">
           {project.coverImage ? (
-            <Image
-              src={project.coverImage}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-            />
+            <WorkCoverImage src={project.coverImage} variant="card" />
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-charcoal via-violet/90 to-charcoal" />
           )}
