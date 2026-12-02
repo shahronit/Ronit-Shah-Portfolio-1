@@ -11,7 +11,7 @@ Items missing from the resume that block richer case studies or galleries. **Do 
 | Test artifacts, dashboards, screenshots | Typographic covers only |
 | Credential verification URLs | Certifications listed without badge images |
 | Portfolio source on GitHub | Push this repo to `shahronit` if you want a “portfolio” card on case studies |
-| Official employer logo assets | Astound + Tech Mahindra from official sites (`docs/BRAND_ASSETS.md`); Lodestone site parked — placeholder wordmark |
+| Official employer logo assets | Astound + Tech Mahindra from official sites; Lodestone from LinkedIn (`docs/BRAND_ASSETS.md`) |
 | Selected work copy | Curated in `projects.ts` from application purpose (not raw README dumps) |
 | Quantified defect rates, pass rates, cycle times | Not stated on resume |
 

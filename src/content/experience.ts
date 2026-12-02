@@ -35,7 +35,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "lodestone",
-    brandLogo: "/images/brands/lodestone.svg",
+    brandLogo: "/images/brands/lodestone.png",
     organization: "Lodestone Software Services",
     role: "QA Analyst",
     period: { start: "2020-10", end: "2022-01" },

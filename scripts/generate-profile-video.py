@@ -142,7 +142,7 @@ def draw_experience() -> Image.Image:
             "line": "Salesforce e-commerce · Team scaled 2 → 25+",
         },
         {
-            "logo": ROOT / "public/images/brands/lodestone.svg",
+            "logo": ROOT / "public/images/brands/lodestone.png",
             "org": "Lodestone Software Services",
             "role": "QA Analyst",
             "period": "Oct 2020 — Jan 2022",

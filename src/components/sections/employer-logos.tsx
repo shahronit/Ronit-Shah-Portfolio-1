@@ -5,7 +5,12 @@ import { ScrollReveal } from "@/components/animations/scroll-reveal";
 const logos = [
   { src: "/images/brands/astound.svg", alt: "Astound Digital", width: 200, height: 40 },
   { src: "/images/brands/tech-mahindra.png", alt: "Tech Mahindra", width: 180, height: 50 },
-  { src: "/images/brands/lodestone.svg", alt: "Lodestone Software Services", width: 160, height: 40 },
+  {
+    src: "/images/brands/lodestone.png",
+    alt: "Lodestone, a Tech Mahindra company",
+    width: 48,
+    height: 48,
+  },
 ];
 
 export function EmployerLogosSection() {
