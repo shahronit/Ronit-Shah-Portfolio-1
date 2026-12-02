@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { PageEnter } from "@/components/animations/page-enter";
 import { buildMetadata, personJsonLd } from "@/lib/seo";
 import { profile } from "@/content/profile";
 import "./globals.css";
@@ -60,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader />
         <main id="main" className="flex-1">
-          {children}
+          <PageEnter>{children}</PageEnter>
         </main>
         <SiteFooter />
       </body>

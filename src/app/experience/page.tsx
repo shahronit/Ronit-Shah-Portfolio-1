@@ -47,13 +47,18 @@ export default function ExperiencePage() {
           </div>
         </Panel3D>
         <ol className="relative mt-12 space-y-8 border-l border-charcoal/15 pl-8">
-          {experience.map((entry) => (
+          {experience.map((entry, index) => (
             <li key={entry.id} className="relative">
               <span
                 className="absolute -left-[9px] top-1 size-4 rounded-full border-2 border-ivory bg-violet"
                 aria-hidden
               />
-              <Panel3D innerClassName="border-charcoal/10 bg-white p-6" tilt={5} depth="sm">
+              <Panel3D
+                innerClassName="border-charcoal/10 bg-white p-6"
+                tilt={5}
+                depth="sm"
+                revealDelay={index * 0.08}
+              >
                 <p className="text-xs font-medium uppercase tracking-wide text-violet">{entry.type}</p>
                 <h2 className="mt-1 font-heading text-xl font-semibold">{entry.role}</h2>
                 <div className="mt-2 flex flex-wrap items-center gap-3">

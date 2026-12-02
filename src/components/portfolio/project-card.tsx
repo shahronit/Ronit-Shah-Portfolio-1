@@ -10,7 +10,7 @@ import { Panel3D } from "@/components/3d/panel-3d";
 
 export function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
-    <Panel3D className="h-full" tilt={8} depth="sm">
+    <Panel3D className="h-full" tilt={8} depth="sm" reveal={false}>
       <article className="group flex h-full flex-col overflow-hidden bg-white">
         <div className="relative aspect-[16/10] min-h-[140px] overflow-hidden bg-charcoal">
           {project.coverImage ? (

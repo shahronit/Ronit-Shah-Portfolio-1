@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   type MouseEvent,
   type ReactNode,
@@ -9,14 +9,18 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/utils";
+import { easeOut } from "@/components/animations/motion-primitives";
 
 type Panel3DProps = {
   children: ReactNode;
   className?: string;
   innerClassName?: string;
-  /** Max tilt in degrees */
   tilt?: number;
   depth?: "sm" | "md" | "lg";
+  /** Scroll entrance delay (seconds) */
+  revealDelay?: number;
+  /** Disable scroll entrance */
+  reveal?: boolean;
 };
 
 const depthShadow = {
@@ -31,6 +35,8 @@ export function Panel3D({
   innerClassName,
   tilt = 10,
   depth = "md",
+  revealDelay = 0,
+  reveal = true,
 }: Panel3DProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -57,13 +63,8 @@ export function Panel3D({
     setTransform("perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)");
   }, []);
 
-  return (
-    <div
-      ref={ref}
-      className={cn("group/panel relative [transform-style:preserve-3d]", className)}
-      onMouseMove={onMove}
-      onMouseLeave={reset}
-    >
+  const surface = (
+    <>
       <div
         className={cn(
           "rounded-2xl border border-charcoal/10 bg-white transition-[transform,box-shadow] duration-300 ease-out will-change-transform group-hover/panel:shadow-[0_24px_64px_-24px_rgba(112,71,235,0.35)]",
@@ -76,8 +77,36 @@ export function Panel3D({
       </div>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-6 -bottom-3 h-8 rounded-[100%] bg-charcoal/20 blur-2xl opacity-0 transition-opacity duration-200 group-hover/panel:opacity-100"
+        className="pointer-events-none absolute inset-x-6 -bottom-3 h-8 rounded-[100%] bg-charcoal/20 blur-2xl opacity-0 transition-opacity duration-300 group-hover/panel:opacity-100"
       />
-    </div>
+    </>
+  );
+
+  if (reduce || !reveal) {
+    return (
+      <div
+        ref={ref}
+        className={cn("group/panel relative [transform-style:preserve-3d]", className)}
+        onMouseMove={onMove}
+        onMouseLeave={reset}
+      >
+        {surface}
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      className={cn("group/panel relative [transform-style:preserve-3d]", className)}
+      onMouseMove={onMove}
+      onMouseLeave={reset}
+      initial={{ opacity: 0, y: 26, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-40px 0px -30px 0px" }}
+      transition={{ duration: 0.52, delay: revealDelay, ease: easeOut }}
+    >
+      {surface}
+    </motion.div>
   );
 }

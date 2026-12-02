@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { impactMetrics, profile } from "@/content/profile";
@@ -7,6 +9,11 @@ import { Panel3D } from "@/components/3d/panel-3d";
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import {
+  MotionFadeUp,
+  MotionStagger,
+  MotionStaggerItem,
+} from "@/components/animations/motion-primitives";
 
 export function HomeSpotlight() {
   const tenure = calculateQaTenure();
@@ -27,7 +34,7 @@ export function HomeSpotlight() {
   return (
     <section className="border-t border-charcoal/10 bg-ivory px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <MotionFadeUp className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
               Essentials at a glance
@@ -43,36 +50,44 @@ export function HomeSpotlight() {
           >
             Download resume
           </a>
-        </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-          {metricHighlights.map((m) => (
-            <li key={m.label}>
-              <Panel3D innerClassName="border-charcoal/10 bg-white p-6" tilt={5} depth="sm">
+        </MotionFadeUp>
+        <MotionStagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-3" stagger={0.08}>
+          {metricHighlights.map((m, i) => (
+            <MotionStaggerItem as="li" key={m.label}>
+              <Panel3D
+                innerClassName="border-charcoal/10 bg-white p-6"
+                tilt={5}
+                depth="sm"
+                reveal={false}
+                revealDelay={i * 0.05}
+              >
                 <p className="font-heading text-4xl font-semibold text-violet">{m.value}</p>
                 <p className="mt-2 text-sm font-medium text-charcoal">{m.label}</p>
               </Panel3D>
-            </li>
+            </MotionStaggerItem>
           ))}
-        </ul>
-        <div className="mt-14 flex items-end justify-between gap-4">
+        </MotionStagger>
+        <MotionFadeUp className="mt-14 flex items-end justify-between gap-4" delay={0.08}>
           <h3 className="font-heading text-xl font-semibold sm:text-2xl">Flagship open source</h3>
           <Link href="/work" className="text-sm font-medium text-violet hover:underline">
             Full work gallery
           </Link>
-        </div>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        </MotionFadeUp>
+        <MotionStagger as="ul" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.09}>
           {spotlightProjects.map((p) => (
-            <li key={p.slug}>
+            <MotionStaggerItem as="li" key={p.slug}>
               <ProjectCard project={p} />
-            </li>
+            </MotionStaggerItem>
           ))}
-        </ul>
-        <Link
-          href="/work"
-          className="mt-8 inline-flex items-center gap-1 text-sm font-medium text-violet hover:underline"
-        >
-          View all {projects.length} case studies <ArrowUpRight className="size-4" />
-        </Link>
+        </MotionStagger>
+        <MotionFadeUp delay={0.12}>
+          <Link
+            href="/work"
+            className="mt-8 inline-flex items-center gap-1 text-sm font-medium text-violet hover:underline"
+          >
+            View all {projects.length} case studies <ArrowUpRight className="size-4" />
+          </Link>
+        </MotionFadeUp>
       </div>
     </section>
   );

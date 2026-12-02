@@ -1,18 +1,80 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Download, ExternalLink } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/content/profile";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AnimatedBackdrop } from "@/components/graphics/animated-backdrop";
 import { Panel3D } from "@/components/3d/panel-3d";
+import { easeOut, staggerContainer, staggerItem } from "@/components/animations/motion-primitives";
+
+const heroActions = [
+  {
+    key: "work",
+    node: (
+      <Link
+        href="/work"
+        className={cn(buttonVariants({ size: "lg" }), "bg-violet text-white hover:bg-violet/90")}
+      >
+        View my work <ArrowUpRight className="ml-1 size-4" />
+      </Link>
+    ),
+  },
+  {
+    key: "resume",
+    node: (
+      <a
+        href={profile.resumePath}
+        download
+        className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-charcoal/20")}
+      >
+        <Download className="size-4" /> Download resume
+      </a>
+    ),
+  },
+  {
+    key: "linkedin",
+    node: (
+      <a
+        href={profile.linkedIn}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(buttonVariants({ size: "lg", variant: "ghost" }))}
+      >
+        <ExternalLink className="size-4" /> LinkedIn
+      </a>
+    ),
+  },
+  {
+    key: "github",
+    node: (
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(buttonVariants({ size: "lg", variant: "ghost" }))}
+      >
+        <ExternalLink className="size-4" /> GitHub
+      </a>
+    ),
+  },
+] as const;
 
 export function HeroSection() {
+  const reduce = useReducedMotion();
+
   return (
     <section className="scene-3d relative overflow-hidden px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16 lg:px-8">
       <AnimatedBackdrop />
       <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div className="reveal">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, x: -24 }}
+          animate={reduce ? false : { opacity: 1, x: 0 }}
+          transition={{ duration: 0.65, ease: easeOut }}
+        >
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-violet">
             {profile.designation}
           </p>
@@ -21,43 +83,26 @@ export function HeroSection() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted">{profile.valueProposition}</p>
           <p className="mt-2 text-sm text-muted">{profile.location}</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href="/work"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "bg-violet text-white hover:bg-violet/90"
-              )}
-            >
-              View my work <ArrowUpRight className="ml-1 size-4" />
-            </Link>
-            <a
-              href={profile.resumePath}
-              download
-              className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-charcoal/20")}
-            >
-              <Download className="size-4" /> Download resume
-            </a>
-            <a
-              href={profile.linkedIn}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg", variant: "ghost" }))}
-            >
-              <ExternalLink className="size-4" /> LinkedIn
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg", variant: "ghost" }))}
-            >
-              <ExternalLink className="size-4" /> GitHub
-            </a>
-          </div>
-        </div>
-        <div className="reveal-delay relative mx-auto w-full max-w-md lg:max-w-none">
-          <Panel3D tilt={12} depth="lg" className="w-full">
+          <motion.div
+            className="mt-10 flex flex-wrap gap-3"
+            variants={reduce ? undefined : staggerContainer(0.06, 0.35)}
+            initial={reduce ? false : "hidden"}
+            animate={reduce ? false : "show"}
+          >
+            {heroActions.map(({ key, node }) => (
+              <motion.div key={key} variants={reduce ? undefined : staggerItem}>
+                {node}
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
+        <motion.div
+          className="relative mx-auto w-full max-w-md lg:max-w-none"
+          initial={reduce ? false : { opacity: 0, x: 24, scale: 0.98 }}
+          animate={reduce ? false : { opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.12, ease: easeOut }}
+        >
+          <Panel3D tilt={12} depth="lg" className="w-full" reveal={false}>
             <div className="relative aspect-[3/4] max-h-[520px] w-full overflow-hidden">
               <Image
                 src={profile.profileImage}
@@ -73,7 +118,7 @@ export function HeroSection() {
               </div>
             </div>
           </Panel3D>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
