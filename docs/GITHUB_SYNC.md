@@ -1,6 +1,6 @@
 # Sync code to GitHub (`shahronit/Ronit-Shah-Portfolio-1`)
 
-The Cloud Agent pushes to **Origin** automatically. GitHub needs your **shahronit** credentials.
+The Cloud Agent pushes to **Origin** automatically. For **github.com**, the VM needs that repo on its git token (Cursor **repo access grant** or `GITHUB_TOKEN` secret).
 
 ## Quick push (recommended)
 
@@ -31,6 +31,12 @@ git push -u origin main
 1. Cursor → Secrets → add **`GITHUB_TOKEN`** (classic PAT, `repo` scope).
 2. Ask the agent to run `npm run publish:github`, or run it locally with the token exported.
 
+## Cloud Agent git credentials (recommended)
+
+1. Connect **shahronit** under [Cursor Integrations → GitHub](https://cursor.com/dashboard).
+2. When the agent asks for **repo access**, approve `shahronit/Ronit-Shah-Portfolio-1` so the VM token can `git push`.
+3. `.cursor/environment.json` lists this repo under `repositoryDependencies` so future environment builds inherit access.
+
 ## Grant Cursor GitHub write access (optional)
 
-If you use Cursor’s GitHub integration: [GitHub App installations](https://github.com/settings/installations) → **Cursor** → enable **Ronit-Shah-Portfolio-1** with read/write.
+[GitHub App installations](https://github.com/settings/installations) → **Cursor** → enable **Ronit-Shah-Portfolio-1** with read/write.
