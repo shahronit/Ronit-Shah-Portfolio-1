@@ -19,9 +19,13 @@ OUT_DIR = ROOT / "public" / "videos" / "slides"
 NARR_DIR = ROOT / "public" / "videos" / "narration"
 SEG_DIR = ROOT / "public" / "videos" / "segments"
 VIDEO_PATH = ROOT / "public" / "videos" / "ronit-experience-skills.mp4"
+VOICE_SOURCE = ROOT / "public" / "videos" / "ronit-voice-source.m4a"
 MANIFEST = ROOT / "public" / "videos" / "slide-manifest.json"
 W, H = 1920, 1080
 VOICE = "en-IN-PrabhatNeural"
+# Sped-up export so the walkthrough feels punchier (Drive recording = voice track when present).
+PLAYBACK_SPEED = 1.25
+SEGMENT_PAD_S = 0.15
 
 BG = (28, 28, 30)
 VIOLET = (107, 70, 193)
@@ -241,8 +245,9 @@ def draw_connect() -> Image.Image:
     for text, color, size, bold in lines:
         d.text((80, y), text, font=font(size, bold), fill=color)
         y += 56
-    d.rounded_rectangle([80, 620, 620, 720], radius=16, fill=VIOLET)
-    d.text((120, 658), "Download my resume on this portfolio", font=font(30, True), fill=IVORY)
+    d.rounded_rectangle([80, 580, 780, 700], radius=16, fill=VIOLET)
+    d.text((110, 618), "Download resume PDF", font=font(34, True), fill=IVORY)
+    d.text((110, 658), "/documents/Ronit-Shah-Resume.pdf", font=font(26), fill=LIME)
     return img
 
 
@@ -362,9 +367,39 @@ def render_slides() -> None:
     MANIFEST.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
+def proportional_durations(total: float, slides: list[Slide]) -> list[float]:
+    weights = [max(1, len(s.narration)) for s in slides]
+    s = sum(weights)
+    durs = [total * w / s for w in weights]
+    durs[-1] = max(0.5, total - sum(durs[:-1]))
+    return durs
+
+
+def extract_audio_slice(source: Path, start: float, duration: float, out: Path) -> None:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-ss",
+            f"{start:.3f}",
+            "-t",
+            f"{duration:.3f}",
+            "-i",
+            str(source),
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            "44100",
+            str(out),
+        ],
+        check=True,
+        capture_output=True,
+    )
+
+
 def build_segment(png: Path, audio: Path, seg: Path, duration: float) -> None:
-    pad = 0.6
-    dur = duration + pad
+    dur = duration + SEGMENT_PAD_S
     subprocess.run(
         [
             "ffmpeg",
@@ -422,7 +457,60 @@ def concat_segments(segments: list[Path], out: Path) -> None:
     )
 
 
-async def build_async() -> None:
+def apply_playback_speed(src: Path, dst: Path, speed: float) -> None:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(src),
+            "-filter_complex",
+            f"[0:v]setpts=PTS/{speed}[v];[0:a]atempo={speed}[a]",
+            "-map",
+            "[v]",
+            "-map",
+            "[a]",
+            "-c:v",
+            "libx264",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            str(dst),
+        ],
+        check=True,
+    )
+
+
+def build_with_recorded_voice() -> None:
+    render_slides()
+    NARR_DIR.mkdir(parents=True, exist_ok=True)
+    SEG_DIR.mkdir(parents=True, exist_ok=True)
+    total_audio = probe_duration(VOICE_SOURCE)
+    durs = proportional_durations(total_audio, SLIDES)
+    segments: list[Path] = []
+    t0 = 0.0
+    for i, (slide, dur) in enumerate(zip(SLIDES, durs), start=1):
+        clip = NARR_DIR / f"{i:02d}_{slide.id}.m4a"
+        extract_audio_slice(VOICE_SOURCE, t0, dur, clip)
+        png = OUT_DIR / f"slide_{i:02d}.png"
+        seg = SEG_DIR / f"seg_{i:02d}.mp4"
+        build_segment(png, clip, seg, dur)
+        segments.append(seg)
+        print(f"  slide {i}: {dur:.1f}s — {slide.title} (your recording)")
+        t0 += dur
+    raw = SEG_DIR / "combined_raw.mp4"
+    concat_segments(segments, raw)
+    apply_playback_speed(raw, VIDEO_PATH, PLAYBACK_SPEED)
+    out_dur = probe_duration(VIDEO_PATH)
+    print(
+        f"Wrote {VIDEO_PATH} (~{out_dur:.0f}s after {PLAYBACK_SPEED}× speed, voice: ronit-voice-source.m4a)"
+    )
+
+
+async def build_async_tts() -> None:
     render_slides()
     SEG_DIR.mkdir(parents=True, exist_ok=True)
     VIDEO_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -431,18 +519,23 @@ async def build_async() -> None:
     for i, slide in enumerate(SLIDES, start=1):
         mp3 = await synthesize(slide, i)
         dur = probe_duration(mp3)
-        total += dur + 0.6
+        total += dur + SEGMENT_PAD_S
         png = OUT_DIR / f"slide_{i:02d}.png"
         seg = SEG_DIR / f"seg_{i:02d}.mp4"
         build_segment(png, mp3, seg, dur)
         segments.append(seg)
         print(f"  slide {i}: {dur:.1f}s audio — {slide.title}")
-    concat_segments(segments, VIDEO_PATH)
-    print(f"Wrote {VIDEO_PATH} (~{total:.0f}s, voice: {VOICE})")
+    raw = SEG_DIR / "combined_raw.mp4"
+    concat_segments(segments, raw)
+    apply_playback_speed(raw, VIDEO_PATH, PLAYBACK_SPEED)
+    print(f"Wrote {VIDEO_PATH} (~{total / PLAYBACK_SPEED:.0f}s, voice: {VOICE})")
 
 
 def build_video() -> None:
-    asyncio.run(build_async())
+    if VOICE_SOURCE.exists():
+        build_with_recorded_voice()
+    else:
+        asyncio.run(build_async_tts())
 
 
 if __name__ == "__main__":

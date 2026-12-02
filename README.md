@@ -32,4 +32,4 @@ Replace `public/documents/Ronit-Shah-Resume.pdf` and run `node scripts/resume-di
 
 ### Profile overview video
 
-`npm run generate:profile-video` builds `public/videos/ronit-experience-skills.mp4` (~3½ min voiceover). Requires Python 3, Pillow, `edge-tts`, and `cairosvg` (`pip install pillow edge-tts cairosvg`). Embedded on Home and About.
+`npm run generate:profile-video` builds `public/videos/ronit-experience-skills.mp4` using `public/videos/ronit-voice-source.m4a` (your recording) when present, else Edge TTS. Output is sped to **1.25×** (~2 min). Requires Python 3, Pillow, `cairosvg` (`pip install pillow cairosvg`; optional `edge-tts` for fallback).
