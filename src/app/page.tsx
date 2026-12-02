@@ -5,6 +5,7 @@ import { ImpactMetricsSection } from "@/components/sections/impact-metrics";
 import { GithubShowcaseSection } from "@/components/sections/github-showcase";
 import { WorkGrid } from "@/components/portfolio/work-grid";
 import { expertise } from "@/content/expertise";
+import { projects } from "@/content/projects";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +23,7 @@ export default function HomePage() {
                 Selected work
               </h2>
               <p className="mt-2 max-w-xl text-muted">
-                Open-source QA applications and agents. Day-job delivery at Astound and Tech Mahindra is on
+                All {projects.length} public GitHub repositories as case studies. Employer delivery is on
                 Experience.
               </p>
             </div>
