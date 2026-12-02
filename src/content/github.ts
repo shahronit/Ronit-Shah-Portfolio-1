@@ -101,7 +101,7 @@ export const githubRepos: GithubRepoMeta[] = [
 ];
 
 export const portfolioGithubRepo = {
-  fullName: "shahronit/tmp-2744db7e2a392519",
-  url: "https://github.com/shahronit/tmp-2744db7e2a392519",
+  fullName: "shahronit/ronit-shah-portfolio",
+  url: "https://github.com/shahronit/ronit-shah-portfolio",
   description: "Salesforce QA professional portfolio (Next.js).",
 };

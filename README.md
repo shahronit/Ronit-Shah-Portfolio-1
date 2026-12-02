@@ -26,6 +26,15 @@ Open [http://localhost:3847](http://localhost:3847).
 
 Optional: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
 
+## Publish to GitHub (`shahronit`)
+
+Target: [github.com/shahronit/ronit-shah-portfolio](https://github.com/shahronit/ronit-shah-portfolio) (public).
+
+1. Add a **shahronit** personal access token to Cursor Secrets as `GITHUB_TOKEN` (classic `repo` scope, or fine-grained create + push).
+2. From repo root: `npm run publish:github`
+
+This creates the repository if missing and pushes `main`.
+
 ## Resume updates
 
 Replace `public/documents/Ronit-Shah-Resume.pdf` and run `node scripts/resume-diff.mjs`. See [docs/RESUME_UPDATE.md](docs/RESUME_UPDATE.md).
