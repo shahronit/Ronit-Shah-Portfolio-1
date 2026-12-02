@@ -180,7 +180,8 @@ def draw_experience() -> Image.Image:
             "role": "QA Analyst",
             "period": "Oct 2020 — Jan 2022",
             "line": "BDD · SQL validation · E-commerce QA",
-            "logo_max_w": 248,
+            "logo_max_w": 252,
+            "logo_max_h": 58,
         },
     ]
     card_x = 56
@@ -198,7 +199,7 @@ def draw_experience() -> Image.Image:
             y,
             card_h,
             logo_max_w=emp.get("logo_max_w", 248),
-            logo_max_h=52,
+            logo_max_h=int(emp.get("logo_max_h", 52)),
         )
         d.text((tx, y + 22), emp["org"], font=font(34, True), fill=LIME)
         d.text((tx, y + 66), emp["role"], font=font(26), fill=IVORY)
