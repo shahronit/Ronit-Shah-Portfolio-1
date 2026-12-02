@@ -32,12 +32,7 @@ Canonical GitHub remote: [github.com/shahronit/Ronit-Shah-Portfolio-1](https://g
 
 **Option A — token:** Add `GITHUB_TOKEN` (classic `repo` scope), then `npm run publish:github`.
 
-**Option B — manual:**
-
-```bash
-git remote add github https://github.com/shahronit/Ronit-Shah-Portfolio-1.git
-git push -u github main
-```
+**Option B — manual:** See [docs/GITHUB_SYNC.md](docs/GITHUB_SYNC.md) (includes git-bundle upload if you cannot clone Origin).
 
 ## Resume updates
 
