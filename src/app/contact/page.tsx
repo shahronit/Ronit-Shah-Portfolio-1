@@ -7,7 +7,7 @@ import Link from "next/link";
 export const metadata = buildMetadata({
   title: "Contact",
   description:
-    "Connect with Ronit N. Shah for Salesforce QA roles, consulting, and test automation engagements.",
+    "Contact Ronit N. Shah regarding Salesforce QA roles, consulting, and test automation engagements.",
   path: "/contact",
 });
 
@@ -15,12 +15,12 @@ export default function ContactPage() {
   return (
     <PageShell3D
       eyebrow="Contact"
-      title="Traceable quality starts with a conversation"
-      description="Consulting, lead QA, and automation engagements—Ahmedabad and remote-friendly."
+      title="Begin with a direct conversation"
+      description="Consulting, lead QA, and test automation engagements. Based in Ahmedabad; available for remote collaboration."
       width="narrow"
     >
       <Panel3D innerClassName="border-charcoal/10 bg-white p-8 md:p-10" tilt={4} depth="md">
-        <h2 className="font-serif text-lg text-charcoal">Reach me</h2>
+        <h2 className="font-serif text-lg text-charcoal">Contact information</h2>
         <dl className="mt-6 space-y-5 text-sm">
           <div>
             <dt className="font-medium text-charcoal">Email</dt>
@@ -31,7 +31,7 @@ export default function ContactPage() {
             </dd>
           </div>
           <div>
-            <dt className="font-medium text-charcoal">Phone</dt>
+            <dt className="font-medium text-charcoal">Telephone</dt>
             <dd className="mt-1">
               <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="text-muted">
                 {profile.phone}
@@ -69,7 +69,7 @@ export default function ContactPage() {
             </dd>
           </div>
           <div>
-            <dt className="font-medium text-charcoal">Resume</dt>
+            <dt className="font-medium text-charcoal">Résumé</dt>
             <dd className="mt-1">
               <Link href={profile.resumePath} className="text-violet hover:underline">
                 Download PDF

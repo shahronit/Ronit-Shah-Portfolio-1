@@ -14,7 +14,7 @@ export default function AboutPage() {
   return (
     <PageShell3D
       eyebrow="About"
-      title="Quality engineered for the Salesforce stack"
+      title="Quality assurance for the Salesforce platform"
       description={profile.designation}
     >
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
@@ -30,7 +30,7 @@ export default function AboutPage() {
             />
             <figcaption className="border-t border-charcoal/10 bg-ivory px-5 py-4">
               <p className="font-heading font-semibold">{profile.fullName}</p>
-              <p className="mt-1 text-sm text-violet">7× Salesforce certified · ISTQB</p>
+              <p className="mt-1 text-sm text-violet">Seven Salesforce certifications · ISTQB Foundation</p>
             </figcaption>
           </figure>
         </Panel3D>

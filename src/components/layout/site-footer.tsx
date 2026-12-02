@@ -32,7 +32,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-ivory/10 px-4 py-4 text-center text-xs text-ivory/45">
-        © {year} {profile.fullName}. Resume-verified 3D portfolio.
+        © {year} {profile.fullName}. Professional portfolio aligned to verified résumé.
       </div>
     </footer>
   );

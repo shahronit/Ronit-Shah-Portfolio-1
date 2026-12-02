@@ -19,7 +19,7 @@ const heroActions = [
         href="/work"
         className={cn(buttonVariants({ size: "lg" }), "bg-violet text-white hover:bg-violet/90")}
       >
-        View my work <ArrowUpRight className="ml-1 size-4" />
+        View selected work <ArrowUpRight className="ml-1 size-4" />
       </Link>
     ),
   },
@@ -31,7 +31,7 @@ const heroActions = [
         download
         className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-charcoal/20")}
       >
-        <Download className="size-4" /> Download resume
+        <Download className="size-4" /> Download résumé
       </a>
     ),
   },
@@ -114,7 +114,7 @@ export function HeroSection() {
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent p-6 pt-16">
                 <p className="font-heading text-lg font-semibold text-ivory">{profile.fullName}</p>
-                <p className="mt-1 text-sm text-lime">7× Salesforce certified · ISTQB</p>
+                <p className="mt-1 text-sm text-lime">Seven Salesforce certifications · ISTQB Foundation</p>
               </div>
             </div>
           </Panel3D>

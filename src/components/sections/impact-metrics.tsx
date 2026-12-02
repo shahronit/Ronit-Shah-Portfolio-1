@@ -16,7 +16,7 @@ export function ImpactMetricsSection() {
       ? {
           ...m,
           value: tenure.totalMonths >= 72 ? "6+" : String(Math.floor(tenure.totalMonths / 12)),
-          detail: `${tenure.label} (overlap-adjusted, Dec 2026)`,
+          detail: `${tenure.label} (overlap-adjusted, December 2026)`,
         }
       : m
   );
@@ -26,10 +26,11 @@ export function ImpactMetricsSection() {
       <div className="mx-auto max-w-6xl">
         <MotionFadeUp>
           <h2 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Proof, not guesswork
+            Résumé-verified impact
           </h2>
           <p className="mt-3 max-w-2xl text-ivory/70">
-            Metrics trace directly to the resume—no invented test counts, defect rates, or client logos.
+            Each indicator is traceable to the published résumé—no extrapolated defect rates, test volumes,
+            or client claims.
           </p>
         </MotionFadeUp>
         <MotionStagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>

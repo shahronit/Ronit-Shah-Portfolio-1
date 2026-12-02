@@ -19,7 +19,7 @@ export function GithubShowcaseSection() {
               <Link href={githubProfile.url} className="text-violet hover:underline">
                 @{githubProfile.username}
               </Link>
-              . Synced for case-study cross-links.
+              , cross-linked from portfolio case studies.
             </p>
           </div>
           <Link
@@ -42,7 +42,7 @@ export function GithubShowcaseSection() {
           <div>
             <p className="font-medium">{githubProfile.username}</p>
             <p className="text-sm text-muted">
-              {githubRepos.length} public repos · Salesforce QA agents & studio
+              {githubRepos.length} public repositories · Salesforce QA agents and studio tooling
             </p>
           </div>
         </div>

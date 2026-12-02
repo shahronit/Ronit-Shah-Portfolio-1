@@ -103,5 +103,5 @@ export const githubRepos: GithubRepoMeta[] = [
 export const portfolioGithubRepo = {
   fullName: "shahronit/tmp-2744db7e2a392519",
   url: "https://github.com/shahronit/tmp-2744db7e2a392519",
-  description: "This Salesforce QA portfolio site (Next.js).",
+  description: "Salesforce QA professional portfolio (Next.js).",
 };

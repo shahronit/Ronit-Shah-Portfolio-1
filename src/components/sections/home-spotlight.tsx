@@ -37,10 +37,11 @@ export function HomeSpotlight() {
         <MotionFadeUp className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-              Essentials at a glance
+              Credentials at a glance
             </h2>
             <p className="mt-2 max-w-xl text-muted">
-              Proof points and three flagship repos—deeper dives live under Experience, Work, and Expertise.
+              Résumé-verified indicators and three representative repositories. Additional detail is provided
+              on Experience, Work, and Expertise.
             </p>
           </div>
           <a
@@ -48,7 +49,7 @@ export function HomeSpotlight() {
             download
             className={cn(buttonVariants({ variant: "outline" }), "border-charcoal/20")}
           >
-            Download resume
+            Download résumé
           </a>
         </MotionFadeUp>
         <MotionStagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-3" stagger={0.08}>
@@ -68,9 +69,9 @@ export function HomeSpotlight() {
           ))}
         </MotionStagger>
         <MotionFadeUp className="mt-14 flex items-end justify-between gap-4" delay={0.08}>
-          <h3 className="font-heading text-xl font-semibold sm:text-2xl">Flagship open source</h3>
+          <h3 className="font-heading text-xl font-semibold sm:text-2xl">Featured open-source work</h3>
           <Link href="/work" className="text-sm font-medium text-violet hover:underline">
-            Full work gallery
+            Complete work gallery
           </Link>
         </MotionFadeUp>
         <MotionStagger as="ul" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.09}>

@@ -32,7 +32,7 @@ export function EmployerLogosSection() {
       <div className="mx-auto max-w-6xl">
         <ScrollReveal>
           <p className="text-center text-xs font-medium uppercase tracking-[0.2em] text-muted">
-            Employers & experience
+            Employers represented
           </p>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-10 md:gap-16">
             {logos.map((logo) => (

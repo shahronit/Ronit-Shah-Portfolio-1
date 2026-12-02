@@ -12,7 +12,7 @@ import { Panel3D } from "@/components/3d/panel-3d";
 export const metadata = buildMetadata({
   title: "Experience",
   description:
-    "Professional experience for Ronit N. Shah — Astound Digital, Tech Mahindra, and Lodestone Software Services.",
+    "Professional experience: Astound Digital, Tech Mahindra, and Lodestone Software Services.",
   path: "/experience",
 });
 
@@ -21,13 +21,13 @@ export default function ExperiencePage() {
     <>
       <PageShell3D
         eyebrow="Experience"
-        title="Employers, scale, and delivery"
-        description="Salesforce QA, e-commerce integrations, and QA leadership across enterprise programs."
+        title="Employment history and delivery scope"
+        description="Salesforce quality assurance, e-commerce integrations, and QA leadership across enterprise programs."
         width="narrow"
       >
         <Panel3D innerClassName="border-charcoal/10 bg-lime/15 p-6" tilt={4}>
-          <p className="font-medium">Resume</p>
-          <p className="mt-1 text-sm text-muted">Verified PDF · 30 Nov 2026</p>
+          <p className="font-medium">Résumé</p>
+          <p className="mt-1 text-sm text-muted">Verified PDF · 30 November 2026</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
               href={profile.resumePath}
@@ -59,7 +59,7 @@ export default function ExperiencePage() {
                 depth="sm"
                 revealDelay={index * 0.08}
               >
-                <p className="text-xs font-medium uppercase tracking-wide text-violet">{entry.type}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-violet">Employment</p>
                 <h2 className="mt-1 font-heading text-xl font-semibold">{entry.role}</h2>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   {entry.brandLogo ? (
@@ -81,7 +81,7 @@ export default function ExperiencePage() {
           ))}
         </ol>
         <p className="mt-12 text-sm text-muted">
-          Narrative and education on{" "}
+          Additional background and education on{" "}
           <Link href="/about" className="text-violet hover:underline">
             About
           </Link>

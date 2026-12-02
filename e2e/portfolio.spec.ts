@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("home loads and navigates to work", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/Traceable quality/);
-  await page.getByRole("link", { name: /View my work/i }).first().click();
+  await page.getByRole("link", { name: /View selected work/i }).first().click();
   await expect(page).toHaveURL(/\/work/);
 });
 
@@ -20,7 +20,7 @@ test("resume download link is present", async ({ page }) => {
 
 test("contact details", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("heading", { name: /Reach me/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Contact information/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /ronit\.shah2010@gmail\.com/i })).toBeVisible();
 });
 

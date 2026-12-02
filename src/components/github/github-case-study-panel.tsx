@@ -26,8 +26,8 @@ export function GithubCaseStudyPanel({ project }: { project: PortfolioProject })
         <div>
           <h2 className="font-heading text-2xl font-semibold">GitHub & repositories</h2>
           <p className="mt-1 text-sm text-ivory/70">
-            Employer delivery is often proprietary; public repos and this portfolio site show how Ronit
-            builds and documents QA work.
+            Client delivery is often proprietary; public repositories and this portfolio document
+            approach, tooling, and quality practices.
           </p>
         </div>
         <Link
@@ -74,7 +74,7 @@ export function GithubCaseStudyPanel({ project }: { project: PortfolioProject })
           <Link href={githubProfile.url} className="text-lime underline">
             github.com/{githubProfile.username}
           </Link>{" "}
-          for open-source and learning repos.
+          for open-source and reference repositories.
         </p>
       )}
     </section>

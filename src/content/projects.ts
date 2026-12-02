@@ -6,7 +6,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "salesforce-qa-studio",
     name: "Salesforce QA Studio",
-    clientOrBrand: "Repo · SF-QA-WEB",
+    clientOrBrand: "Repository · SF-QA-WEB",
     category: "AI & QA Innovation",
     period: { start: "2024-01", end: "present" },
     coverLabel: "QA Studio",
@@ -20,7 +20,7 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "QA Studio produces full STLC deliverables from short prompts grounded in uploaded documents and Jira context.",
           "Manual and advanced QA agents share one UI with streaming output and export to Markdown, CSV, Excel, or PDF.",
@@ -32,7 +32,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "permission-set-intelligence",
     name: "Permission Set Intelligence",
-    clientOrBrand: "Repo · permission-intelligence",
+    clientOrBrand: "Repository · permission-intelligence",
     category: "AI & QA Innovation",
     period: { start: "2024-06", end: "present" },
     coverLabel: "SPI",
@@ -46,7 +46,7 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "Validates object, field, and record-type access for security reviews before release.",
           "Connects via standard Salesforce login; all pulls and downloads stay read-only.",
@@ -58,21 +58,21 @@ export const projects: PortfolioProject[] = [
   {
     slug: "api-testing-agent",
     name: "API Testing Agent",
-    clientOrBrand: "Repo · API-SF-QA-Agent",
+    clientOrBrand: "Repository · API-SF-QA-Agent",
     category: "Test Automation",
     period: { start: "2024-08", end: "present" },
     coverLabel: "API QA",
     coverImage: cover("api-testing-agent"),
     githubRepo: "shahronit/API-SF-QA-Agent",
     objective:
-      "Story-to-suite API QA for Salesforce: classify, propose tests, approve, execute, validate data, and report with traceability.",
+      "Requirements-to-suite API QA for Salesforce: classify, propose tests, approve, execute, validate data, and report with traceability.",
     channels: ["Node.js", "Jira", "Salesforce API", "PDF · Excel reports"],
     contribution: ["End-to-end approve-execute-validate loop with masked credentials."],
     outcomes: [],
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "Ingests Jira work, proposes API cases for human review, runs approved suites, and validates persisted records field by field.",
           "Includes a chat console for one-off scenarios under the same safety rules as scheduled runs.",
@@ -84,21 +84,21 @@ export const projects: PortfolioProject[] = [
   {
     slug: "utam-ai-agent",
     name: "UTAM AI Agent",
-    clientOrBrand: "Repo · UTAM-AI-Agent",
+    clientOrBrand: "Repository · UTAM-AI-Agent",
     category: "Test Automation",
     period: { start: "2024-03", end: "present" },
     coverLabel: "UTAM",
     coverImage: cover("utam-ai-agent"),
     githubRepo: "shahronit/UTAM-AI-Agent",
     objective:
-      "Plain-English Salesforce UI scenarios → UTAM page-object projects, live execution, and Pass/Fail mission control.",
+      "Natural-language Salesforce UI scenarios converted to UTAM page-object projects, with live execution and pass/fail reporting.",
     channels: ["UTAM", "Java + JS targets", "Browser recorder", "SQLite history"],
     contribution: ["Scenario parsing, UTAM catalog resolution, and live Chromium playback."],
     outcomes: [],
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "Maps natural-language steps to UTAM methods, scaffolds java-utam-selenium or js-utam-wdio projects, and streams screenshots per step.",
         ],
@@ -109,7 +109,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "data-layer-layerlens",
     name: "LayerLens",
-    clientOrBrand: "Repo · data-layer-agent",
+    clientOrBrand: "Repository · data-layer-agent",
     category: "Test Automation",
     period: { start: "2024-05", end: "present" },
     coverLabel: "LayerLens",
@@ -123,7 +123,7 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "LayerLens snapshots analytics tags, scores health, and exports issue queues for analytics QA alongside Experience Platform Debugger checks.",
         ],
@@ -134,7 +134,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "ai-accessibility-agent",
     name: "A11yAgent",
-    clientOrBrand: "Repo · AI-Accessibility-Agent",
+    clientOrBrand: "Repository · AI-Accessibility-Agent",
     category: "AI & QA Innovation",
     period: { start: "2024-01", end: "present" },
     coverLabel: "A11y",
@@ -148,7 +148,7 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "Runs accessibility rules in headless Chromium, explains findings with your chosen LLM, and supports Web Speech for hands-free review.",
         ],
@@ -159,7 +159,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "ai-performance-agent",
     name: "AI Performance Agent",
-    clientOrBrand: "Repo · AI-Performance-Agent",
+    clientOrBrand: "Repository · AI-Performance-Agent",
     category: "Test Automation",
     period: { start: "2024-02", end: "present" },
     coverLabel: "Perf",
@@ -173,7 +173,7 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "Configure tests in the web UI or extension, discover flows, run JMeter in the background, and review artifacts from a single port in dev.",
         ],
@@ -184,7 +184,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "accessibility-voice-scanner",
     name: "Accessibility Voice Scanner",
-    clientOrBrand: "Repo · Accessibility-Ai-Voice-Scanner",
+    clientOrBrand: "Repository · Accessibility-Ai-Voice-Scanner",
     category: "AI & QA Innovation",
     period: { start: "2024-01", end: "present" },
     coverLabel: "Voice A11y",
@@ -198,7 +198,7 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "Companion to A11yAgent focused on voice-driven exploration and AI chat while reviewing scan results.",
         ],
@@ -209,7 +209,7 @@ export const projects: PortfolioProject[] = [
   {
     slug: "coal-erp-web",
     name: "VK Trading ERP (Web)",
-    clientOrBrand: "Repo · Coal-ERP-Web",
+    clientOrBrand: "Repository · Coal-ERP-Web",
     category: "Web & ERP",
     period: { start: "2023-06", end: "present" },
     coverLabel: "Coal ERP",
@@ -223,7 +223,7 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         id: "what-it-is",
-        title: "What it is",
+        title: "Overview",
         body: [
           "Full-stack trading CRM with migrations, role-based access, and single-port production serve after Vite build.",
         ],

@@ -42,7 +42,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       ) : null}
       <div className="mx-auto max-w-3xl">
         <Link href="/work" className="text-sm text-violet hover:underline">
-          ← All work
+          ← Return to work gallery
         </Link>
         <p className="mt-6 text-sm font-medium uppercase tracking-wide text-violet">
           {project.category}

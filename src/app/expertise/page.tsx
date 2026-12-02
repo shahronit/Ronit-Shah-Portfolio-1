@@ -9,7 +9,7 @@ import { ImpactMetricsSection } from "@/components/sections/impact-metrics";
 export const metadata = buildMetadata({
   title: "Expertise",
   description:
-    "Salesforce QA expertise for Ronit N. Shah — platform testing, automation, integrations, and leadership.",
+    "Salesforce quality assurance expertise: platform testing, automation, integrations, and leadership.",
   path: "/expertise",
 });
 
@@ -19,7 +19,7 @@ export default function ExpertisePage() {
       <PageShell3D
         eyebrow="Expertise"
         title="Skills, tools, and credentials"
-        description="Salesforce clouds, STLC discipline, API validation, automation, and verified certifications."
+        description="Salesforce clouds, STLC discipline, API validation, automation, and résumé-verified certifications."
       >
         <div className="grid gap-6 md:grid-cols-2">
           {expertise.map((card) => (

@@ -3,15 +3,15 @@ import type { Award, EducationEntry, ImpactMetric, Profile } from "@/types";
 export const profile: Profile = {
   brandMark: "RONIT N. SHAH",
   fullName: "Ronit N. Shah",
-  designation: "Senior Salesforce QA Engineer | Salesforce QA Consultant",
+  designation: "Senior Salesforce QA Engineer · Salesforce QA Consultant",
   headline: "Traceable quality across every Salesforce release.",
   valueProposition:
-    "I lead full-cycle Salesforce QA—from requirement analysis and traceable test design through Lightning, Experience Cloud, B2B Commerce, and FSL validation, to production sign-off and AI-assisted regression.",
-  summaryNarrative: `I'm Ronit N. Shah, a Salesforce QA professional based in Ahmedabad with 6+ years in software testing and Salesforce-focused delivery since 2022 across Sales Cloud, Service Cloud, Experience Cloud, B2B Commerce/SFCC, and Field Service Lightning.
+    "End-to-end Salesforce quality assurance—from requirements analysis and traceable test design through Lightning, Experience Cloud, B2B Commerce, and Field Service validation, production sign-off, and AI-assisted regression.",
+  summaryNarrative: `Ronit N. Shah is a Salesforce quality assurance professional based in Ahmedabad, with more than six years in software testing and Salesforce-focused delivery since 2022 across Sales Cloud, Service Cloud, Experience Cloud, B2B Commerce/SFCC, and Field Service Lightning.
 
-I combine disciplined STLC execution with hands-on platform validation—workflow rules, integrations, storefront flows, and data reconciliation—alongside QA leadership at scale: growing a delivery team from 2 to 25+ engineers and leading 14 members across concurrent product lines. Seven Salesforce certifications and ISTQB Foundation Level back my work in test planning, API testing, UAT partnership, and MCP-assisted Playwright automation for Lightning regression.
+He applies disciplined STLC execution with hands-on platform validation—workflow rules, integrations, storefront flows, and data reconciliation—and has led quality assurance at scale: growing a delivery team from two to more than twenty-five engineers and directing fourteen members across concurrent product lines. Seven Salesforce certifications and ISTQB Foundation Level underpin his work in test planning, API testing, user acceptance testing partnership, and MCP-assisted Playwright automation for Lightning regression.
 
-My focus is simple: make quality visible, traceable, and repeatable so stakeholders ship with confidence.`,
+His practice is to make quality visible, traceable, and repeatable so stakeholders can release with confidence.`,
   location: "Ahmedabad, Gujarat, India",
   email: "ronit.shah2010@gmail.com",
   phone: "+91 76009 72891",
@@ -44,12 +44,12 @@ export const awards: Award[] = [
   {
     title: "Pat on Back Award",
     organization: "Tech Mahindra",
-    description: "Recognized for delivery quality and cross-team coordination.",
+    description: "Awarded for delivery excellence and cross-functional coordination.",
   },
   {
     title: "Bravo Award",
     organization: "Tech Mahindra",
-    description: "Recognized for delivery quality and cross-team coordination.",
+    description: "Awarded for sustained quality outcomes and client-facing delivery.",
   },
 ];
 
@@ -57,7 +57,7 @@ export const impactMetrics: ImpactMetric[] = [
   {
     label: "Software testing experience",
     value: "6+",
-    detail: "Years overall (per resume)",
+    detail: "Résumé-verified professional tenure",
   },
   {
     label: "Salesforce QA focus",
@@ -67,17 +67,17 @@ export const impactMetrics: ImpactMetric[] = [
   {
     label: "Salesforce certifications",
     value: "7",
-    detail: "Salesforce credentials listed on resume",
+    detail: "Active Salesforce credentials (résumé-verified)",
   },
   {
     label: "Team scale-up",
     value: "25+",
-    detail: "QA team growth at Tech Mahindra (from 2) within 1.5 years",
+    detail: "QA organization growth at Tech Mahindra (from 2) within 18 months",
   },
   {
     label: "Concurrent leadership",
     value: "14",
-    detail: "QA members led across two product lines",
+    detail: "Engineers led across two concurrent product lines",
   },
   {
     label: "ISTQB",
