@@ -29,3 +29,7 @@ See README sections in prior docs: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `NEXT_P
 ## Resume updates
 
 Replace `public/documents/Ronit-Shah-Resume.pdf` and run `node scripts/resume-diff.mjs`. See [docs/RESUME_UPDATE.md](docs/RESUME_UPDATE.md).
+
+### Profile overview video
+
+`npm run generate:profile-video` builds `public/videos/ronit-experience-skills.mp4` (experience, skills, certs, GitHub). Requires Python 3 and Pillow (`pip install pillow`). Embedded on Home and About.

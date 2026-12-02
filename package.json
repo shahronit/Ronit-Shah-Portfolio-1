@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "sync:github": "node scripts/sync-github.mjs"
+    "sync:github": "node scripts/sync-github.mjs",
+    "generate:profile-video": "python3 scripts/generate-profile-video.py"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

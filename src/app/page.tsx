@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroSection } from "@/components/sections/hero";
+import { ProfileOverviewVideo } from "@/components/sections/profile-overview-video";
 import { EmployerLogosSection } from "@/components/sections/employer-logos";
 import { ImpactMetricsSection } from "@/components/sections/impact-metrics";
 import { GithubShowcaseSection } from "@/components/sections/github-showcase";
@@ -13,6 +14,11 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <section className="px-4 pb-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
+          <ProfileOverviewVideo />
+        </div>
+      </section>
       <EmployerLogosSection />
       <ImpactMetricsSection />
       <section className="px-4 py-16 sm:px-6 lg:px-8">

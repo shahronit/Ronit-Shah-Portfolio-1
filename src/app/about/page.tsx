@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { profile, education, awards } from "@/content/profile";
+import { ProfileOverviewVideo } from "@/components/sections/profile-overview-video";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -11,7 +12,7 @@ export const metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <div className="px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-5xl">
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-violet">About</p>
         <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
           Quality engineered for the Salesforce stack
@@ -26,7 +27,8 @@ export default function AboutPage() {
             sizes="(max-width: 768px) 100vw, 672px"
           />
         </figure>
-        <div className="mt-8 space-y-4 text-lg leading-relaxed text-charcoal/90">
+        <ProfileOverviewVideo />
+        <div className="mt-12 space-y-4 text-lg leading-relaxed text-charcoal/90">
           {profile.summaryNarrative.split("\n\n").map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>
           ))}
