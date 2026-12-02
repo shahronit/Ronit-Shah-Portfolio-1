@@ -37,8 +37,8 @@ const items = repos.map((r) => ({
 const footer = `;
 
 export const portfolioGithubRepo = {
-  fullName: "shahronit/ronit-shah-portfolio",
-  url: "https://github.com/shahronit/ronit-shah-portfolio",
+  fullName: "shahronit/Ronit-Shah-Portfolio-1",
+  url: "https://github.com/shahronit/Ronit-Shah-Portfolio-1",
   description: "Salesforce QA professional portfolio (Next.js).",
 };
 `;

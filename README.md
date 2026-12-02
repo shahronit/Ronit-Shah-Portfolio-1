@@ -28,17 +28,14 @@ Optional: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
 
 ## Publish to GitHub (`shahronit`)
 
-Target: [github.com/shahronit/ronit-shah-portfolio](https://github.com/shahronit/ronit-shah-portfolio) (public).
+Canonical GitHub remote: [github.com/shahronit/Ronit-Shah-Portfolio-1](https://github.com/shahronit/Ronit-Shah-Portfolio-1).
 
-**Option A — Cloud Agent / CI (token):** Add `GITHUB_TOKEN` (classic `repo` scope), then `npm run publish:github`.
+**Option A — token:** Add `GITHUB_TOKEN` (classic `repo` scope), then `npm run publish:github`.
 
-**Option B — Manual (no token in Cursor):**
-
-1. On GitHub, signed in as **shahronit**: [Create repository](https://github.com/new) named `ronit-shah-portfolio`, public, no README.
-2. From this project folder:
+**Option B — manual:**
 
 ```bash
-git remote add github https://github.com/shahronit/ronit-shah-portfolio.git
+git remote add github https://github.com/shahronit/Ronit-Shah-Portfolio-1.git
 git push -u github main
 ```
 

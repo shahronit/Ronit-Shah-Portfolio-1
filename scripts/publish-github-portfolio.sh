@@ -2,7 +2,7 @@
 set -euo pipefail
 
 OWNER="${GITHUB_OWNER:-shahronit}"
-REPO="${GITHUB_REPO_NAME:-ronit-shah-portfolio}"
+REPO="${GITHUB_REPO_NAME:-Ronit-Shah-Portfolio-1}"
 TOKEN="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
 
 if [[ -z "$TOKEN" ]]; then
