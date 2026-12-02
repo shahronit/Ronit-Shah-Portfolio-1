@@ -14,7 +14,7 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Catches configuration drift before it reaches production.",
     tools: ["Lightning UI", "Experience Cloud", "SFCC"],
-    relatedProjectSlugs: ["astound-salesforce-multicloud"],
+    relatedProjectSlugs: ["salesforce-qa-studio", "permission-set-intelligence"],
   },
   {
     id: "test-planning",
@@ -29,7 +29,7 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Links every test back to a business requirement.",
     tools: ["TestRail", "Zephyr", "Xray"],
-    relatedProjectSlugs: ["tech-mahindra-salesforce-ecommerce"],
+    relatedProjectSlugs: ["salesforce-qa-studio"],
   },
   {
     id: "integration-api",
@@ -43,7 +43,7 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Protects order, catalog and customer data across systems.",
     tools: ["Postman", "GraphQL", "SQL"],
-    relatedProjectSlugs: ["api-testing-agent", "astound-salesforce-multicloud"],
+    relatedProjectSlugs: ["api-testing-agent"],
   },
   {
     id: "automation",
@@ -57,7 +57,7 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Shortens regression cycles without sacrificing signal.",
     tools: ["Playwright", "Selenium", "Java"],
-    relatedProjectSlugs: ["mcp-playwright-lightning", "tech-mahindra-salesforce-ecommerce"],
+    relatedProjectSlugs: ["mcp-playwright-lightning"],
   },
   {
     id: "qa-leadership",
@@ -71,6 +71,6 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Aligns quality gates with release velocity.",
     tools: ["Jira", "Agile / Scrum"],
-    relatedProjectSlugs: ["tech-mahindra-salesforce-ecommerce"],
+    relatedProjectSlugs: [],
   },
 ];

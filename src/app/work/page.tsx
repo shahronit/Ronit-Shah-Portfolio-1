@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Selected Work",
   description:
-    "Salesforce QA programs and innovation work from Ronit N. Shah — Astound, Tech Mahindra, automation initiatives.",
+    "Open-source Salesforce QA tools and agents built by Ronit N. Shah — QA Studio, API testing, UTAM automation, and accessibility tooling.",
   path: "/work",
 });
 
@@ -16,8 +16,7 @@ export default function WorkPage() {
           Selected work
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Filter by category. Typographic covers stand in until you add sanitized test artifacts or
-          diagrams you are cleared to share.
+          Open-source applications and agents. Employer delivery is covered on the Experience page.
         </p>
         <div className="mt-12">
           <WorkGrid />

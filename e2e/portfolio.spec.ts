@@ -8,8 +8,8 @@ test("home loads and navigates to work", async ({ page }) => {
 });
 
 test("case study page renders", async ({ page }) => {
-  await page.goto("/work/astound-salesforce-multicloud");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Multicloud/);
+  await page.goto("/work/salesforce-qa-studio");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/QA Studio/);
 });
 
 test("resume download link is present", async ({ page }) => {

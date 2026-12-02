@@ -18,7 +18,7 @@ export function EmployerLogosSection() {
           </p>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-10 md:gap-16">
             {logos.map((logo) => (
-              <li key={logo.alt} className="grayscale transition hover:grayscale-0">
+              <li key={logo.alt}>
                 <Image
                   src={logo.src}
                   alt={logo.alt}

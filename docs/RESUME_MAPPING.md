@@ -7,8 +7,8 @@ Source: `public/documents/Ronit-Shah-Resume.pdf` (Shah_Ronit_Resume_Updated_30-1
 | Name, contact, LinkedIn, location | `src/content/profile.ts`, header/footer/contact |
 | Profile summary | `profile.summaryNarrative`, About page |
 | Skills | `src/content/expertise.ts`, `src/content/tools.ts` |
-| Astound Digital | `experience.ts`, project `astound-salesforce-multicloud`, `mcp-playwright-lightning` |
-| Tech Mahindra | `experience.ts`, project `tech-mahindra-salesforce-ecommerce`, awards |
+| Astound Digital | `experience.ts`, employer logos |
+| Tech Mahindra | `experience.ts`, awards, employer logos |
 | Lodestone | `experience.ts` |
 | AI initiatives | `projects.ts` innovation slugs |
 | Education | `profile.education` |

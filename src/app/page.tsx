@@ -22,8 +22,8 @@ export default function HomePage() {
                 Selected work
               </h2>
               <p className="mt-2 max-w-xl text-muted">
-                Salesforce programs, automation, and innovation initiatives—case studies use verified
-                resume facts only.
+                Open-source QA applications and agents. Day-job delivery at Astound and Tech Mahindra is on
+                Experience.
               </p>
             </div>
             <Link
