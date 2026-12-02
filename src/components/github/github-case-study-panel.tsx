@@ -12,10 +12,7 @@ export function GithubCaseStudyPanel({ project }: { project: PortfolioProject })
     ? getGithubRepos(project.relatedGithubRepos)
   : [];
 
-  const showPortfolio =
-    project.category === "AI & QA Innovation" ||
-    project.slug === "mcp-playwright-lightning" ||
-    project.slug === "salesforce-qa-studio";
+  const showPortfolio = false;
 
   return (
     <section className="mt-12 rounded-2xl border border-charcoal/10 bg-gradient-to-br from-charcoal via-charcoal to-violet/80 p-8 text-ivory">

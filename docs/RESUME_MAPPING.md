@@ -16,3 +16,4 @@ Source: `public/documents/Ronit-Shah-Resume.pdf` (Shah_Ronit_Resume_Updated_30-1
 | Awards | `profile.awards`, About page |
 | Languages | `profile.languages` |
 | PDF file | `public/documents/Ronit-Shah-Resume.pdf` |
+| GitHub | `src/content/github.ts` via `npm run sync:github` (profile `shahronit`) |

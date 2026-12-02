@@ -10,7 +10,7 @@ Items missing from the resume that block richer case studies or galleries. **Do 
 | Client / project names under NDA | Employers named; no end-customer logos |
 | Test artifacts, dashboards, screenshots | Typographic covers only |
 | Credential verification URLs | Certifications listed without badge images |
-| Dedicated public repos per AI agent | Innovation case studies link profile + related repos until published |
+| Portfolio source on GitHub | Push this repo to `shahronit` if you want a “portfolio” card on case studies |
 | Official employer logo assets | Stylized wordmark SVGs used (not trademark downloads) |
 | Quantified defect rates, pass rates, cycle times | Not stated on resume |
 

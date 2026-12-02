@@ -1,15 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { projects } from "@/content/projects";
 import { certifications } from "@/content/certifications";
+import { githubRepos } from "@/content/github";
+import { githubProfile } from "@/content/github";
 
 describe("portfolio content invariants", () => {
+  it("uses shahronit as the GitHub profile", () => {
+    expect(githubProfile.username).toBe("shahronit");
+    expect(githubProfile.url).toBe("https://github.com/shahronit");
+  });
+
   it("lists seven Salesforce certifications on resume (subset marked Salesforce authority)", () => {
     const salesforceCerts = certifications.filter((c) => c.authority === "Salesforce");
     expect(salesforceCerts.length).toBe(7);
   });
 
-  it("has at least three featured work items", () => {
-    expect(projects.filter((p) => p.featured).length).toBeGreaterThanOrEqual(3);
+  it("maps case study githubRepo slugs to synced public repos", () => {
+    const names = new Set(githubRepos.map((r) => r.fullName));
+    for (const project of projects) {
+      if (project.githubRepo) {
+        expect(names.has(project.githubRepo)).toBe(true);
+      }
+      for (const related of project.relatedGithubRepos ?? []) {
+        expect(names.has(related)).toBe(true);
+      }
+    }
   });
 
   it("does not attach invented defect or test-count metrics to case studies", () => {

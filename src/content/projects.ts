@@ -10,7 +10,7 @@ export const projects: PortfolioProject[] = [
     coverLabel: "Astound",
     coverImage: "/images/graphics/salesforce-cloud.svg",
     brandLogo: "/images/brands/astound.svg",
-    relatedGithubRepos: ["ronit-shah/Product-Size-Recommendation"],
+    relatedGithubRepos: ["shahronit/SF-QA-WEB", "shahronit/API-SF-QA-Agent"],
     objective:
       "Deliver full-cycle Salesforce QA from requirements through production sign-off across Sales, Service, Experience Cloud, B2B Commerce/SFCC, and FSL.",
     channels: [
@@ -48,7 +48,7 @@ export const projects: PortfolioProject[] = [
     coverLabel: "Tech Mahindra",
     coverImage: "/images/graphics/salesforce-cloud.svg",
     brandLogo: "/images/brands/tech-mahindra.svg",
-    relatedGithubRepos: ["ronit-shah/Product-Size-Recommendation"],
+    relatedGithubRepos: ["shahronit/magento-automation", "shahronit/Coal-ERP-Web"],
     objective:
       "Lead quality for Salesforce-integrated e-commerce workflows while scaling QA capacity and release discipline.",
     channels: [
@@ -85,7 +85,7 @@ export const projects: PortfolioProject[] = [
     period: { start: "2022-01", end: "present" },
     coverLabel: "QA Studio",
     coverImage: "/images/graphics/salesforce-cloud.svg",
-    relatedGithubRepos: ["ronit-shah/Reddit_Hyperlink_Analysis"],
+    githubRepo: "shahronit/SF-QA-WEB",
     objective:
       "STLC-based AI portal supporting requirement analysis, test design, QA workflows and test documentation.",
     channels: ["STLC", "Test documentation", "AI-assisted workflows"],
@@ -96,7 +96,7 @@ export const projects: PortfolioProject[] = [
         id: "overview",
         title: "Project overview",
         body: [
-          "Personal innovation initiative listed on resume to accelerate structured QA documentation and design.",
+          "Public repository SF-QA-WEB: AI-powered Salesforce QA Studio (React + FastAPI) per GitHub profile.",
         ],
       },
     ],
@@ -110,13 +110,21 @@ export const projects: PortfolioProject[] = [
     period: { start: "2022-01", end: "present" },
     coverLabel: "PermSet IA",
     coverImage: "/images/graphics/salesforce-cloud.svg",
-    relatedGithubRepos: ["ronit-shah/Encryption_Decryption"],
+    githubRepo: "shahronit/salesforce-permission-intelligence",
     objective:
       "Analyze object, field and record type permissions to streamline access validation and permission documentation.",
     channels: ["Salesforce security", "Access validation"],
     contribution: ["Agent to analyze permission sets and support access validation."],
     outcomes: [],
-    sections: [],
+    sections: [
+      {
+        id: "overview",
+        title: "Project overview",
+        body: [
+          "Read-only Salesforce permission intelligence agent — see repository for implementation details.",
+        ],
+      },
+    ],
     featured: false,
   },
   {
@@ -127,7 +135,7 @@ export const projects: PortfolioProject[] = [
     period: { start: "2022-01", end: "present" },
     coverLabel: "API Agent",
     coverImage: "/images/graphics/salesforce-cloud.svg",
-    relatedGithubRepos: ["ronit-shah/Encryption_Decryption"],
+    githubRepo: "shahronit/API-SF-QA-Agent",
     objective: "Support API test design and execution for Salesforce integrations.",
     channels: ["Postman", "GraphQL", "Integration QA"],
     contribution: ["AI-assisted API test design and execution support."],
@@ -144,7 +152,8 @@ export const projects: PortfolioProject[] = [
     coverLabel: "Playwright",
     coverImage: "/images/graphics/salesforce-cloud.svg",
     brandLogo: "/images/brands/astound.svg",
-    relatedGithubRepos: ["ronit-shah/Product-Size-Recommendation"],
+    githubRepo: "shahronit/UTAM-AI-Agent",
+    relatedGithubRepos: ["shahronit/data-layer-agent"],
     objective:
       "Automate Salesforce Lightning regression using MCP-assisted Playwright script generation and maintenance.",
     channels: ["Playwright", "Salesforce Lightning", "MCP / AI"],
@@ -163,7 +172,11 @@ export const projects: PortfolioProject[] = [
     period: { start: "2022-01", end: "present" },
     coverLabel: "A11y / Perf",
     coverImage: "/images/graphics/salesforce-cloud.svg",
-    relatedGithubRepos: ["ronit-shah/Reddit_Hyperlink_Analysis"],
+    githubRepo: "shahronit/AI-Accessibility-Agent",
+    relatedGithubRepos: [
+      "shahronit/AI-Performance-Agent",
+      "shahronit/Accessibility-Ai-Voice-Scanner",
+    ],
     objective:
       "Support accessibility checks and performance testing activities to expand QA coverage.",
     channels: ["Accessibility", "Performance testing"],

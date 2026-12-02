@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 
-const username = process.env.GITHUB_USERNAME ?? "ronit-shah";
+const username = process.env.GITHUB_USERNAME ?? "shahronit";
 const out = path.join(process.cwd(), "src/content/github.ts");
 
 const res = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`);
@@ -37,8 +37,8 @@ const items = repos.map((r) => ({
 const footer = `;
 
 export const portfolioGithubRepo = {
-  fullName: "ronit-shah/tmp-2744db7e2a392519",
-  url: "https://github.com/ronit-shah/tmp-2744db7e2a392519",
+  fullName: "shahronit/tmp-2744db7e2a392519",
+  url: "https://github.com/shahronit/tmp-2744db7e2a392519",
   description: "This Salesforce QA portfolio site (Next.js).",
 };
 `;

@@ -41,7 +41,9 @@ export function GithubShowcaseSection() {
           />
           <div>
             <p className="font-medium">{githubProfile.username}</p>
-            <p className="text-sm text-muted">Ahmedabad · {githubRepos.length} public repos</p>
+            <p className="text-sm text-muted">
+              {githubRepos.length} public repos · Salesforce QA agents & studio
+            </p>
           </div>
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
