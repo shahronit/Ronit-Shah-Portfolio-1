@@ -36,7 +36,7 @@ export function HomeCta() {
                   rel="noopener noreferrer"
                   className={cn(
                     buttonVariants({ size: "lg", variant: "outline" }),
-                    "border-ivory/30 text-ivory hover:bg-ivory/10"
+                    "border-ivory/40 bg-transparent text-ivory shadow-none hover:bg-ivory/10 hover:text-ivory"
                   )}
                 >
                   LinkedIn
