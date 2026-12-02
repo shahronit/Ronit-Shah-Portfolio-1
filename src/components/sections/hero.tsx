@@ -9,7 +9,7 @@ import { Panel3D } from "@/components/3d/panel-3d";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+    <section className="scene-3d relative overflow-hidden px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16 lg:px-8">
       <AnimatedBackdrop />
       <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div className="reveal">

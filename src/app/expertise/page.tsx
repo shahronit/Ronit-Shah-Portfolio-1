@@ -2,6 +2,9 @@ import { expertise } from "@/content/expertise";
 import { toolCategories } from "@/content/tools";
 import { certifications } from "@/content/certifications";
 import { buildMetadata } from "@/lib/seo";
+import { PageShell3D } from "@/components/layout/page-shell-3d";
+import { Panel3D } from "@/components/3d/panel-3d";
+import { ImpactMetricsSection } from "@/components/sections/impact-metrics";
 
 export const metadata = buildMetadata({
   title: "Expertise",
@@ -12,19 +15,15 @@ export const metadata = buildMetadata({
 
 export default function ExpertisePage() {
   return (
-    <div className="px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">Expertise</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted">
-          Skills drawn from the resume—Salesforce clouds, STLC discipline, API validation, and
-          automation.
-        </p>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+    <>
+      <PageShell3D
+        eyebrow="Expertise"
+        title="Skills, tools, and credentials"
+        description="Salesforce clouds, STLC discipline, API validation, automation, and verified certifications."
+      >
+        <div className="grid gap-6 md:grid-cols-2">
           {expertise.map((card) => (
-            <article
-              key={card.id}
-              className="flex flex-col rounded-2xl border border-charcoal/10 bg-white p-8"
-            >
+            <Panel3D key={card.id} innerClassName="h-full border-charcoal/10 bg-white p-8" tilt={6}>
               <h2 className="font-heading text-2xl font-semibold">{card.title}</h2>
               <p className="mt-3 text-muted">{card.description}</p>
               <ul className="mt-4 list-inside list-disc text-sm text-charcoal/85">
@@ -36,33 +35,42 @@ export default function ExpertisePage() {
               {card.tools.length > 0 && (
                 <p className="mt-2 text-xs text-muted">Tools: {card.tools.join(", ")}</p>
               )}
-            </article>
+            </Panel3D>
           ))}
         </div>
-        <section className="mt-20">
+        <section className="mt-16">
           <h2 className="font-heading text-2xl font-semibold">Tools & technology</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {toolCategories.map((cat) => (
-              <div key={cat.category} className="rounded-xl border border-charcoal/10 p-5">
-                <p className="text-sm font-medium">{cat.category}</p>
-                <p className="mt-2 text-sm text-muted">{cat.tools.join(" · ")}</p>
-              </div>
-            ))}
-          </div>
+          <ToolCategoryGrid />
         </section>
         <section className="mt-16">
           <h2 className="font-heading text-2xl font-semibold">Certifications</h2>
-          <ul className="mt-6 space-y-4">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {certifications.map((cert) => (
-              <li key={cert.name} className="rounded-xl border border-charcoal/10 p-5">
-                <p className="font-medium">{cert.name}</p>
-                <p className="text-sm text-violet">{cert.authority}</p>
-                <p className="mt-2 text-sm text-muted">{cert.description}</p>
+              <li key={cert.name}>
+                <Panel3D innerClassName="border-charcoal/10 bg-white p-5" tilt={4} depth="sm">
+                  <p className="font-medium">{cert.name}</p>
+                  <p className="text-sm text-violet">{cert.authority}</p>
+                  <p className="mt-2 text-sm text-muted">{cert.description}</p>
+                </Panel3D>
               </li>
             ))}
           </ul>
         </section>
-      </div>
+      </PageShell3D>
+      <ImpactMetricsSection />
+    </>
+  );
+}
+
+function ToolCategoryGrid() {
+  return (
+    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      {toolCategories.map((cat) => (
+        <Panel3D key={cat.category} innerClassName="border-charcoal/10 bg-white p-5" tilt={3} depth="sm">
+          <p className="text-sm font-medium">{cat.category}</p>
+          <p className="mt-2 text-sm text-muted">{cat.tools.join(" · ")}</p>
+        </Panel3D>
+      ))}
     </div>
   );
 }

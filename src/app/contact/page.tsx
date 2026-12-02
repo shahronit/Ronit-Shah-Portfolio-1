@@ -1,6 +1,8 @@
 import { profile } from "@/content/profile";
 import { ContactForm } from "@/components/contact/contact-form";
 import { buildMetadata } from "@/lib/seo";
+import { PageShell3D } from "@/components/layout/page-shell-3d";
+import { Panel3D } from "@/components/3d/panel-3d";
 
 export const metadata = buildMetadata({
   title: "Contact",
@@ -11,14 +13,15 @@ export const metadata = buildMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr]">
-        <div>
-          <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-            Need Salesforce quality you can trace from req to prod?
-          </h1>
-          <p className="mt-4 text-lg text-muted">Let&apos;s connect.</p>
-          <dl className="mt-10 space-y-4 text-sm">
+    <PageShell3D
+      eyebrow="Contact"
+      title="Traceable quality starts with a conversation"
+      description="Consulting, lead QA, and automation engagements—Ahmedabad and remote-friendly."
+      width="wide"
+    >
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+        <Panel3D innerClassName="border-charcoal/10 bg-white p-8" tilt={4}>
+          <dl className="space-y-4 text-sm">
             <div>
               <dt className="font-medium text-charcoal">Email</dt>
               <dd>
@@ -53,11 +56,11 @@ export default function ContactPage() {
               </dd>
             </div>
           </dl>
-        </div>
-        <div className="rounded-2xl border border-charcoal/10 bg-white p-8 shadow-sm">
+        </Panel3D>
+        <Panel3D innerClassName="border-charcoal/10 bg-white p-8" tilt={5} depth="md">
           <ContactForm />
-        </div>
+        </Panel3D>
       </div>
-    </div>
+    </PageShell3D>
   );
 }

@@ -66,7 +66,7 @@ export function Panel3D({
     >
       <div
         className={cn(
-          "rounded-2xl border border-charcoal/10 bg-white transition-[transform,box-shadow] duration-200 ease-out will-change-transform",
+          "rounded-2xl border border-charcoal/10 bg-white transition-[transform,box-shadow] duration-300 ease-out will-change-transform group-hover/panel:shadow-[0_24px_64px_-24px_rgba(112,71,235,0.35)]",
           depthShadow[depth],
           innerClassName
         )}
