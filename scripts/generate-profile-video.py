@@ -23,9 +23,9 @@ VOICE_SOURCE = ROOT / "public" / "videos" / "ronit-voice-source.m4a"
 MANIFEST = ROOT / "public" / "videos" / "slide-manifest.json"
 W, H = 1920, 1080
 VOICE = "en-IN-PrabhatNeural"
-# Sped-up export so the walkthrough feels punchier (Drive recording = voice track when present).
-PLAYBACK_SPEED = 1.25
-SEGMENT_PAD_S = 0.15
+PLAYBACK_SPEED = 1.0
+SEGMENT_PAD_S = 0.0
+TIMESTAMPS_PATH = ROOT / "public" / "videos" / "slide-timestamps.json"
 
 BG = (28, 28, 30)
 VIOLET = (107, 70, 193)
@@ -367,12 +367,83 @@ def render_slides() -> None:
     MANIFEST.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
-def proportional_durations(total: float, slides: list[Slide]) -> list[float]:
-    weights = [max(1, len(s.narration)) for s in slides]
-    s = sum(weights)
-    durs = [total * w / s for w in weights]
-    durs[-1] = max(0.5, total - sum(durs[:-1]))
+def equal_durations(total: float, count: int) -> list[float]:
+    base = total / count
+    durs = [base] * count
+    durs[-1] = total - base * (count - 1)
     return durs
+
+
+def detect_silence_chapter_cuts(source: Path, slide_count: int) -> list[float]:
+    """Find natural pauses in the recording to align slide changes with speech."""
+    proc = subprocess.run(
+        [
+            "ffmpeg",
+            "-i",
+            str(source),
+            "-af",
+            "silencedetect=noise=-35dB:d=0.75",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    pauses: list[tuple[float, float]] = []
+    start = None
+    for line in proc.stderr.splitlines():
+        if "silence_start:" in line:
+            start = float(line.split("silence_start:")[1].strip().split()[0])
+        elif "silence_end:" in line and start is not None:
+            rest = line.split("silence_end:")[1].strip()
+            end = float(rest.split("|")[0].strip())
+            dur_part = rest.split("silence_duration:")[-1].strip() if "silence_duration" in rest else ""
+            duration = float(dur_part) if dur_part else end - start
+            if duration >= 0.75:
+                pauses.append((start, end))
+            start = None
+    total = probe_duration(source)
+    if len(pauses) < slide_count - 1:
+        return [0.0] + [total * i / slide_count for i in range(1, slide_count)] + [total]
+
+    # Pick (slide_count - 1) pause midpoints spread across the timeline
+    pause_mids = sorted((s + e) / 2 for s, e in pauses)
+    needed = slide_count - 1
+    if len(pause_mids) > needed:
+        step = len(pause_mids) / needed
+        chosen = [pause_mids[int(round(i * step))] for i in range(needed)]
+    else:
+        chosen = pause_mids
+    cuts = [0.0] + sorted(chosen) + [total]
+    return cuts[: slide_count + 1]
+
+
+def durations_from_cuts(cuts: list[float]) -> list[float]:
+    return [cuts[i + 1] - cuts[i] for i in range(len(cuts) - 1)]
+
+
+def load_or_build_cuts(total: float) -> list[float]:
+    slide_count = len(SLIDES)
+    if TIMESTAMPS_PATH.exists():
+        data = json.loads(TIMESTAMPS_PATH.read_text(encoding="utf-8"))
+        cuts = data.get("cuts_seconds")
+        if cuts and len(cuts) == slide_count + 1:
+            return [float(x) for x in cuts]
+    cuts = detect_silence_chapter_cuts(VOICE_SOURCE, slide_count)
+    TIMESTAMPS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    TIMESTAMPS_PATH.write_text(
+        json.dumps(
+            {
+                "source": "ronit-voice-source.m4a",
+                "cuts_seconds": [round(c, 2) for c in cuts],
+                "note": "Edit cuts to match your narration; re-run npm run generate:profile-video",
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return cuts
 
 
 def extract_audio_slice(source: Path, start: float, duration: float, out: Path) -> None:
@@ -398,40 +469,37 @@ def extract_audio_slice(source: Path, start: float, duration: float, out: Path) 
     )
 
 
-def build_segment(png: Path, audio: Path, seg: Path, duration: float) -> None:
-    dur = duration + SEGMENT_PAD_S
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-loop",
-            "1",
-            "-i",
-            str(png),
-            "-i",
-            str(audio),
-            "-c:v",
-            "libx264",
-            "-tune",
-            "stillimage",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-pix_fmt",
-            "yuv420p",
-            "-r",
-            "30",
-            "-vf",
-            f"scale={W}:{H},format=yuv420p",
-            "-t",
-            f"{dur:.3f}",
-            "-shortest",
-            str(seg),
-        ],
-        check=True,
-        capture_output=True,
-    )
+def build_segment(png: Path, audio: Path, seg: Path, duration: float | None = None) -> None:
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-loop",
+        "1",
+        "-i",
+        str(png),
+        "-i",
+        str(audio),
+        "-c:v",
+        "libx264",
+        "-tune",
+        "stillimage",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-pix_fmt",
+        "yuv420p",
+        "-r",
+        "30",
+        "-vf",
+        f"scale={W}:{H},format=yuv420p",
+        "-shortest",
+        str(seg),
+    ]
+    if duration is not None and SEGMENT_PAD_S > 0:
+        cmd[cmd.index("-shortest")] = "-t"
+        cmd.insert(cmd.index("-t") + 1, f"{duration + SEGMENT_PAD_S:.3f}")
+    subprocess.run(cmd, check=True, capture_output=True)
 
 
 def concat_segments(segments: list[Path], out: Path) -> None:
@@ -489,25 +557,28 @@ def build_with_recorded_voice() -> None:
     NARR_DIR.mkdir(parents=True, exist_ok=True)
     SEG_DIR.mkdir(parents=True, exist_ok=True)
     total_audio = probe_duration(VOICE_SOURCE)
-    durs = proportional_durations(total_audio, SLIDES)
+    cuts = load_or_build_cuts(total_audio)
+    durs = durations_from_cuts(cuts)
     segments: list[Path] = []
-    t0 = 0.0
-    for i, (slide, dur) in enumerate(zip(SLIDES, durs), start=1):
+    for i, (slide, dur, t0) in enumerate(zip(SLIDES, durs, cuts[:-1]), start=1):
         clip = NARR_DIR / f"{i:02d}_{slide.id}.m4a"
         extract_audio_slice(VOICE_SOURCE, t0, dur, clip)
         png = OUT_DIR / f"slide_{i:02d}.png"
         seg = SEG_DIR / f"seg_{i:02d}.mp4"
-        build_segment(png, clip, seg, dur)
+        build_segment(png, clip, seg)
         segments.append(seg)
-        print(f"  slide {i}: {dur:.1f}s — {slide.title} (your recording)")
-        t0 += dur
+        print(f"  slide {i}: {dur:.1f}s @ {t0:.1f}s — {slide.title} (your voice)")
     raw = SEG_DIR / "combined_raw.mp4"
     concat_segments(segments, raw)
-    apply_playback_speed(raw, VIDEO_PATH, PLAYBACK_SPEED)
+    if abs(PLAYBACK_SPEED - 1.0) < 0.01:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(raw), "-c", "copy", "-movflags", "+faststart", str(VIDEO_PATH)],
+            check=True,
+        )
+    else:
+        apply_playback_speed(raw, VIDEO_PATH, PLAYBACK_SPEED)
     out_dur = probe_duration(VIDEO_PATH)
-    print(
-        f"Wrote {VIDEO_PATH} (~{out_dur:.0f}s after {PLAYBACK_SPEED}× speed, voice: ronit-voice-source.m4a)"
-    )
+    print(f"Wrote {VIDEO_PATH} (~{out_dur:.0f}s, natural speed, voice: ronit-voice-source.m4a)")
 
 
 async def build_async_tts() -> None:

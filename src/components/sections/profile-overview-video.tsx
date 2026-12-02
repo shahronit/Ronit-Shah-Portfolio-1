@@ -1,23 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 
 const VIDEO_SRC = "/videos/ronit-experience-skills.mp4";
 const VIDEO_DOWNLOAD_NAME = "Ronit-Shah-Experience-Overview.mp4";
-const DEFAULT_PLAYBACK_RATE = 1.15;
 
 export function ProfileOverviewVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (el) {
-      el.playbackRate = DEFAULT_PLAYBACK_RATE;
-    }
-  }, []);
-
   return (
     <section className="mt-12 overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal text-ivory">
       <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
@@ -27,13 +16,12 @@ export function ProfileOverviewVideo() {
             Experience & skills walkthrough
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ivory/80 sm:text-base">
-            Voiced with your recording from Google Drive, synced to six slides (intro → experience with
-            employer logos → skills → certifications → open source → contact). Exported at 1.25×; the player
-            defaults to 1.15× so you can slow down with controls.
+            Your recorded narration drives each slide—intro, career journey with employer logos, skills,
+            certifications, open-source work, and contact—at normal playback speed. Slide changes follow
+            natural pauses in your audio.
           </p>
           <p className="mt-4 text-xs text-ivory/60">
-            Replace voice: update{" "}
-            <code className="rounded bg-white/10 px-1.5 py-0.5">public/videos/ronit-voice-source.m4a</code>{" "}
+            Sync tuning: edit <code className="rounded bg-white/10 px-1.5 py-0.5">slide-timestamps.json</code>{" "}
             then <code className="rounded bg-white/10 px-1.5 py-0.5">npm run generate:profile-video</code>
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -61,7 +49,6 @@ export function ProfileOverviewVideo() {
         </div>
         <div className="relative aspect-video w-full bg-black lg:aspect-auto lg:min-h-[320px]">
           <video
-            ref={videoRef}
             className="h-full w-full object-contain"
             controls
             playsInline

@@ -1,0 +1,13 @@
+{
+  "source": "ronit-voice-source.m4a",
+  "cuts_seconds": [
+    0.0,
+    10.11,
+    34.45,
+    66.15,
+    94.85,
+    121.31,
+    152.58
+  ],
+  "note": "Edit cuts to match your narration; re-run npm run generate:profile-video"
+}
