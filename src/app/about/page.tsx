@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { profile, education, awards } from "@/content/profile";
-import { ProfileOverviewVideo } from "@/components/sections/profile-overview-video";
+import { Panel3D } from "@/components/3d/panel-3d";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -17,17 +17,18 @@ export default function AboutPage() {
         <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
           Quality engineered for the Salesforce stack
         </h1>
-        <figure className="mt-10 overflow-hidden rounded-2xl border border-charcoal/10">
-          <Image
-            src={profile.profileImage}
-            alt={`${profile.fullName}, professional headshot`}
-            width={682}
-            height={1024}
-            className="h-auto w-full max-h-[420px] object-cover object-top"
-            sizes="(max-width: 768px) 100vw, 672px"
-          />
-        </figure>
-        <ProfileOverviewVideo />
+        <Panel3D className="mt-10 max-w-2xl" depth="lg" tilt={6}>
+          <figure className="overflow-hidden">
+            <Image
+              src={profile.profileImage}
+              alt={`${profile.fullName}, professional headshot`}
+              width={682}
+              height={1024}
+              className="h-auto w-full max-h-[420px] object-cover object-top"
+              sizes="(max-width: 768px) 100vw, 672px"
+            />
+          </figure>
+        </Panel3D>
         <div className="mt-12 space-y-4 text-lg leading-relaxed text-charcoal/90">
           {profile.summaryNarrative.split("\n\n").map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HeroSection } from "@/components/sections/hero";
-import { ProfileOverviewVideo } from "@/components/sections/profile-overview-video";
+import { Portfolio3DShowcase } from "@/components/sections/portfolio-3d-showcase";
 import { EmployerLogosSection } from "@/components/sections/employer-logos";
 import { ImpactMetricsSection } from "@/components/sections/impact-metrics";
 import { GithubShowcaseSection } from "@/components/sections/github-showcase";
@@ -8,17 +8,14 @@ import { WorkGrid } from "@/components/portfolio/work-grid";
 import { expertise } from "@/content/expertise";
 import { projects } from "@/content/projects";
 import { buttonVariants } from "@/components/ui/button";
+import { Panel3D } from "@/components/3d/panel-3d";
 import { cn } from "@/lib/utils";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <section className="px-4 pb-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <ProfileOverviewVideo />
-        </div>
-      </section>
+      <Portfolio3DShowcase />
       <EmployerLogosSection />
       <ImpactMetricsSection />
       <section className="px-4 py-16 sm:px-6 lg:px-8">
@@ -51,12 +48,11 @@ export default function HomePage() {
           <h2 className="font-heading text-3xl font-semibold tracking-tight">Expertise</h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {expertise.slice(0, 3).map((item) => (
-              <li
-                key={item.id}
-                className="rounded-2xl border border-charcoal/10 p-6 transition-colors hover:border-violet/40"
-              >
-                <h3 className="font-heading text-lg font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm text-muted">{item.description}</p>
+              <li key={item.id}>
+                <Panel3D innerClassName="p-6" tilt={5} depth="sm">
+                  <h3 className="font-heading text-lg font-semibold">{item.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{item.description}</p>
+                </Panel3D>
               </li>
             ))}
           </ul>

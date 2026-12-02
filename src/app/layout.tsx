@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </>
         ) : null}
       </head>
-      <body className="min-h-full flex flex-col bg-ivory font-sans text-charcoal antialiased">
+      <body className="portfolio-3d-root min-h-full flex flex-col bg-ivory font-sans text-charcoal antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-violet focus:px-4 focus:py-2 focus:text-white"

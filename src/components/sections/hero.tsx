@@ -5,6 +5,7 @@ import { profile } from "@/content/profile";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AnimatedBackdrop } from "@/components/graphics/animated-backdrop";
+import { Panel3D } from "@/components/3d/panel-3d";
 
 export function HeroSection() {
   return (
@@ -56,20 +57,22 @@ export function HeroSection() {
           </div>
         </div>
         <div className="reveal-delay relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="relative aspect-[3/4] max-h-[520px] w-full overflow-hidden rounded-2xl border border-charcoal/10 shadow-xl shadow-violet/10">
-            <Image
-              src={profile.profileImage}
-              alt={`${profile.fullName}, professional headshot`}
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 420px"
-              className="object-cover object-top"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent p-6 pt-16">
-              <p className="font-heading text-lg font-semibold text-ivory">{profile.fullName}</p>
-              <p className="mt-1 text-sm text-lime">7× Salesforce certified · ISTQB</p>
+          <Panel3D tilt={12} depth="lg" className="w-full">
+            <div className="relative aspect-[3/4] max-h-[520px] w-full overflow-hidden">
+              <Image
+                src={profile.profileImage}
+                alt={`${profile.fullName}, professional headshot`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 420px"
+                className="object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent p-6 pt-16">
+                <p className="font-heading text-lg font-semibold text-ivory">{profile.fullName}</p>
+                <p className="mt-1 text-sm text-lime">7× Salesforce certified · ISTQB</p>
+              </div>
             </div>
-          </div>
+          </Panel3D>
         </div>
       </div>
     </section>

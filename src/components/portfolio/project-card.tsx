@@ -3,24 +3,15 @@
 import Link from "next/link";
 import { WorkCoverImage } from "@/components/portfolio/work-cover-image";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
 import type { PortfolioProject } from "@/types";
 import { formatPeriod } from "@/lib/experience";
 import { BrandLogo } from "@/components/brands/brand-logo";
+import { Panel3D } from "@/components/3d/panel-3d";
 
 export function ProjectCard({ project }: { project: PortfolioProject }) {
-  const reduce = useReducedMotion();
-  const Wrapper = reduce ? "div" : motion.div;
-  const wrapperProps = reduce
-    ? {}
-    : {
-        whileHover: { y: -4 },
-        transition: { type: "spring" as const, stiffness: 320, damping: 22 },
-      };
-
   return (
-    <Wrapper {...wrapperProps}>
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-sm transition-shadow hover:shadow-xl">
+    <Panel3D className="h-full" tilt={8} depth="sm">
+      <article className="group flex h-full flex-col overflow-hidden bg-white">
         <div className="relative aspect-[16/10] min-h-[140px] overflow-hidden bg-charcoal">
           {project.coverImage ? (
             <WorkCoverImage src={project.coverImage} variant="card" />
@@ -64,6 +55,6 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           </Link>
         </div>
       </article>
-    </Wrapper>
+    </Panel3D>
   );
 }

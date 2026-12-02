@@ -30,6 +30,6 @@ See README sections in prior docs: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `NEXT_P
 
 Replace `public/documents/Ronit-Shah-Resume.pdf` and run `node scripts/resume-diff.mjs`. See [docs/RESUME_UPDATE.md](docs/RESUME_UPDATE.md).
 
-### Profile overview video
+### Optional profile video (not embedded on the site)
 
-`npm run generate:profile-video` builds a **3D presenter** overview (`VIDEO_STYLE=3d`, default): depth-framed slides, Ken Burns motion, and your headshot bubble, with one narration track per slide (`public/videos/SLIDE_NARRATION_SCRIPT.md`). For **your voice and delivery**, add `01_01-intro.m4a` … `06_06-connect.m4a` under `public/videos/narration-by-slide/`. Flat layout: `VIDEO_STYLE=flat`. Requires Python 3, Pillow, `cairosvg`, `ffmpeg`, `edge-tts`.
+The live portfolio uses the **3D interactive showcase** on the home page. To regenerate a separate MP4 for social or download: `npm run generate:profile-video` (see `public/videos/SLIDE_NARRATION_SCRIPT.md`).
