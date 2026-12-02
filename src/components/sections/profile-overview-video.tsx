@@ -13,18 +13,17 @@ export function ProfileOverviewVideo() {
         <div className="p-6 sm:p-8 lg:p-10">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">Overview</p>
           <h2 className="mt-3 font-heading text-2xl font-semibold sm:text-3xl">
-            Experience & skills walkthrough
+            3D presenter walkthrough
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ivory/80 sm:text-base">
-            Six chapters—intro, experience with employer logos, skills, credentials, open-source GitHub work,
-            and contact—each with narration that matches what you see on that slide. The slide stays up for
-            exactly as long as that chapter&apos;s audio plays.
+            Your headshot presents six depth-framed chapters—intro through contact—with narration written for
+            executive delivery. Each slide stays on screen for its matching voice track. Swap in your real
+            voiceover anytime with per-slide clips from{" "}
+            <code className="rounded bg-white/10 px-1.5 py-0.5">SLIDE_NARRATION_SCRIPT.md</code>.
           </p>
           <p className="mt-4 text-xs text-ivory/60">
-            To use your own voice: record one clip per slide using{" "}
-            <code className="rounded bg-white/10 px-1.5 py-0.5">public/videos/SLIDE_NARRATION_SCRIPT.md</code>, save
-            under <code className="rounded bg-white/10 px-1.5 py-0.5">narration-by-slide/</code>, then{" "}
-            <code className="rounded bg-white/10 px-1.5 py-0.5">npm run generate:profile-video</code>
+            Regenerate: <code className="rounded bg-white/10 px-1.5 py-0.5">VIDEO_STYLE=3d npm run generate:profile-video</code>{" "}
+            (default). Flat layout: <code className="rounded bg-white/10 px-1.5 py-0.5">VIDEO_STYLE=flat</code>
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

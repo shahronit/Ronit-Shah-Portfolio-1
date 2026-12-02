@@ -13,7 +13,7 @@ from pathlib import Path
 
 import cairosvg
 import edge_tts
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "public" / "videos" / "slides"
@@ -29,6 +29,12 @@ SEGMENT_PAD_S = 0.0
 TIMESTAMPS_PATH = ROOT / "public" / "videos" / "slide-timestamps.json"
 NARRATION_BY_SLIDE_DIR = ROOT / "public" / "videos" / "narration-by-slide"
 NARRATION_SCRIPT = ROOT / "public/videos/SLIDE_NARRATION_SCRIPT.md"
+HEADSHOT = ROOT / "public/images/profile/ronit-shah-headshot.jpg"
+ASSETS_DIR = ROOT / "public/videos/assets"
+DEPTH_DIR = ROOT / "public/videos/slides-3d"
+PRESENTER_PATH = ASSETS_DIR / "presenter-bubble.png"
+VOICE_REF_WAV = ROOT / "public/videos/ronit-voice-reference.wav"
+FPS = 30
 
 BG = (28, 28, 30)
 VIOLET = (107, 70, 193)
@@ -305,11 +311,11 @@ SLIDES: list[Slide] = [
         "Introduction",
         "",
         (
-            "Hi — I'm Ronit N. Shah, Senior Salesforce Q A Engineer in Ahmedabad. "
-            "This opening slide summarizes who I am: more than six years in software testing, "
-            "Salesforce-focused Q A since twenty twenty-two, and hands-on work across Sales, Service, Experience Cloud, "
-            "B2B Commerce, and Field Service. "
-            "I deliver traceable S T L C, U A T partnership, and A I-assisted regression so every release ships with confidence."
+            "Hello, and thank you for watching. I'm Ronit N. Shah, Senior Salesforce Q A Engineer in Ahmedabad. "
+            "I'll present my practice the way I deliver on engagements—clear, structured, and grounded in outcomes. "
+            "On this slide: six plus years in software testing, Salesforce Q A since twenty twenty-two, "
+            "and depth across Sales, Service, Experience Cloud, B2B Commerce, and Field Service, "
+            "with traceable S T L C, strong U A T partnership, and A I-assisted regression."
         ),
         "intro",
     ),
@@ -318,10 +324,10 @@ SLIDES: list[Slide] = [
         "Experience",
         "",
         (
-            "This experience slide walks through three employers, each with its logo. "
-            "At Astound Digital — today — I'm a Q A Consultant on multicloud Salesforce: Playwright, Jira, and Experience Cloud. "
-            "At Tech Mahindra I was Senior Test Engineer and Q A Lead on Salesforce e-commerce, growing the team from two to twenty-five plus. "
-            "At Lodestone Software Services I was Q A Analyst, building B D D, integration, and S Q L validation for enterprise commerce."
+            "Let's walk through my career—each employer is on screen with its logo. "
+            "Today at Astound Digital, I'm Q A Consultant on multicloud Salesforce programs: Playwright, Jira, Experience Cloud. "
+            "At Tech Mahindra, Senior Test Engineer and Q A Lead—Salesforce e-commerce, scaling quality from two engineers to twenty-five plus. "
+            "Earlier at Lodestone Software Services, Q A Analyst—B D D, integration testing, and S Q L-backed validation for enterprise commerce."
         ),
         "experience",
     ),
@@ -330,10 +336,10 @@ SLIDES: list[Slide] = [
         "Skills",
         "",
         (
-            "The skills slide has three columns. "
-            "Salesforce stacks: Sales, Service, Experience Cloud, B2B Commerce, Field Service, and platform configuration. "
-            "Testing discipline: traceable S T L C, B D D, Postman and GraphQL APIs, and integration data checks. "
-            "Automation and A I: MCP-assisted Playwright, Selenium Java, U T A M flows, and agents that accelerate test design."
+            "How I execute quality—three pillars on this slide. "
+            "First, Salesforce stacks: configuration, workflows, portals, catalog-to-checkout, Field Service. "
+            "Second, testing discipline: traceable S T L C, B D D, Postman and GraphQL, integration and data reconciliation. "
+            "Third, automation and A I: MCP Playwright for Lightning, Selenium Java regression, U T A M, and agents that speed up test design."
         ),
         "skills",
     ),
@@ -342,10 +348,10 @@ SLIDES: list[Slide] = [
         "Credentials",
         "",
         (
-            "On the credentials slide you'll see seven Salesforce certifications — business analyst, administrator, "
-            "Experience Cloud, and Agentforce tracks — plus I S T Q B Foundation. "
-            "I earned Pat on Back and Bravo recognition at Tech Mahindra. "
-            "Education: M C A from CHARUSAT and B Sc I T from K. J. Somaiya, Mumbai."
+            "Credentials matter when stakeholders need trust fast. "
+            "Seven Salesforce certifications on screen—including business analyst, administrator, Experience Cloud, and Agentforce—"
+            "plus I S T Q B Foundation. "
+            "Pat on Back and Bravo awards at Tech Mahindra, and formal education: M C A from CHARUSAT, B Sc I T from K. J. Somaiya, Mumbai."
         ),
         "credentials",
     ),
@@ -354,9 +360,10 @@ SLIDES: list[Slide] = [
         "Open source",
         "",
         (
-            "This open-source slide highlights github dot com slash shahronit. "
-            "Salesforce Q A Studio, Permission Set Intelligence, API Testing Agent, U T A M A I Agent, LayerLens, "
-            "and accessibility, performance, and voice Q A agents — ten public repos linked from this portfolio."
+            "I don't only test products—I ship tooling. "
+            "On GitHub at shahronit you'll find Salesforce Q A Studio, permission intelligence, API and U T A M agents, LayerLens, "
+            "and accessibility, performance, and voice Q A utilities. "
+            "Ten public repositories are wired into this portfolio for evidence, not claims."
         ),
         "opensource",
     ),
@@ -365,10 +372,10 @@ SLIDES: list[Slide] = [
         "Connect",
         "",
         (
-            "The final slide is how to reach me: email ronit dot shah twenty ten at gmail dot com, "
-            "phone plus nine one seven six zero zero nine seven two eight nine one, Ahmedabad, "
-            "LinkedIn ronitshah twenty, GitHub shahronit, and download the resume P D F from this site. "
-            "Thanks for watching."
+            "If this aligns with your Salesforce quality goals, let's connect. "
+            "Email ronit dot shah twenty ten at gmail dot com, LinkedIn ronitshah twenty, GitHub shahronit—"
+            "details and resume download are on this slide. "
+            "I'm Ronit N. Shah. Thank you for your time—I look forward to the conversation."
         ),
         "connect",
     ),
@@ -393,10 +400,155 @@ def probe_duration(path: Path) -> float:
     return float(data["format"]["duration"])
 
 
+def video_style() -> str:
+    return os.environ.get("VIDEO_STYLE", "3d").strip().lower()
+
+
+def tts_speaking_rate() -> str:
+    """Slightly slower delivery—closer to a thoughtful voiceover read."""
+    return os.environ.get("TTS_RATE", "-10%")
+
+
+def ensure_voice_reference_wav() -> Path | None:
+    if not VOICE_SOURCE.is_file():
+        return None
+    if VOICE_REF_WAV.is_file() and VOICE_REF_WAV.stat().st_mtime >= VOICE_SOURCE.stat().st_mtime:
+        return VOICE_REF_WAV
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(VOICE_SOURCE),
+            "-t",
+            "28",
+            "-ar",
+            "44100",
+            "-ac",
+            "1",
+            str(VOICE_REF_WAV),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    return VOICE_REF_WAV
+
+
+def ensure_presenter_bubble() -> Path:
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    if not HEADSHOT.is_file():
+        raise FileNotFoundError(f"Headshot missing: {HEADSHOT}")
+    if PRESENTER_PATH.is_file():
+        try:
+            if PRESENTER_PATH.stat().st_mtime >= HEADSHOT.stat().st_mtime:
+                return PRESENTER_PATH
+        except OSError:
+            pass
+    size = 380
+    img = Image.open(HEADSHOT).convert("RGBA")
+    w, h = img.size
+    side = min(w, h)
+    left = (w - side) // 2
+    top = max(0, (h - side) // 3)
+    img = img.crop((left, top, left + side, top + side)).resize((size, size), Image.Resampling.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse((10, 10, size - 10, size - 10), fill=255)
+    img.putalpha(mask)
+    ring = Image.new("RGBA", (size + 20, size + 20), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(ring)
+    rd.ellipse((0, 0, size + 19, size + 19), outline=(*LIME, 255), width=7)
+    rd.ellipse((3, 3, size + 16, size + 16), outline=(*VIOLET, 200), width=3)
+    ring.paste(img, (10, 10), img)
+    canvas = Image.new("RGBA", (size + 64, size + 64), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", ring.size, (0, 0, 0, 160))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+    canvas.paste(shadow, (30, 30), shadow)
+    canvas.paste(ring, (22, 22), ring)
+    canvas.save(PRESENTER_PATH, "PNG")
+    return PRESENTER_PATH
+
+
+def compose_depth_frame(slide_png: Path) -> Path:
+    DEPTH_DIR.mkdir(parents=True, exist_ok=True)
+    out = DEPTH_DIR / slide_png.name
+    src = Image.open(slide_png).convert("RGB")
+    bg = src.resize((W, H), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(24))
+    bg = Image.eval(bg, lambda p: int(p * 0.32))
+    canvas = bg.convert("RGBA")
+    card_w, card_h = int(W * 0.86), int(H * 0.82)
+    card = src.resize((card_w, card_h), Image.Resampling.LANCZOS)
+    shadow = Image.new("RGBA", (card_w + 48, card_h + 48), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle(
+        (22, 22, card_w + 25, card_h + 25), radius=26, fill=(0, 0, 0, 150)
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    cx = (W - card_w) // 2 + 24
+    cy = (H - card_h) // 2 - 16
+    canvas.paste(shadow, (cx - 22, cy - 12), shadow)
+    canvas.paste(card, (cx, cy))
+    ImageDraw.Draw(canvas).rounded_rectangle(
+        (cx - 1, cy - 1, cx + card_w, cy + card_h), radius=18, outline=(*VIOLET, 100), width=3
+    )
+    canvas.convert("RGB").save(out, "PNG")
+    return out
+
+
+def build_segment_3d(bg_png: Path, presenter_png: Path, audio: Path, seg: Path) -> None:
+    dur = probe_duration(audio)
+    frames = max(2, int(dur * FPS) + 2)
+    vf = (
+        f"[0:v]scale={W}:{H}:flags=lanczos,"
+        f"zoompan=z='min(1.05,1.0+0.0001*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        f"d={frames}:s={W}x{H}:fps={FPS},format=yuv420p[base];"
+        f"[1:v]scale=420:-1,format=rgba[pres];"
+        f"[base][pres]overlay=x=48:y=main_h-overlay_h-52:format=auto,format=yuv420p[v]"
+    )
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loop",
+            "1",
+            "-framerate",
+            str(FPS),
+            "-i",
+            str(bg_png),
+            "-loop",
+            "1",
+            "-framerate",
+            str(FPS),
+            "-i",
+            str(presenter_png),
+            "-i",
+            str(audio),
+            "-filter_complex",
+            vf,
+            "-map",
+            "[v]",
+            "-map",
+            "2:a",
+            "-c:v",
+            "libx264",
+            "-tune",
+            "stillimage",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-pix_fmt",
+            "yuv420p",
+            "-shortest",
+            str(seg),
+        ],
+        check=True,
+    )
+
+
 async def synthesize(slide: Slide, idx: int) -> Path:
     NARR_DIR.mkdir(parents=True, exist_ok=True)
     mp3 = NARR_DIR / f"{idx:02d}_{slide.id}.mp3"
-    await edge_tts.Communicate(slide.narration, VOICE).save(str(mp3))
+    comm = edge_tts.Communicate(slide.narration, VOICE, rate=tts_speaking_rate())
+    await comm.save(str(mp3))
     return mp3
 
 
@@ -675,23 +827,33 @@ async def build_with_slide_narration() -> None:
     SEG_DIR.mkdir(parents=True, exist_ok=True)
     NARR_DIR.mkdir(parents=True, exist_ok=True)
     VIDEO_PATH.parent.mkdir(parents=True, exist_ok=True)
+    use_3d = video_style() == "3d"
+    presenter = ensure_presenter_bubble() if use_3d else None
+    voice_ref = ensure_voice_reference_wav()
+    if voice_ref:
+        print(f"  voice reference (for your timbre when you add clips): {voice_ref.relative_to(ROOT)}")
     segments: list[Path] = []
     used_personal = 0
+    style_note = "3D presenter" if use_3d else "flat"
     for i, slide in enumerate(SLIDES, start=1):
         user_clip = per_slide_recording(i, slide)
         if user_clip:
             audio = user_clip
-            label = f"your voice ({user_clip.name})"
+            label = f"your voiceover ({user_clip.name})"
             used_personal += 1
         else:
             audio = await synthesize(slide, i)
-            label = f"slide script · TTS"
+            label = f"professional script · paced TTS"
         dur = probe_duration(audio)
         png = OUT_DIR / f"slide_{i:02d}.png"
         seg = SEG_DIR / f"seg_{i:02d}.mp4"
-        build_segment(png, audio, seg)
+        if use_3d and presenter:
+            depth = compose_depth_frame(png)
+            build_segment_3d(depth, presenter, audio, seg)
+        else:
+            build_segment(png, audio, seg)
         segments.append(seg)
-        print(f"  slide {i}: {dur:.1f}s — {slide.title} ({label})")
+        print(f"  slide {i}: {dur:.1f}s — {slide.title} ({label}) [{style_note}]")
     raw = SEG_DIR / "combined_raw.mp4"
     concat_segments(segments, raw)
     if abs(PLAYBACK_SPEED - 1.0) < 0.01:

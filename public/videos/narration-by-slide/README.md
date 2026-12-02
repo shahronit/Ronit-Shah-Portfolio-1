@@ -17,4 +17,6 @@ Read the script in `../SLIDE_NARRATION_SCRIPT.md`, then run:
 npm run generate:profile-video
 ```
 
-Missing clips use text-to-speech for that slide only. The old single-file `ronit-voice-source.m4a` is **not** used unless you set `VIDEO_VOICE=monolith`.
+Missing clips use paced TTS with the professional script in `../SLIDE_NARRATION_SCRIPT.md`.
+
+**3D presenter mode (default):** your headshot appears in the lower-left while depth-framed slides animate. Record each clip in the same calm, professional tone as your `ronit-voice-source.m4a` sample—then drop files here and run `npm run generate:profile-video`.
