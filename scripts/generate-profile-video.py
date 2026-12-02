@@ -152,7 +152,8 @@ def draw_experience() -> Image.Image:
     y = 200
     for emp in employers:
         d.rounded_rectangle([56, y, W - 56, y + 210], radius=18, fill=CARD, outline=(70, 70, 75))
-        logo = load_logo(emp["logo"], 200, 72)
+        max_logo_w = 280 if emp["logo"].name == "lodestone.png" else 200
+        logo = load_logo(emp["logo"], max_logo_w, 72)
         if logo:
             paste_logo(img, logo, 90, y + 56)
         tx = 340

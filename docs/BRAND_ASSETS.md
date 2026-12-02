@@ -4,7 +4,7 @@
 |----------|------|--------|--------|
 | Astound Digital | `public/images/brands/astound.svg` | [Astound Digital](https://astounddigital.com/) CDN (`AD_FullLogo_Black.svg`) | Official wordmark (shown in full color on site backgrounds) |
 | Tech Mahindra | `public/images/brands/tech-mahindra.png` | [techmahindra.com](https://www.techmahindra.com/themes/custom/techm/logo-print.png) | Full-color print logo |
-| Lodestone (Tech Mahindra company) | `public/images/brands/lodestone.png` | [LinkedIn — lodestoneco](https://www.linkedin.com/company/lodestoneco/) | Company logo (200×200); white background removed for dark UI |
+| Lodestone (Tech Mahindra company) | `public/images/brands/lodestone.png` | [LinkedIn — lodestoneco](https://www.linkedin.com/company/lodestoneco/) | Cropped Lodestone wordmark from LinkedIn company image (~383×80) |
 
 Logos render in full color (no grayscale filter).
 

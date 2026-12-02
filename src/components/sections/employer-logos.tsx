@@ -1,15 +1,28 @@
 import Image from "next/image";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 
-/** Astound + Tech Mahindra logos downloaded from official sites — see docs/BRAND_ASSETS.md */
+/** Employer marks — see docs/BRAND_ASSETS.md */
 const logos = [
-  { src: "/images/brands/astound.svg", alt: "Astound Digital", width: 200, height: 40 },
-  { src: "/images/brands/tech-mahindra.png", alt: "Tech Mahindra", width: 180, height: 50 },
+  {
+    src: "/images/brands/astound.svg",
+    alt: "Astound Digital",
+    width: 200,
+    height: 40,
+    className: "h-10 w-auto max-h-12 object-contain sm:h-11",
+  },
+  {
+    src: "/images/brands/tech-mahindra.png",
+    alt: "Tech Mahindra",
+    width: 180,
+    height: 50,
+    className: "h-10 w-auto max-h-12 object-contain sm:h-11",
+  },
   {
     src: "/images/brands/lodestone.png",
     alt: "Lodestone, a Tech Mahindra company",
-    width: 48,
-    height: 48,
+    width: 192,
+    height: 40,
+    className: "h-10 w-auto min-w-[128px] max-h-12 object-contain sm:h-11 sm:min-w-[148px]",
   },
 ];
 
@@ -23,13 +36,13 @@ export function EmployerLogosSection() {
           </p>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-10 md:gap-16">
             {logos.map((logo) => (
-              <li key={logo.alt}>
+              <li key={logo.alt} className="flex items-center">
                 <Image
                   src={logo.src}
                   alt={logo.alt}
                   width={logo.width}
                   height={logo.height}
-                  className="h-10 w-auto max-h-12 object-contain"
+                  className={logo.className}
                 />
               </li>
             ))}

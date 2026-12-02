@@ -54,7 +54,7 @@ export default function ExperiencePage() {
               <h2 className="mt-1 font-heading text-xl font-semibold">{entry.role}</h2>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 {entry.brandLogo ? (
-                  <BrandLogo src={entry.brandLogo} alt={entry.organization} size="sm" />
+                  <BrandLogo src={entry.brandLogo} alt={entry.organization} size="md" />
                 ) : null}
                 <p className="text-muted">{entry.organization}</p>
               </div>
