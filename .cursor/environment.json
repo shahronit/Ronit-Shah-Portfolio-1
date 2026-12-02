@@ -1,0 +1,4 @@
+{
+  "install": "[ ! -d '/agent/repos/tmp-2744db7e2a392519' ] || cd '/agent/repos/tmp-2744db7e2a392519' || exit $?; npm ci",
+  "start": "[ ! -d '/agent/repos/tmp-2744db7e2a392519' ] || cd '/agent/repos/tmp-2744db7e2a392519' || exit $?; exec npm run dev"
+}
