@@ -32,4 +32,4 @@ Replace `public/documents/Ronit-Shah-Resume.pdf` and run `node scripts/resume-di
 
 ### Profile overview video
 
-`npm run generate:profile-video` builds `public/videos/ronit-experience-skills.mp4` using `public/videos/ronit-voice-source.m4a` (your recording) when present, else Edge TTS. Slide changes follow natural pauses in the recording (see `public/videos/slide-timestamps.json` to edit cuts). Plays at **normal speed**. Requires Python 3, Pillow, `cairosvg`, and `ffmpeg` (`pip install pillow cairosvg`; optional `edge-tts` for fallback).
+`npm run generate:profile-video` builds `public/videos/ronit-experience-skills.mp4` with **one audio track per slide** that matches the on-screen content (`public/videos/SLIDE_NARRATION_SCRIPT.md`). Default: Edge TTS; for your voice, add `01_01-intro.m4a` … `06_06-connect.m4a` under `public/videos/narration-by-slide/`. Legacy single-file sync: `VIDEO_VOICE=monolith` + `ronit-voice-source.m4a`. Requires Python 3, Pillow, `cairosvg`, `ffmpeg`, and `edge-tts` (`pip install pillow cairosvg edge-tts`).

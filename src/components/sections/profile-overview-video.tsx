@@ -16,13 +16,15 @@ export function ProfileOverviewVideo() {
             Experience & skills walkthrough
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ivory/80 sm:text-base">
-            Your recorded narration drives each slide—intro, career journey with employer logos, skills,
-            certifications, open-source work, and contact—at normal playback speed. Slide changes follow
-            natural pauses in your audio.
+            Six chapters—intro, experience with employer logos, skills, credentials, open-source GitHub work,
+            and contact—each with narration that matches what you see on that slide. The slide stays up for
+            exactly as long as that chapter&apos;s audio plays.
           </p>
           <p className="mt-4 text-xs text-ivory/60">
-            Sync tuning: edit <code className="rounded bg-white/10 px-1.5 py-0.5">slide-timestamps.json</code>{" "}
-            then <code className="rounded bg-white/10 px-1.5 py-0.5">npm run generate:profile-video</code>
+            To use your own voice: record one clip per slide using{" "}
+            <code className="rounded bg-white/10 px-1.5 py-0.5">public/videos/SLIDE_NARRATION_SCRIPT.md</code>, save
+            under <code className="rounded bg-white/10 px-1.5 py-0.5">narration-by-slide/</code>, then{" "}
+            <code className="rounded bg-white/10 px-1.5 py-0.5">npm run generate:profile-video</code>
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

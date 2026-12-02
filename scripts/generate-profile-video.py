@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import subprocess
 import textwrap
 from dataclasses import dataclass
@@ -26,6 +27,8 @@ VOICE = "en-IN-PrabhatNeural"
 PLAYBACK_SPEED = 1.0
 SEGMENT_PAD_S = 0.0
 TIMESTAMPS_PATH = ROOT / "public" / "videos" / "slide-timestamps.json"
+NARRATION_BY_SLIDE_DIR = ROOT / "public" / "videos" / "narration-by-slide"
+NARRATION_SCRIPT = ROOT / "public/videos/SLIDE_NARRATION_SCRIPT.md"
 
 BG = (28, 28, 30)
 VIOLET = (107, 70, 193)
@@ -302,10 +305,11 @@ SLIDES: list[Slide] = [
         "Introduction",
         "",
         (
-            "Hello. I'm Ronit N. Shah, a Senior Salesforce Q A Engineer and consultant based in Ahmedabad, India. "
-            "For more than six years I've worked in software testing, with a Salesforce-focused practice since twenty twenty-two. "
-            "I help enterprises validate Sales Cloud, Service Cloud, Experience Cloud, B2B Commerce, and Field Service—"
-            "with traceable quality from requirements analysis through production sign-off."
+            "Hi — I'm Ronit N. Shah, Senior Salesforce Q A Engineer in Ahmedabad. "
+            "This opening slide summarizes who I am: more than six years in software testing, "
+            "Salesforce-focused Q A since twenty twenty-two, and hands-on work across Sales, Service, Experience Cloud, "
+            "B2B Commerce, and Field Service. "
+            "I deliver traceable S T L C, U A T partnership, and A I-assisted regression so every release ships with confidence."
         ),
         "intro",
     ),
@@ -314,13 +318,10 @@ SLIDES: list[Slide] = [
         "Experience",
         "",
         (
-            "My professional journey spans three employers, shown here with their logos. "
-            "Today at Astound Digital, I'm a Q A Consultant owning full-cycle Salesforce Q A across multicloud programs—"
-            "from test design and Experience Cloud storefronts to integrations and MCP-assisted Playwright regression. "
-            "At Tech Mahindra, I served as Senior Test Engineer and Q A Lead, scaling our team from two to more than twenty-five engineers "
-            "and leading fourteen people across two Salesforce-integrated e-commerce product lines. "
-            "I started at Lodestone Software Services as a Q A Analyst, building strong foundations in B D D, integration testing, "
-            "and S Q L-backed validation for enterprise web and commerce applications."
+            "This experience slide walks through three employers, each with its logo. "
+            "At Astound Digital — today — I'm a Q A Consultant on multicloud Salesforce: Playwright, Jira, and Experience Cloud. "
+            "At Tech Mahindra I was Senior Test Engineer and Q A Lead on Salesforce e-commerce, growing the team from two to twenty-five plus. "
+            "At Lodestone Software Services I was Q A Analyst, building B D D, integration, and S Q L validation for enterprise commerce."
         ),
         "experience",
     ),
@@ -329,10 +330,10 @@ SLIDES: list[Slide] = [
         "Skills",
         "",
         (
-            "Here's how I work day to day. I combine disciplined S T L C execution with hands-on Salesforce platform validation—"
-            "workflow and assignment rules, Lightning U I, portals, catalog-to-checkout commerce flows, and bidirectional integration checks. "
-            "I partner with Product Owners through U A T, exercise APIs with Postman and GraphQL, and blend Selenium Java suites "
-            "with MCP-assisted Playwright for Lightning regression. I also build and maintain open-source A I agents that support test design and automation."
+            "The skills slide has three columns. "
+            "Salesforce stacks: Sales, Service, Experience Cloud, B2B Commerce, Field Service, and platform configuration. "
+            "Testing discipline: traceable S T L C, B D D, Postman and GraphQL APIs, and integration data checks. "
+            "Automation and A I: MCP-assisted Playwright, Selenium Java, U T A M flows, and agents that accelerate test design."
         ),
         "skills",
     ),
@@ -341,10 +342,10 @@ SLIDES: list[Slide] = [
         "Credentials",
         "",
         (
-            "My credentials include seven Salesforce certifications—covering business analysis, platform administration, "
-            "Experience Cloud, and Agentforce—plus I S T Q B Foundation Level. "
-            "At Tech Mahindra I was recognized with Pat on Back and Bravo awards for delivery quality and cross-team coordination. "
-            "I hold an M C A from CHARUSAT and a B Sc in Information Technology from K. J. Somaiya College in Mumbai."
+            "On the credentials slide you'll see seven Salesforce certifications — business analyst, administrator, "
+            "Experience Cloud, and Agentforce tracks — plus I S T Q B Foundation. "
+            "I earned Pat on Back and Bravo recognition at Tech Mahindra. "
+            "Education: M C A from CHARUSAT and B Sc I T from K. J. Somaiya, Mumbai."
         ),
         "credentials",
     ),
@@ -353,11 +354,9 @@ SLIDES: list[Slide] = [
         "Open source",
         "",
         (
-            "Beyond client delivery, I publish open-source Q A tooling on GitHub under shahronit. "
-            "That includes Salesforce Q A Studio with A I agents and Jira integration, "
-            "a read-only permission intelligence agent, an API testing platform, U T A M automation, LayerLens for analytics Q A, "
-            "and accessibility and performance testing agents. "
-            "This portfolio links all ten of my public repositories so you can explore working code."
+            "This open-source slide highlights github dot com slash shahronit. "
+            "Salesforce Q A Studio, Permission Set Intelligence, API Testing Agent, U T A M A I Agent, LayerLens, "
+            "and accessibility, performance, and voice Q A agents — ten public repos linked from this portfolio."
         ),
         "opensource",
     ),
@@ -366,10 +365,10 @@ SLIDES: list[Slide] = [
         "Connect",
         "",
         (
-            "If you're hiring for Salesforce Q A, test automation leadership, or consulting, I'd welcome a conversation. "
-            "Email me at ronit dot shah twenty ten at gmail dot com, connect on LinkedIn at ronitshah twenty, "
-            "or browse my work on GitHub and this portfolio. "
-            "Thank you for watching—I'm Ronit N. Shah, and I look forward to helping your team ship with confidence."
+            "The final slide is how to reach me: email ronit dot shah twenty ten at gmail dot com, "
+            "phone plus nine one seven six zero zero nine seven two eight nine one, Ahmedabad, "
+            "LinkedIn ronitshah twenty, GitHub shahronit, and download the resume P D F from this site. "
+            "Thanks for watching."
         ),
         "connect",
     ),
@@ -626,32 +625,102 @@ def build_with_recorded_voice() -> None:
     print(f"Wrote {VIDEO_PATH} (~{out_dur:.0f}s, natural speed, voice: ronit-voice-source.m4a)")
 
 
-async def build_async_tts() -> None:
+def voice_mode() -> str:
+    """slides (default): narration matches each slide. monolith: slice ronit-voice-source.m4a."""
+    return os.environ.get("VIDEO_VOICE", "slides").strip().lower()
+
+
+def per_slide_recording(index: int, slide: Slide) -> Path | None:
+    if not NARRATION_BY_SLIDE_DIR.is_dir():
+        return None
+    tail = slide.id.split("-", 1)[-1]
+    for name in (
+        f"{index:02d}_{slide.id}.m4a",
+        f"{index:02d}_{slide.id}.mp3",
+        f"{index:02d}_{slide.id}.wav",
+        f"{index:02d}-{tail}.m4a",
+        f"{index:02d}-{tail}.mp3",
+    ):
+        path = NARRATION_BY_SLIDE_DIR / name
+        if path.is_file():
+            return path
+    return None
+
+
+def write_narration_script() -> None:
+    lines = [
+        "# Slide narration script",
+        "",
+        "Each slide has its own audio track. The video stays on a slide for exactly as long as that track plays.",
+        "",
+        "To use **your voice**, record six clips (one per slide) and save them in:",
+        "`public/videos/narration-by-slide/` as `01_01-intro.m4a`, `02_02-experience.m4a`, …",
+        "",
+        "Read the lines below (or paraphrase while describing what is on screen).",
+        "",
+    ]
+    for i, slide in enumerate(SLIDES, start=1):
+        lines.append(f"## Slide {i} — {slide.title}")
+        lines.append(f"**File:** `{i:02d}_{slide.id}.m4a`")
+        lines.append("")
+        lines.append(slide.narration.strip())
+        lines.append("")
+    NARRATION_SCRIPT.parent.mkdir(parents=True, exist_ok=True)
+    NARRATION_SCRIPT.write_text("\n".join(lines), encoding="utf-8")
+
+
+async def build_with_slide_narration() -> None:
     render_slides()
+    write_narration_script()
     SEG_DIR.mkdir(parents=True, exist_ok=True)
+    NARR_DIR.mkdir(parents=True, exist_ok=True)
     VIDEO_PATH.parent.mkdir(parents=True, exist_ok=True)
     segments: list[Path] = []
-    total = 0.0
+    used_personal = 0
     for i, slide in enumerate(SLIDES, start=1):
-        mp3 = await synthesize(slide, i)
-        dur = probe_duration(mp3)
-        total += dur + SEGMENT_PAD_S
+        user_clip = per_slide_recording(i, slide)
+        if user_clip:
+            audio = user_clip
+            label = f"your voice ({user_clip.name})"
+            used_personal += 1
+        else:
+            audio = await synthesize(slide, i)
+            label = f"slide script · TTS"
+        dur = probe_duration(audio)
         png = OUT_DIR / f"slide_{i:02d}.png"
         seg = SEG_DIR / f"seg_{i:02d}.mp4"
-        build_segment(png, mp3, seg, dur)
+        build_segment(png, audio, seg)
         segments.append(seg)
-        print(f"  slide {i}: {dur:.1f}s audio — {slide.title}")
+        print(f"  slide {i}: {dur:.1f}s — {slide.title} ({label})")
     raw = SEG_DIR / "combined_raw.mp4"
     concat_segments(segments, raw)
-    apply_playback_speed(raw, VIDEO_PATH, PLAYBACK_SPEED)
-    print(f"Wrote {VIDEO_PATH} (~{total / PLAYBACK_SPEED:.0f}s, voice: {VOICE})")
+    if abs(PLAYBACK_SPEED - 1.0) < 0.01:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(raw), "-c", "copy", "-movflags", "+faststart", str(VIDEO_PATH)],
+            check=True,
+        )
+    else:
+        apply_playback_speed(raw, VIDEO_PATH, PLAYBACK_SPEED)
+    out_dur = probe_duration(VIDEO_PATH)
+    if used_personal == len(SLIDES):
+        voice_note = "narration-by-slide (all clips)"
+    elif used_personal:
+        voice_note = f"narration-by-slide ({used_personal}/{len(SLIDES)} clips) + TTS"
+    else:
+        voice_note = f"TTS until you add clips in narration-by-slide/"
+    print(f"Wrote {VIDEO_PATH} (~{out_dur:.0f}s, {voice_note})")
+    print(f"Script for re-recording: {NARRATION_SCRIPT.relative_to(ROOT)}")
 
 
 def build_video() -> None:
-    if VOICE_SOURCE.exists():
+    mode = voice_mode()
+    if mode == "monolith" and VOICE_SOURCE.is_file():
+        print("VIDEO_VOICE=monolith — using ronit-voice-source.m4a time slices (may not match slide copy).")
         build_with_recorded_voice()
     else:
-        asyncio.run(build_async_tts())
+        if mode == "monolith" and not VOICE_SOURCE.is_file():
+            print("monolith voice file missing; falling back to per-slide narration.")
+        asyncio.run(build_with_slide_narration())
 
 
 if __name__ == "__main__":
