@@ -18,12 +18,10 @@ test("resume download link is present", async ({ page }) => {
   await expect(download).toHaveAttribute("href", /Ronit-Shah-Resume\.pdf/);
 });
 
-test("contact inquiry tabs", async ({ page }) => {
+test("contact details", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("tablist", { name: /Inquiry type/i })).toBeVisible();
-  await page.getByRole("tab", { name: "Automation" }).click();
-  await expect(page.getByRole("tabpanel")).toContainText(/Playwright/i);
-  await expect(page.getByRole("link", { name: /Email Ronit/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Reach me/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /ronit\.shah2010@gmail\.com/i })).toBeVisible();
 });
 
 test("case study shows GitHub panel", async ({ page }) => {

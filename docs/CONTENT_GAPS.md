@@ -33,5 +33,5 @@ Items missing from the resume that block richer case studies or galleries. **Do 
 
 ## Contact & analytics
 
-- Contact page uses mailto / LinkedIn tabs (no form API)
+- Contact page lists email, phone, LinkedIn, GitHub, and resume (no form)
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_SITE_URL` for production SEO/analytics

@@ -24,7 +24,7 @@ Open [http://localhost:3847](http://localhost:3847).
 
 ## Environment variables
 
-Optional: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`. Contact is email/LinkedIn via the Contact page (no server-side form).
+Optional: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
 
 ## Resume updates
 
