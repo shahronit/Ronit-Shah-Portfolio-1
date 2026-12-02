@@ -26,10 +26,14 @@ describe("portfolio content invariants", () => {
     }
   });
 
-  it("does not list employer-only duplicates in selected work", () => {
-    const slugs = projects.map((p) => p.slug);
-    expect(slugs).not.toContain("astound-salesforce-multicloud");
-    expect(slugs).not.toContain("tech-mahindra-salesforce-ecommerce");
+  it("maps every synced public repo to exactly one selected work entry", () => {
+    const repoNames = new Set(githubRepos.map((r) => r.fullName));
+    const mapped = projects.map((p) => p.githubRepo).filter(Boolean);
+    expect(mapped.length).toBe(githubRepos.length);
+    for (const fullName of mapped) {
+      expect(repoNames.has(fullName!)).toBe(true);
+    }
+    expect(new Set(mapped).size).toBe(mapped.length);
   });
 
   it("does not attach invented defect or test-count metrics to case studies", () => {

@@ -35,7 +35,7 @@ export function SiteFooter() {
             {profile.email}
           </a>
           <Link href="/contact" className="text-ivory/80 hover:text-ivory">
-            Start a project
+            Contact
           </Link>
         </div>
       </div>

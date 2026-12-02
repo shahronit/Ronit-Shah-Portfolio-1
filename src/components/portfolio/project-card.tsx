@@ -21,26 +21,28 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
     <Wrapper {...wrapperProps}>
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-sm transition-shadow hover:shadow-xl">
-        <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-charcoal via-violet/90 to-charcoal">
+        <div className="relative aspect-[16/10] overflow-hidden bg-charcoal">
           {project.coverImage ? (
             <Image
               src={project.coverImage}
               alt=""
               fill
-              className="object-cover opacity-30 mix-blend-screen"
+              className="object-cover"
               sizes="(max-width: 768px) 100vw, 33vw"
             />
-          ) : null}
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent" />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-br from-charcoal via-violet/90 to-charcoal" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
           <div className="absolute inset-0 flex flex-col justify-between p-6 text-ivory">
             {project.brandLogo ? (
               <BrandLogo src={project.brandLogo} alt="" size="sm" />
             ) : (
-              <span className="text-xs uppercase tracking-widest text-lime/80">{project.category}</span>
+              <span className="text-xs uppercase tracking-widest text-lime/90">{project.category}</span>
             )}
             <div className="flex items-end justify-between gap-2">
-              <span className="font-heading text-2xl font-semibold">{project.coverLabel}</span>
-              <span className="text-xs uppercase tracking-widest text-ivory/70">{project.category}</span>
+              <span className="font-heading text-2xl font-semibold drop-shadow-sm">{project.coverLabel}</span>
+              <span className="text-xs uppercase tracking-widest text-ivory/80">{project.category}</span>
             </div>
           </div>
         </div>

@@ -56,18 +56,23 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <BrandLogo src={project.brandLogo} alt={project.clientOrBrand} />
           </div>
         ) : null}
-        <div className="relative mt-10 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-violet to-charcoal text-ivory">
+        <div className="relative mt-10 flex aspect-[16/9] items-end overflow-hidden rounded-2xl bg-charcoal text-ivory">
           {project.coverImage ? (
             <Image
               src={project.coverImage}
               alt=""
               fill
-              className="object-cover opacity-25"
+              className="object-cover"
               sizes="(max-width: 768px) 100vw, 720px"
               priority
             />
-          ) : null}
-          <span className="relative font-heading text-4xl font-semibold">{project.coverLabel}</span>
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-br from-violet to-charcoal" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent" />
+          <span className="relative p-8 font-heading text-4xl font-semibold drop-shadow-md">
+            {project.coverLabel}
+          </span>
         </div>
         <section className="mt-12">
           <h2 className="font-heading text-xl font-semibold">Objective</h2>

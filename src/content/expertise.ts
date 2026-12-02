@@ -43,7 +43,7 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Protects order, catalog and customer data across systems.",
     tools: ["Postman", "GraphQL", "SQL"],
-    relatedProjectSlugs: ["api-testing-agent"],
+    relatedProjectSlugs: ["api-testing-agent", "data-layer-layerlens"],
   },
   {
     id: "automation",
@@ -57,7 +57,7 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Shortens regression cycles without sacrificing signal.",
     tools: ["Playwright", "Selenium", "Java"],
-    relatedProjectSlugs: ["mcp-playwright-lightning"],
+    relatedProjectSlugs: ["utam-ai-agent", "magento-automation"],
   },
   {
     id: "qa-leadership",
@@ -71,6 +71,6 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Aligns quality gates with release velocity.",
     tools: ["Jira", "Agile / Scrum"],
-    relatedProjectSlugs: [],
+    relatedProjectSlugs: ["coal-erp-web"],
   },
 ];

@@ -1,6 +1,7 @@
 import type { Award, EducationEntry, ImpactMetric, Profile } from "@/types";
 
 export const profile: Profile = {
+  brandMark: "RONIT N. SHAH",
   fullName: "Ronit N. Shah",
   designation: "Senior Salesforce QA Engineer | Salesforce QA Consultant",
   headline: "Traceable quality across every Salesforce release.",

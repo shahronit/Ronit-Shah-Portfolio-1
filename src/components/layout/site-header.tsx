@@ -33,10 +33,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="font-heading text-sm font-semibold tracking-tight text-charcoal sm:text-base"
+          className="font-heading text-xs font-semibold tracking-[0.12em] text-charcoal sm:text-sm"
         >
-          {profile.fullName.split(" ")[0]}
-          <span className="text-violet">.</span>
+          {profile.brandMark}
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">

@@ -4,6 +4,8 @@ export type DateRange = {
 };
 
 export type Profile = {
+  /** Site header wordmark (e.g. stylized caps) */
+  brandMark: string;
   fullName: string;
   designation: string;
   headline: string;
@@ -57,10 +59,10 @@ export type ExpertiseCard = {
 };
 
 export type ProjectCategory =
-  | "Salesforce QA"
   | "Test Automation"
   | "AI & QA Innovation"
-  | "Leadership";
+  | "Web & ERP"
+  | "E-commerce";
 
 export type CaseStudySection = {
   id: string;
