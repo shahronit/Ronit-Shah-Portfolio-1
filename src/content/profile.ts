@@ -15,6 +15,7 @@ My focus is simple: make quality visible, traceable, and repeatable so stakehold
   email: "ronit.shah2010@gmail.com",
   phone: "+91 76009 72891",
   linkedIn: "https://www.linkedin.com/in/ronitshah20",
+  github: "https://github.com/ronit-shah",
   resumePath: "/documents/Ronit-Shah-Resume.pdf",
   languages: ["English", "Hindi", "Gujarati", "Marathi"],
   hobbies: [],

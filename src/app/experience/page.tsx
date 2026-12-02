@@ -3,6 +3,7 @@ import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { formatPeriod } from "@/lib/experience";
 import { buildMetadata } from "@/lib/seo";
+import { BrandLogo } from "@/components/brands/brand-logo";
 
 export const metadata = buildMetadata({
   title: "Experience",
@@ -51,7 +52,12 @@ export default function ExperiencePage() {
               />
               <p className="text-xs font-medium uppercase tracking-wide text-violet">{entry.type}</p>
               <h2 className="mt-1 font-heading text-xl font-semibold">{entry.role}</h2>
-              <p className="text-muted">{entry.organization}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                {entry.brandLogo ? (
+                  <BrandLogo src={entry.brandLogo} alt={entry.organization} size="sm" />
+                ) : null}
+                <p className="text-muted">{entry.organization}</p>
+              </div>
               <p className="mt-1 text-sm">{formatPeriod(entry.period)}</p>
               <ul className="mt-3 list-inside list-disc space-y-1 text-sm text-charcoal/85">
                 {entry.highlights.map((h) => (

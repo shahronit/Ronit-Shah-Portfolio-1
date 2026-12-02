@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { HeroSection } from "@/components/sections/hero";
+import { EmployerLogosSection } from "@/components/sections/employer-logos";
 import { ImpactMetricsSection } from "@/components/sections/impact-metrics";
+import { GithubShowcaseSection } from "@/components/sections/github-showcase";
 import { WorkGrid } from "@/components/portfolio/work-grid";
 import { expertise } from "@/content/expertise";
 import { buttonVariants } from "@/components/ui/button";
@@ -10,6 +12,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <EmployerLogosSection />
       <ImpactMetricsSection />
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
@@ -35,6 +38,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <GithubShowcaseSection />
       <section className="border-y border-charcoal/10 bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-heading text-3xl font-semibold tracking-tight">Expertise</h2>

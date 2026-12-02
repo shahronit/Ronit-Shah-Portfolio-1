@@ -3,6 +3,7 @@ import type { ExperienceEntry } from "@/types";
 export const experience: ExperienceEntry[] = [
   {
     id: "astound",
+    brandLogo: "/images/brands/astound.svg",
     organization: "Astound Digital India Pvt. Ltd.",
     role: "QA Consultant – Salesforce QA",
     period: { start: "2025-06", end: "present" },
@@ -18,6 +19,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "tech-mahindra",
+    brandLogo: "/images/brands/tech-mahindra.svg",
     organization: "Tech Mahindra",
     role: "Senior Test Engineer (QA Lead)",
     period: { start: "2022-01", end: "2025-05" },
@@ -33,6 +35,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "lodestone",
+    brandLogo: "/images/brands/lodestone.svg",
     organization: "Lodestone Software Services",
     role: "QA Analyst",
     period: { start: "2020-10", end: "2022-01" },

@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/content/projects";
 import { formatPeriod } from "@/lib/experience";
 import { buildMetadata, creativeWorkJsonLd } from "@/lib/seo";
+import { BrandLogo } from "@/components/brands/brand-logo";
+import { GithubCaseStudyPanel } from "@/components/github/github-case-study-panel";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -49,11 +52,23 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <p className="mt-2 text-muted">
           {project.clientOrBrand} · {formatPeriod(project.period)}
         </p>
-        <div
-          className="mt-10 flex aspect-[16/9] items-center justify-center rounded-2xl bg-gradient-to-br from-violet to-charcoal text-ivory"
-          aria-hidden
-        >
-          <span className="font-heading text-4xl font-semibold">{project.coverLabel}</span>
+        {project.brandLogo ? (
+          <div className="mt-6">
+            <BrandLogo src={project.brandLogo} alt={project.clientOrBrand} />
+          </div>
+        ) : null}
+        <div className="relative mt-10 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-violet to-charcoal text-ivory">
+          {project.coverImage ? (
+            <Image
+              src={project.coverImage}
+              alt=""
+              fill
+              className="object-cover opacity-25"
+              sizes="(max-width: 768px) 100vw, 720px"
+              priority
+            />
+          ) : null}
+          <span className="relative font-heading text-4xl font-semibold">{project.coverLabel}</span>
         </div>
         <section className="mt-12">
           <h2 className="font-heading text-xl font-semibold">Objective</h2>
@@ -61,7 +76,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </section>
         {project.channels.length > 0 && (
           <section className="mt-8">
-            <h2 className="font-heading text-xl font-semibold">Channels</h2>
+            <h2 className="font-heading text-xl font-semibold">Scope & platforms</h2>
             <p className="mt-2 text-muted">{project.channels.join(" · ")}</p>
           </section>
         )}
@@ -95,6 +110,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             ))}
           </section>
         ))}
+        <GithubCaseStudyPanel project={project} />
       </div>
     </article>
   );

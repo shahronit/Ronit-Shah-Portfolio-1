@@ -46,7 +46,7 @@ export function personJsonLd() {
     jobTitle: profile.designation,
     email: profile.email,
     telephone: profile.phone,
-    sameAs: [profile.linkedIn],
+    sameAs: [profile.linkedIn, profile.github],
     url: siteUrl,
   };
 }

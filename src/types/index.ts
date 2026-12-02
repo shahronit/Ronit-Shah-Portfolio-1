@@ -13,6 +13,7 @@ export type Profile = {
   email: string;
   phone: string;
   linkedIn: string;
+  github: string;
   resumePath: string;
   languages: string[];
   hobbies: string[];
@@ -41,6 +42,7 @@ export type ExperienceEntry = {
   highlights: string[];
   type: "internship" | "employment" | "freelance" | "volunteer" | "position";
   tools?: string[];
+  brandLogo?: string;
 };
 
 export type ExpertiseCard = {
@@ -72,12 +74,29 @@ export type PortfolioProject = {
   category: ProjectCategory;
   period: DateRange;
   coverLabel: string;
+  coverImage?: string;
+  brandLogo?: string;
   objective: string;
   channels: string[];
   contribution: string[];
   outcomes: string[];
   sections: CaseStudySection[];
   featured: boolean;
+  /** GitHub repo full name e.g. ronit-shah/my-repo */
+  githubRepo?: string;
+  /** Public repos related when main work is proprietary */
+  relatedGithubRepos?: string[];
+};
+
+export type GithubRepoMeta = {
+  fullName: string;
+  name: string;
+  url: string;
+  description: string | null;
+  language: string | null;
+  stars: number;
+  forks: number;
+  updatedAt: string;
 };
 
 export type Certification = {

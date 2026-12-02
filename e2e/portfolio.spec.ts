@@ -38,6 +38,11 @@ test("contact API unconfigured response", async ({ request }) => {
   expect([200, 503, 429]).toContain(res.status());
 });
 
+test("case study shows GitHub panel", async ({ page }) => {
+  await page.goto("/work/salesforce-qa-studio");
+  await expect(page.getByRole("heading", { name: /GitHub & repositories/i })).toBeVisible();
+});
+
 test("mobile navigation opens", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");

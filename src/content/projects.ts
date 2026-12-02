@@ -8,6 +8,9 @@ export const projects: PortfolioProject[] = [
     category: "Salesforce QA",
     period: { start: "2025-06", end: "present" },
     coverLabel: "Astound",
+    coverImage: "/images/graphics/salesforce-cloud.svg",
+    brandLogo: "/images/brands/astound.svg",
+    relatedGithubRepos: ["ronit-shah/Product-Size-Recommendation"],
     objective:
       "Deliver full-cycle Salesforce QA from requirements through production sign-off across Sales, Service, Experience Cloud, B2B Commerce/SFCC, and FSL.",
     channels: [
@@ -43,6 +46,9 @@ export const projects: PortfolioProject[] = [
     category: "Leadership",
     period: { start: "2022-01", end: "2025-05" },
     coverLabel: "Tech Mahindra",
+    coverImage: "/images/graphics/salesforce-cloud.svg",
+    brandLogo: "/images/brands/tech-mahindra.svg",
+    relatedGithubRepos: ["ronit-shah/Product-Size-Recommendation"],
     objective:
       "Lead quality for Salesforce-integrated e-commerce workflows while scaling QA capacity and release discipline.",
     channels: [
@@ -78,6 +84,8 @@ export const projects: PortfolioProject[] = [
     category: "AI & QA Innovation",
     period: { start: "2022-01", end: "present" },
     coverLabel: "QA Studio",
+    coverImage: "/images/graphics/salesforce-cloud.svg",
+    relatedGithubRepos: ["ronit-shah/Reddit_Hyperlink_Analysis"],
     objective:
       "STLC-based AI portal supporting requirement analysis, test design, QA workflows and test documentation.",
     channels: ["STLC", "Test documentation", "AI-assisted workflows"],
@@ -101,6 +109,8 @@ export const projects: PortfolioProject[] = [
     category: "AI & QA Innovation",
     period: { start: "2022-01", end: "present" },
     coverLabel: "PermSet IA",
+    coverImage: "/images/graphics/salesforce-cloud.svg",
+    relatedGithubRepos: ["ronit-shah/Encryption_Decryption"],
     objective:
       "Analyze object, field and record type permissions to streamline access validation and permission documentation.",
     channels: ["Salesforce security", "Access validation"],
@@ -116,6 +126,8 @@ export const projects: PortfolioProject[] = [
     category: "Test Automation",
     period: { start: "2022-01", end: "present" },
     coverLabel: "API Agent",
+    coverImage: "/images/graphics/salesforce-cloud.svg",
+    relatedGithubRepos: ["ronit-shah/Encryption_Decryption"],
     objective: "Support API test design and execution for Salesforce integrations.",
     channels: ["Postman", "GraphQL", "Integration QA"],
     contribution: ["AI-assisted API test design and execution support."],
@@ -130,6 +142,9 @@ export const projects: PortfolioProject[] = [
     category: "Test Automation",
     period: { start: "2025-06", end: "present" },
     coverLabel: "Playwright",
+    coverImage: "/images/graphics/salesforce-cloud.svg",
+    brandLogo: "/images/brands/astound.svg",
+    relatedGithubRepos: ["ronit-shah/Product-Size-Recommendation"],
     objective:
       "Automate Salesforce Lightning regression using MCP-assisted Playwright script generation and maintenance.",
     channels: ["Playwright", "Salesforce Lightning", "MCP / AI"],
@@ -147,6 +162,8 @@ export const projects: PortfolioProject[] = [
     category: "AI & QA Innovation",
     period: { start: "2022-01", end: "present" },
     coverLabel: "A11y / Perf",
+    coverImage: "/images/graphics/salesforce-cloud.svg",
+    relatedGithubRepos: ["ronit-shah/Reddit_Hyperlink_Analysis"],
     objective:
       "Support accessibility checks and performance testing activities to expand QA coverage.",
     channels: ["Accessibility", "Performance testing"],

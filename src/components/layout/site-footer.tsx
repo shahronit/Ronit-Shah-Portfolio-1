@@ -21,6 +21,14 @@ export function SiteFooter() {
             LinkedIn
           </a>
           <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ivory/80 hover:text-ivory"
+          >
+            GitHub
+          </a>
+          <a
             href={`mailto:${profile.email}`}
             className="text-ivory/80 hover:text-ivory"
           >
