@@ -32,4 +32,4 @@ Replace `public/documents/Ronit-Shah-Resume.pdf` and run `node scripts/resume-di
 
 ### Profile overview video
 
-`npm run generate:profile-video` builds `public/videos/ronit-experience-skills.mp4` (experience, skills, certs, GitHub). Requires Python 3 and Pillow (`pip install pillow`). Embedded on Home and About.
+`npm run generate:profile-video` builds `public/videos/ronit-experience-skills.mp4` (~3½ min voiceover). Requires Python 3, Pillow, `edge-tts`, and `cairosvg` (`pip install pillow edge-tts cairosvg`). Embedded on Home and About.

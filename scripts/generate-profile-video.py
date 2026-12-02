@@ -1,23 +1,34 @@
 #!/usr/bin/env python3
-"""Generate profile overview video slides and MP4. Run from repo root."""
+"""Generate voiced profile overview video. Run from repo root: npm run generate:profile-video"""
 from __future__ import annotations
 
+import asyncio
+import json
 import subprocess
 import textwrap
+from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 
+import cairosvg
+import edge_tts
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "public" / "videos" / "slides"
+NARR_DIR = ROOT / "public" / "videos" / "narration"
+SEG_DIR = ROOT / "public" / "videos" / "segments"
 VIDEO_PATH = ROOT / "public" / "videos" / "ronit-experience-skills.mp4"
+MANIFEST = ROOT / "public" / "videos" / "slide-manifest.json"
 W, H = 1920, 1080
+VOICE = "en-IN-PrabhatNeural"
 
 BG = (28, 28, 30)
 VIOLET = (107, 70, 193)
 LIME = (212, 255, 92)
 IVORY = (250, 248, 245)
 MUTED = (160, 155, 150)
+CARD = (40, 40, 44)
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -31,166 +42,407 @@ def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def wrap(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont, width: int) -> list[str]:
-    avg = max(12, fnt.size // 2)
-    chars = max(20, width // avg)
-    return textwrap.wrap(text, width=chars)
-
-
-def slide_base(title: str, subtitle: str = "") -> Image.Image:
+def slide_base(title: str, subtitle: str = "") -> tuple[Image.Image, ImageDraw.ImageDraw]:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 12], fill=VIOLET)
-    d.text((80, 72), title.upper(), font=font(56, True), fill=IVORY)
+    d.text((80, 72), title.upper(), font=font(52, True), fill=IVORY)
     if subtitle:
-        d.text((80, 148), subtitle, font=font(32), fill=MUTED)
+        d.text((80, 140), subtitle, font=font(30), fill=MUTED)
     return img, d
 
 
-def save_slide(idx: int, img: Image.Image) -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    img.save(OUT_DIR / f"slide_{idx:02d}.png", "PNG")
+def load_logo(path: Path, max_w: int, max_h: int) -> Image.Image | None:
+    if not path.exists():
+        return None
+    if path.suffix.lower() == ".svg":
+        png = cairosvg.svg2png(url=str(path), output_width=max_w * 2)
+        logo = Image.open(BytesIO(png)).convert("RGBA")
+    else:
+        logo = Image.open(path).convert("RGBA")
+    logo.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+    return logo
 
 
-def slide_intro() -> None:
-    img, d = slide_base("Ronit N. Shah", "Senior Salesforce QA Engineer · Ahmedabad, India")
+def paste_logo(img: Image.Image, logo: Image.Image, x: int, y: int) -> None:
+    img.paste(logo, (x, y), logo)
+
+
+def draw_bullets(d: ImageDraw.ImageDraw, items: list[str], x: int, y: int, size: int = 28, gap: int = 42) -> int:
+    for item in items:
+        for line in textwrap.wrap(item, width=52):
+            d.text((x, y), f"• {line}", font=font(size), fill=IVORY)
+            y += gap
+    return y
+
+
+@dataclass
+class Slide:
+    id: str
+    title: str
+    subtitle: str
+    narration: str
+    draw: str  # key into DRAWERS
+
+
+DRAWERS: dict[str, callable] = {}
+
+
+def register_draw(key: str):
+    def deco(fn):
+        DRAWERS[key] = fn
+        return fn
+    return deco
+
+
+@register_draw("intro")
+def draw_intro() -> Image.Image:
+    img, d = slide_base("Ronit N. Shah", "Senior Salesforce QA Engineer · Ahmedabad")
     headshot = ROOT / "public/images/profile/ronit-shah-headshot.jpg"
     if headshot.exists():
         photo = Image.open(headshot).convert("RGB")
-        photo = photo.resize((420, 560), Image.Resampling.LANCZOS)
-        img.paste(photo, (W - 500, 200))
-        d.rounded_rectangle([W - 510, 190, W - 70, 780], radius=24, outline=LIME, width=4)
-    body = (
-        "6+ years in software testing · Salesforce-focused delivery since 2022\n"
-        "Full-cycle QA across Sales, Service, Experience Cloud, B2B Commerce & FSL"
-    )
-    y = 260
-    for line in body.split("\n"):
-        d.text((80, y), line, font=font(34), fill=IVORY)
-        y += 52
-    d.text((80, H - 120), "Traceable quality across every Salesforce release.", font=font(36, True), fill=VIOLET)
-    save_slide(1, img)
-
-
-def slide_experience() -> None:
-    img, d = slide_base("Professional experience", "Employers & scope")
-    roles = [
-        ("Astound Digital", "QA Consultant — Salesforce QA", "2025 — Present", "Multicloud QA · Playwright · Jira"),
-        ("Tech Mahindra", "Senior Test Engineer (QA Lead)", "2022 — 2025", "E-commerce + Salesforce · Team 2 → 25+"),
-        ("Lodestone Software", "QA Analyst", "2020 — 2022", "E-commerce · BDD · SQL validation"),
+        photo = photo.resize((400, 530), Image.Resampling.LANCZOS)
+        img.paste(photo, (W - 480, 210))
+        d.rounded_rectangle([W - 492, 198, W - 72, 758], radius=24, outline=LIME, width=4)
+    bullets = [
+        "6+ years in software testing",
+        "Salesforce-focused QA since 2022",
+        "Sales · Service · Experience · Commerce · FSL",
+        "Traceable STLC · UAT · AI-assisted regression",
     ]
-    y = 220
-    for org, role, period, tag in roles:
-        d.rounded_rectangle([60, y, W - 60, y + 200], radius=20, fill=(40, 40, 44))
-        d.text((100, y + 28), org, font=font(40, True), fill=LIME)
-        d.text((100, y + 85), role, font=font(32), fill=IVORY)
-        d.text((100, y + 130), period, font=font(28), fill=MUTED)
-        d.text((100, y + 168), tag, font=font(26), fill=VIOLET)
+    draw_bullets(d, bullets, 80, 240, 32, 48)
+    d.text((80, H - 100), profile_tagline(), font=font(34, True), fill=VIOLET)
+    return img
+
+
+def profile_tagline() -> str:
+    return "Traceable quality across every Salesforce release."
+
+
+@register_draw("experience")
+def draw_experience() -> Image.Image:
+    img, d = slide_base("My professional journey", "Employers · roles · impact")
+    employers = [
+        {
+            "logo": ROOT / "public/images/brands/astound.svg",
+            "org": "Astound Digital",
+            "role": "QA Consultant — Salesforce QA",
+            "period": "Jun 2025 — Present",
+            "line": "Multicloud Salesforce QA · Playwright · Jira",
+        },
+        {
+            "logo": ROOT / "public/images/brands/tech-mahindra.png",
+            "org": "Tech Mahindra",
+            "role": "Senior Test Engineer (QA Lead)",
+            "period": "Jan 2022 — May 2025",
+            "line": "Salesforce e-commerce · Team scaled 2 → 25+",
+        },
+        {
+            "logo": ROOT / "public/images/brands/lodestone.svg",
+            "org": "Lodestone Software Services",
+            "role": "QA Analyst",
+            "period": "Oct 2020 — Jan 2022",
+            "line": "BDD · SQL validation · E-commerce QA",
+        },
+    ]
+    y = 200
+    for emp in employers:
+        d.rounded_rectangle([56, y, W - 56, y + 210], radius=18, fill=CARD, outline=(70, 70, 75))
+        logo = load_logo(emp["logo"], 200, 72)
+        if logo:
+            paste_logo(img, logo, 90, y + 56)
+        tx = 340
+        d.text((tx, y + 24), emp["org"], font=font(36, True), fill=LIME)
+        d.text((tx, y + 72), emp["role"], font=font(28), fill=IVORY)
+        d.text((tx, y + 112), emp["period"], font=font(26), fill=MUTED)
+        d.text((tx, y + 152), emp["line"], font=font(24), fill=VIOLET)
         y += 230
-    save_slide(2, img)
+    return img
 
 
-def slide_skills() -> None:
-    img, d = slide_base("Core skills", "Platforms · methods · tools")
-    columns = [
-        ("Salesforce QA", ["Sales & Service Cloud", "Experience Cloud", "B2B Commerce / SFCC", "Field Service Lightning", "Lightning UI & config rules"]),
-        ("Testing practice", ["STLC & traceability", "BDD & test design", "API / GraphQL (Postman)", "Integration & data reconciliation", "UAT with Product Owners"]),
-        ("Automation", ["Playwright (MCP-assisted)", "Selenium (Java)", "UTAM page objects", "AI QA agents & API suites"]),
+@register_draw("skills")
+def draw_skills() -> Image.Image:
+    img, d = slide_base("How I deliver quality", "Platforms · methods · automation")
+    cols = [
+        (
+            "Salesforce stacks",
+            ["Sales, Service, Experience Cloud", "B2B Commerce / SFCC", "Field Service Lightning", "Config, workflows & Lightning UI"],
+        ),
+        (
+            "Testing discipline",
+            ["STLC & traceability matrices", "BDD and acceptance criteria", "API / GraphQL with Postman", "Integration & data reconciliation"],
+        ),
+        (
+            "Automation & AI",
+            ["MCP-assisted Playwright", "Selenium (Java) regression", "UTAM page-object flows", "AI agents for STLC & APIs"],
+        ),
     ]
-    x_positions = [80, 680, 1280]
-    for x, (heading, items) in zip(x_positions, columns):
-        d.text((x, 220), heading, font=font(34, True), fill=LIME)
-        yy = 290
-        for item in items:
-            d.text((x, yy), f"• {item}", font=font(26), fill=IVORY)
-            yy += 44
-    save_slide(3, img)
+    xs = [70, 670, 1270]
+    for x, (head, items) in zip(xs, cols):
+        d.text((x, 210), head, font=font(32, True), fill=LIME)
+        draw_bullets(d, items, x, 270, 24, 38)
+    return img
 
 
-def slide_certs() -> None:
-    img, d = slide_base("Credentials", "7× Salesforce certified · ISTQB Foundation")
-    certs = [
-        "Business Analyst",
-        "Platform Administrator I",
-        "Platform Foundation",
+@register_draw("credentials")
+def draw_credentials() -> Image.Image:
+    img, d = slide_base("Credentials & recognition", "7× Salesforce · ISTQB Foundation")
+    left = [
+        "Salesforce Certified Business Analyst",
+        "Platform Administrator I & Platform Foundation",
         "Experience Cloud Consultant",
         "Agentforce Specialist",
+    ]
+    right = [
         "Agentforce Sales Consultant",
         "Agentforce Service Consultant",
         "ISTQB Foundation Level",
+        "Pat on Back & Bravo — Tech Mahindra",
     ]
     y = 230
-    col = 0
-    for i, c in enumerate(certs):
-        x = 100 + (col % 2) * 900
-        d.text((x, y), f"✓  {c}", font=font(30), fill=IVORY)
-        if i % 2 == 1:
-            y += 56
-        col += 1
-    d.text((80, H - 100), "Delivery awards: Pat on Back & Bravo — Tech Mahindra", font=font(28), fill=MUTED)
-    save_slide(4, img)
+    for a, b in zip(left, right):
+        d.text((80, y), f"✓  {a}", font=font(26), fill=IVORY)
+        d.text((960, y), f"✓  {b}", font=font(26), fill=IVORY)
+        y += 58
+    d.text((80, H - 90), "MCA — CHARUSAT · BSc IT — K. J. Somaiya, Mumbai", font=font(26), fill=MUTED)
+    return img
 
 
-def slide_innovation() -> None:
-    img, d = slide_base("Open-source QA innovation", "github.com/shahronit")
+@register_draw("opensource")
+def draw_opensource() -> Image.Image:
+    img, d = slide_base("Open-source QA tools", "github.com/shahronit")
     cover = ROOT / "public/images/work-covers/salesforce-qa-studio.jpg"
     if cover.exists():
-        ph = Image.open(cover).convert("RGB").resize((520, 325), Image.Resampling.LANCZOS)
-        img.paste(ph, (W - 600, 240))
-        d.rounded_rectangle([W - 610, 230, W - 70, 580], radius=16, outline=VIOLET, width=3)
-    bullets = [
-        "Salesforce QA Studio — STLC AI agents",
-        "Permission intelligence & API testing agents",
-        "UTAM AI Agent · LayerLens analytics QA",
-        "Accessibility & performance testing tools",
+        ph = Image.open(cover).convert("RGB").resize((500, 310), Image.Resampling.LANCZOS)
+        img.paste(ph, (W - 560, 220))
+        d.rounded_rectangle([W - 570, 210, W - 50, 550], radius=16, outline=VIOLET, width=3)
+    tools = [
+        "Salesforce QA Studio — STLC AI agents & Jira",
+        "Permission Set Intelligence — read-only audits",
+        "API Testing Agent · UTAM AI Agent · LayerLens",
+        "Accessibility, performance, and voice QA agents",
+        "10 public repositories on this portfolio",
+    ]
+    draw_bullets(d, tools, 80, 230, 30, 50)
+    return img
+
+
+@register_draw("connect")
+def draw_connect() -> Image.Image:
+    img, d = slide_base("Let's connect", "Salesforce QA · consulting · automation")
+    lines = [
+        ("ronit.shah2010@gmail.com", LIME, 38, True),
+        ("+91 76009 72891", IVORY, 32, False),
+        ("Ahmedabad, Gujarat, India", MUTED, 30, False),
+        ("linkedin.com/in/ronitshah20", IVORY, 28, False),
+        ("github.com/shahronit", IVORY, 28, False),
     ]
     y = 260
-    for b in bullets:
-        d.text((80, y), f"• {b}", font=font(32), fill=IVORY)
+    for text, color, size, bold in lines:
+        d.text((80, y), text, font=font(size, bold), fill=color)
         y += 56
-    d.text((80, H - 120), "10 public repositories linked on this portfolio", font=font(30), fill=LIME)
-    save_slide(5, img)
+    d.rounded_rectangle([80, 620, 620, 720], radius=16, fill=VIOLET)
+    d.text((120, 658), "Download my resume on this portfolio", font=font(30, True), fill=IVORY)
+    return img
 
 
-def slide_cta() -> None:
-    img, d = slide_base("Let's connect", "Salesforce QA consulting · test automation")
-    d.text((80, 280), "ronit.shah2010@gmail.com", font=font(40, True), fill=LIME)
-    d.text((80, 360), "+91 76009 72891 · Ahmedabad, India", font=font(32), fill=IVORY)
-    d.text((80, 440), "LinkedIn: linkedin.com/in/ronitshah20", font=font(30), fill=MUTED)
-    d.text((80, 500), "GitHub: github.com/shahronit", font=font(30), fill=MUTED)
-    d.rounded_rectangle([80, 600, 520, 700], radius=16, fill=VIOLET)
-    d.text((130, 638), "Download resume on portfolio", font=font(32, True), fill=IVORY)
-    save_slide(6, img)
+SLIDES: list[Slide] = [
+    Slide(
+        "01-intro",
+        "Introduction",
+        "",
+        (
+            "Hello. I'm Ronit N. Shah, a Senior Salesforce Q A Engineer and consultant based in Ahmedabad, India. "
+            "For more than six years I've worked in software testing, with a Salesforce-focused practice since twenty twenty-two. "
+            "I help enterprises validate Sales Cloud, Service Cloud, Experience Cloud, B2B Commerce, and Field Service—"
+            "with traceable quality from requirements analysis through production sign-off."
+        ),
+        "intro",
+    ),
+    Slide(
+        "02-experience",
+        "Experience",
+        "",
+        (
+            "My professional journey spans three employers, shown here with their logos. "
+            "Today at Astound Digital, I'm a Q A Consultant owning full-cycle Salesforce Q A across multicloud programs—"
+            "from test design and Experience Cloud storefronts to integrations and MCP-assisted Playwright regression. "
+            "At Tech Mahindra, I served as Senior Test Engineer and Q A Lead, scaling our team from two to more than twenty-five engineers "
+            "and leading fourteen people across two Salesforce-integrated e-commerce product lines. "
+            "I started at Lodestone Software Services as a Q A Analyst, building strong foundations in B D D, integration testing, "
+            "and S Q L-backed validation for enterprise web and commerce applications."
+        ),
+        "experience",
+    ),
+    Slide(
+        "03-skills",
+        "Skills",
+        "",
+        (
+            "Here's how I work day to day. I combine disciplined S T L C execution with hands-on Salesforce platform validation—"
+            "workflow and assignment rules, Lightning U I, portals, catalog-to-checkout commerce flows, and bidirectional integration checks. "
+            "I partner with Product Owners through U A T, exercise APIs with Postman and GraphQL, and blend Selenium Java suites "
+            "with MCP-assisted Playwright for Lightning regression. I also build and maintain open-source A I agents that support test design and automation."
+        ),
+        "skills",
+    ),
+    Slide(
+        "04-credentials",
+        "Credentials",
+        "",
+        (
+            "My credentials include seven Salesforce certifications—covering business analysis, platform administration, "
+            "Experience Cloud, and Agentforce—plus I S T Q B Foundation Level. "
+            "At Tech Mahindra I was recognized with Pat on Back and Bravo awards for delivery quality and cross-team coordination. "
+            "I hold an M C A from CHARUSAT and a B Sc in Information Technology from K. J. Somaiya College in Mumbai."
+        ),
+        "credentials",
+    ),
+    Slide(
+        "05-opensource",
+        "Open source",
+        "",
+        (
+            "Beyond client delivery, I publish open-source Q A tooling on GitHub under shahronit. "
+            "That includes Salesforce Q A Studio with A I agents and Jira integration, "
+            "a read-only permission intelligence agent, an API testing platform, U T A M automation, LayerLens for analytics Q A, "
+            "and accessibility and performance testing agents. "
+            "This portfolio links all ten of my public repositories so you can explore working code."
+        ),
+        "opensource",
+    ),
+    Slide(
+        "06-connect",
+        "Connect",
+        "",
+        (
+            "If you're hiring for Salesforce Q A, test automation leadership, or consulting, I'd welcome a conversation. "
+            "Email me at ronit dot shah twenty ten at gmail dot com, connect on LinkedIn at ronitshah twenty, "
+            "or browse my work on GitHub and this portfolio. "
+            "Thank you for watching—I'm Ronit N. Shah, and I look forward to helping your team ship with confidence."
+        ),
+        "connect",
+    ),
+]
+
+
+def probe_duration(path: Path) -> float:
+    out = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "json",
+            str(path),
+        ],
+        text=True,
+    )
+    data = json.loads(out)
+    return float(data["format"]["duration"])
+
+
+async def synthesize(slide: Slide, idx: int) -> Path:
+    NARR_DIR.mkdir(parents=True, exist_ok=True)
+    mp3 = NARR_DIR / f"{idx:02d}_{slide.id}.mp3"
+    await edge_tts.Communicate(slide.narration, VOICE).save(str(mp3))
+    return mp3
+
+
+def render_slides() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = []
+    for i, slide in enumerate(SLIDES, start=1):
+        img = DRAWERS[slide.draw]()
+        png = OUT_DIR / f"slide_{i:02d}.png"
+        img.save(png, "PNG")
+        manifest.append({"index": i, "id": slide.id, "title": slide.title, "image": png.name})
+    MANIFEST.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+
+def build_segment(png: Path, audio: Path, seg: Path, duration: float) -> None:
+    pad = 0.6
+    dur = duration + pad
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loop",
+            "1",
+            "-i",
+            str(png),
+            "-i",
+            str(audio),
+            "-c:v",
+            "libx264",
+            "-tune",
+            "stillimage",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-pix_fmt",
+            "yuv420p",
+            "-r",
+            "30",
+            "-vf",
+            f"scale={W}:{H},format=yuv420p",
+            "-t",
+            f"{dur:.3f}",
+            "-shortest",
+            str(seg),
+        ],
+        check=True,
+        capture_output=True,
+    )
+
+
+def concat_segments(segments: list[Path], out: Path) -> None:
+    list_file = SEG_DIR / "concat.txt"
+    list_file.write_text("".join(f"file '{s.resolve()}'\n" for s in segments), encoding="utf-8")
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(list_file),
+            "-c",
+            "copy",
+            "-movflags",
+            "+faststart",
+            str(out),
+        ],
+        check=True,
+    )
+
+
+async def build_async() -> None:
+    render_slides()
+    SEG_DIR.mkdir(parents=True, exist_ok=True)
+    VIDEO_PATH.parent.mkdir(parents=True, exist_ok=True)
+    segments: list[Path] = []
+    total = 0.0
+    for i, slide in enumerate(SLIDES, start=1):
+        mp3 = await synthesize(slide, i)
+        dur = probe_duration(mp3)
+        total += dur + 0.6
+        png = OUT_DIR / f"slide_{i:02d}.png"
+        seg = SEG_DIR / f"seg_{i:02d}.mp4"
+        build_segment(png, mp3, seg, dur)
+        segments.append(seg)
+        print(f"  slide {i}: {dur:.1f}s audio — {slide.title}")
+    concat_segments(segments, VIDEO_PATH)
+    print(f"Wrote {VIDEO_PATH} (~{total:.0f}s, voice: {VOICE})")
 
 
 def build_video() -> None:
-    slide_intro()
-    slide_experience()
-    slide_skills()
-    slide_certs()
-    slide_innovation()
-    slide_cta()
-    VIDEO_PATH.parent.mkdir(parents=True, exist_ok=True)
-    # 6s per slide, 1080p30
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-framerate",
-        "1/6",
-        "-i",
-        str(OUT_DIR / "slide_%02d.png"),
-        "-vf",
-        "fps=30,format=yuv420p,scale=1920:1080",
-        "-c:v",
-        "libx264",
-        "-movflags",
-        "+faststart",
-        "-pix_fmt",
-        "yuv420p",
-        str(VIDEO_PATH),
-    ]
-    subprocess.run(cmd, check=True)
-    print(f"Wrote {VIDEO_PATH}")
+    asyncio.run(build_async())
 
 
 if __name__ == "__main__":

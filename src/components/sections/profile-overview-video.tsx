@@ -13,8 +13,8 @@ export function ProfileOverviewVideo() {
             Experience & skills walkthrough
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ivory/80 sm:text-base">
-            A slide-based walkthrough of my Salesforce QA career—employers, platforms, certifications, and
-            open-source QA tools—with your professional headshot and project imagery.
+            ~3½ minute voiced walkthrough: introduction, career journey with employer logos, skills,
+            certifications, open-source work, and how to connect—with on-screen visuals from this portfolio.
           </p>
           <p className="mt-4 text-xs text-ivory/60">
             Regenerate anytime:{" "}
