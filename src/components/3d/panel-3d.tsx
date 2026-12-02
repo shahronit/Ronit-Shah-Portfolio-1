@@ -21,6 +21,8 @@ type Panel3DProps = {
   revealDelay?: number;
   /** Disable scroll entrance */
   reveal?: boolean;
+  /** When false, skip 3D tilt (better for nested links / hit targets) */
+  enableTilt?: boolean;
 };
 
 const depthShadow = {
@@ -37,6 +39,7 @@ export function Panel3D({
   depth = "md",
   revealDelay = 0,
   reveal = true,
+  enableTilt = true,
 }: Panel3DProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -46,7 +49,7 @@ export function Panel3D({
 
   const onMove = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
-      if (reduce || !ref.current) return;
+      if (reduce || !enableTilt || !ref.current) return;
       const rect = ref.current.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width - 0.5;
       const py = (e.clientY - rect.top) / rect.height - 0.5;
@@ -56,7 +59,7 @@ export function Panel3D({
         `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(12px)`
       );
     },
-    [reduce, tilt]
+    [reduce, enableTilt, tilt]
   );
 
   const reset = useCallback(() => {
@@ -67,11 +70,12 @@ export function Panel3D({
     <>
       <div
         className={cn(
-          "rounded-2xl border border-charcoal/10 bg-white transition-[transform,box-shadow] duration-300 ease-out will-change-transform group-hover/panel:shadow-[0_24px_64px_-24px_rgba(112,71,235,0.35)]",
+          "rounded-2xl border border-charcoal/10 bg-white transition-[transform,box-shadow] duration-300 ease-out group-hover/panel:shadow-[0_24px_64px_-24px_rgba(112,71,235,0.35)]",
+          enableTilt && tilt > 0 && "will-change-transform",
           depthShadow[depth],
           innerClassName
         )}
-        style={{ transform }}
+        style={enableTilt && tilt > 0 ? { transform } : undefined}
       >
         {children}
       </div>
