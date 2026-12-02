@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile, education, awards } from "@/content/profile";
 import { buildMetadata } from "@/lib/seo";
 
@@ -15,6 +16,16 @@ export default function AboutPage() {
         <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
           Quality engineered for the Salesforce stack
         </h1>
+        <figure className="mt-10 overflow-hidden rounded-2xl border border-charcoal/10">
+          <Image
+            src={profile.profileImage}
+            alt={`${profile.fullName}, professional headshot`}
+            width={682}
+            height={1024}
+            className="h-auto w-full max-h-[420px] object-cover object-top"
+            sizes="(max-width: 768px) 100vw, 672px"
+          />
+        </figure>
         <div className="mt-8 space-y-4 text-lg leading-relaxed text-charcoal/90">
           {profile.summaryNarrative.split("\n\n").map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>

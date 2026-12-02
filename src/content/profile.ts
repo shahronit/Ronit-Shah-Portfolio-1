@@ -17,6 +17,7 @@ My focus is simple: make quality visible, traceable, and repeatable so stakehold
   linkedIn: "https://www.linkedin.com/in/ronitshah20",
   github: "https://github.com/shahronit",
   resumePath: "/documents/Ronit-Shah-Resume.pdf",
+  profileImage: "/images/profile/ronit-shah-headshot.jpg",
   languages: ["English", "Hindi", "Gujarati", "Marathi"],
   hobbies: [],
 };

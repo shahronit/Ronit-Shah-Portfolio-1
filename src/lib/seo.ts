@@ -29,6 +29,7 @@ export function buildMetadata({ title, description, path }: PageSeo): Metadata {
       url: absoluteUrl(path),
       type: "website",
       siteName: profile.fullName,
+      images: [{ url: absoluteUrl(profile.profileImage), alt: profile.fullName }],
     },
     twitter: {
       card: "summary_large_image",

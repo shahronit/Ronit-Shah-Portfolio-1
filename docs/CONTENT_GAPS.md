@@ -6,7 +6,7 @@ Items missing from the resume that block richer case studies or galleries. **Do 
 
 | Gap | Notes |
 | --- | --- |
-| Professional headshot | Hero uses typographic panel only |
+| Professional headshot | Added at `public/images/profile/ronit-shah-headshot.jpg` |
 | Client / project names under NDA | Employers named; no end-customer logos |
 | Test artifacts, dashboards, screenshots | Typographic covers only |
 | Credential verification URLs | Certifications listed without badge images |

@@ -15,6 +15,7 @@ export type Profile = {
   linkedIn: string;
   github: string;
   resumePath: string;
+  profileImage: string;
   languages: string[];
   hobbies: string[];
 };

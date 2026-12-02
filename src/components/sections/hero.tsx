@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
       <AnimatedBackdrop />
-      <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div className="reveal">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-violet">
             {profile.designation}
@@ -55,21 +55,19 @@ export function HeroSection() {
             </a>
           </div>
         </div>
-        <div className="reveal-delay relative aspect-[4/5] max-h-[420px] w-full overflow-hidden rounded-2xl border border-charcoal/10 bg-gradient-to-br from-violet/20 via-ivory to-lime/35 p-8 lg:max-h-none">
-          <Image
-            src="/images/graphics/salesforce-cloud.svg"
-            alt=""
-            width={120}
-            height={80}
-            className="absolute right-6 top-6 opacity-90"
-          />
-          <div className="flex h-full flex-col justify-between">
-            <p className="font-heading text-5xl font-bold text-charcoal/90 sm:text-6xl">
-              7×
-            </p>
-            <div>
-              <p className="text-sm text-muted">Salesforce certified</p>
-              <p className="mt-2 font-heading text-2xl text-violet">Playwright · Selenium</p>
+        <div className="reveal-delay relative mx-auto w-full max-w-md lg:max-w-none">
+          <div className="relative aspect-[3/4] max-h-[520px] w-full overflow-hidden rounded-2xl border border-charcoal/10 shadow-xl shadow-violet/10">
+            <Image
+              src={profile.profileImage}
+              alt={`${profile.fullName}, professional headshot`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 90vw, 420px"
+              className="object-cover object-top"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent p-6 pt-16">
+              <p className="font-heading text-lg font-semibold text-ivory">{profile.fullName}</p>
+              <p className="mt-1 text-sm text-lime">7× Salesforce certified · ISTQB</p>
             </div>
           </div>
         </div>
