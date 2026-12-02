@@ -4,7 +4,9 @@ export type DateRange = {
 };
 
 export type Profile = {
-  /** Site header wordmark (e.g. stylized caps) */
+  /** Public site title (header, Open Graph site name) */
+  siteLabel: string;
+  /** Legacy wordmark; optional accent */
   brandMark: string;
   fullName: string;
   designation: string;

@@ -19,7 +19,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = buildMetadata({
-  title: profile.fullName,
+  title: profile.siteLabel,
   description: profile.valueProposition,
   path: "/",
 });

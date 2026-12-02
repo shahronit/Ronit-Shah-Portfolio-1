@@ -33,9 +33,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="font-heading text-xs font-semibold tracking-[0.14em] text-charcoal transition-opacity hover:opacity-80 sm:text-sm"
+          className="font-heading text-sm font-semibold tracking-tight text-charcoal transition-opacity hover:opacity-80 sm:text-base"
         >
-          {profile.brandMark}
+          {profile.siteLabel}
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">

@@ -18,7 +18,9 @@ type PageSeo = {
 
 export function buildMetadata({ title, description, path }: PageSeo): Metadata {
   const fullTitle =
-    path === "/" ? `${profile.fullName} — ${profile.designation}` : `${title} — ${profile.fullName}`;
+    path === "/"
+      ? `${profile.siteLabel} — ${profile.designation}`
+      : `${title} — ${profile.siteLabel}`;
   return {
     title: fullTitle,
     description,
@@ -28,7 +30,7 @@ export function buildMetadata({ title, description, path }: PageSeo): Metadata {
       description,
       url: absoluteUrl(path),
       type: "website",
-      siteName: profile.fullName,
+      siteName: profile.siteLabel,
       images: [{ url: absoluteUrl(profile.profileImage), alt: profile.fullName }],
     },
     twitter: {
