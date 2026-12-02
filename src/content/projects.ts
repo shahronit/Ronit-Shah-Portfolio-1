@@ -1,6 +1,6 @@
 import type { PortfolioProject } from "@/types";
 
-const cover = (slug: string) => `/images/work-covers/${slug}.svg`;
+const cover = (slug: string) => `/images/work-covers/${slug}.jpg`;
 
 export const projects: PortfolioProject[] = [
   {
