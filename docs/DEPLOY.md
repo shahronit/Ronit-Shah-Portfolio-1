@@ -12,7 +12,9 @@ The service binds `0.0.0.0:$PORT` via `npm start` (see `package.json`).
 
 ## Option B — Cursor published app
 
-From the agent chat, use **Publish** for a Cursor-hosted deployment (private, team, or public per your choice).
+From the agent chat (Cursor desktop or [cursor.com](https://cursor.com)), use **Publish** when the button is visible.
+
+If you **do not see Publish** (Slack and some clients hide it), use [PUBLISH.md](./PUBLISH.md) — **Vercel one-click** or **Render Blueprint** from GitHub.
 
 ## Option C — Any Node host
 

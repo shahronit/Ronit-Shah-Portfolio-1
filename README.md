@@ -32,7 +32,13 @@ Open [http://localhost:3847](http://localhost:3847).
 
 ## Production
 
-See [docs/DEPLOY.md](docs/DEPLOY.md). Quick path: apply **`render.yaml`** on [Render](https://render.com) from **Ronit-Shah-Portfolio-1** on GitHub.
+**No Cursor Publish button?** Use [docs/PUBLISH.md](docs/PUBLISH.md).
+
+| Host | Action |
+| --- | --- |
+| **Vercel** | [Deploy from GitHub](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshahronit%2FRonit-Shah-Portfolio-1&project-name=ronit-shah-portfolio) |
+| **Render** | [docs/DEPLOY.md](docs/DEPLOY.md) — apply **`render.yaml`** on repo **Ronit-Shah-Portfolio-1** |
+| **Cursor Apps** | Publish from desktop / cursor.com when the control is shown |
 
 ## Publish to GitHub (`shahronit`)
 
