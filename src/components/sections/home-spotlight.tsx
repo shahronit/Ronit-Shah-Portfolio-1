@@ -33,7 +33,7 @@ export function HomeSpotlight() {
               Essentials at a glance
             </h2>
             <p className="mt-2 max-w-xl text-muted">
-              Proof points and three flagship repos—everything else lives behind the tabs above.
+              Proof points and three flagship repos—deeper dives live under Experience, Work, and Expertise.
             </p>
           </div>
           <a

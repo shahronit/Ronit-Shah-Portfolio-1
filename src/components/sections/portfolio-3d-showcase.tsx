@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Panel3D } from "@/components/3d/panel-3d";
-import { siteNav } from "@/lib/site-nav";
 
 const chapters = [
   {
@@ -64,11 +63,11 @@ export function Portfolio3DShowcase() {
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-lime">3D portfolio</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
-            One home screen. Six depth layers. Everything else is a tab away.
+            Six depth layers—pick a chapter below
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ivory/78">
-            {profile.headline} Hover any panel for parallax depth, then open the chapter that matters—work
-            history, skills, repos, or contact.
+            {profile.headline} Use the header to jump anywhere; these panels are the story arc from intro to
+            contact.
           </p>
         </div>
 
@@ -96,35 +95,7 @@ export function Portfolio3DShowcase() {
             </li>
           ))}
         </ul>
-
-        <QuickLinkRibbon />
       </div>
     </section>
-  );
-}
-
-function QuickLinkRibbon() {
-  const links = siteNav.filter((n) => n.href !== "/");
-  return (
-    <Panel3D
-      className="mt-12"
-      depth="md"
-      tilt={3}
-      innerClassName="border-ivory/10 bg-ivory/5 p-6 sm:p-8"
-    >
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-ivory/55">Quick links</p>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {links.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className="inline-flex rounded-full border border-ivory/20 bg-charcoal/40 px-4 py-2 text-sm text-ivory transition-colors hover:border-lime/40 hover:bg-charcoal/70"
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Panel3D>
   );
 }
