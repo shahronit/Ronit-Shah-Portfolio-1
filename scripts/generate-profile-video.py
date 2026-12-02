@@ -279,7 +279,7 @@ def draw_opensource() -> Image.Image:
         "Permission Set Intelligence — read-only audits",
         "API Testing Agent · UTAM AI Agent · LayerLens",
         "Accessibility, performance, and voice QA agents",
-        "10 public repositories on this portfolio",
+        "Nine public repositories on this portfolio",
     ]
     draw_bullets(d, tools, 80, 230, 30, 50)
     return img
@@ -363,7 +363,7 @@ SLIDES: list[Slide] = [
             "I don't only test products—I ship tooling. "
             "On GitHub at shahronit you'll find Salesforce Q A Studio, permission intelligence, API and U T A M agents, LayerLens, "
             "and accessibility, performance, and voice Q A utilities. "
-            "Ten public repositories are wired into this portfolio for evidence, not claims."
+            "Nine public repositories are wired into this portfolio for evidence, not claims."
         ),
         "opensource",
     ),

@@ -30,7 +30,7 @@ Credentials matter when stakeholders need trust fast. Seven Salesforce certifica
 ## Slide 5 — Open source
 **File:** `05_05-opensource.m4a`
 
-I don't only test products—I ship tooling. On GitHub at shahronit you'll find Salesforce Q A Studio, permission intelligence, API and U T A M agents, LayerLens, and accessibility, performance, and voice Q A utilities. Ten public repositories are wired into this portfolio for evidence, not claims.
+I don't only test products—I ship tooling. On GitHub at shahronit you'll find Salesforce Q A Studio, permission intelligence, API and U T A M agents, LayerLens, and accessibility, performance, and voice Q A utilities. Nine public repositories are wired into this portfolio for evidence, not claims.
 
 ## Slide 6 — Connect
 **File:** `06_06-connect.m4a`

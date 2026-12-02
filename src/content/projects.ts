@@ -231,32 +231,6 @@ export const projects: PortfolioProject[] = [
     ],
     featured: true,
   },
-  {
-    slug: "magento-automation",
-    name: "Magento Automation",
-    clientOrBrand: "Repo · magento-automation",
-    category: "E-commerce",
-    period: { start: "2023-01", end: "present" },
-    coverLabel: "Magento",
-    coverImage: cover("magento-automation"),
-    githubRepo: "shahronit/magento-automation",
-    objective:
-      "Automation helpers for Magento storefront and checkout flows—supporting e-commerce regression practice.",
-    channels: ["Magento", "Test automation", "E-commerce QA"],
-    contribution: ["Reusable automation assets for catalog and checkout validation."],
-    outcomes: [],
-    sections: [
-      {
-        id: "what-it-is",
-        title: "What it is",
-        body: [
-          "Public automation repo aligned with Salesforce-integrated e-commerce QA experience at Tech Mahindra.",
-          "Useful reference for catalog, cart, and checkout regression patterns.",
-        ],
-      },
-    ],
-    featured: true,
-  },
 ];
 
 export function getProjectBySlug(slug: string): PortfolioProject | undefined {
@@ -267,5 +241,4 @@ export const projectCategories = [
   "Test Automation",
   "AI & QA Innovation",
   "Web & ERP",
-  "E-commerce",
 ] as const;

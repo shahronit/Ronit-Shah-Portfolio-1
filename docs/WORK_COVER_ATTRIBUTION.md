@@ -18,4 +18,3 @@ cd public/images/work-covers
 | ai-performance-agent.jpg | Business metrics |
 | accessibility-voice-scanner.jpg | Podcast / voice mic |
 | coal-erp-web.jpg | Logistics / warehouse |
-| magento-automation.jpg | Retail payment / commerce |

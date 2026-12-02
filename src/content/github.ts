@@ -97,16 +97,6 @@ export const githubRepos: GithubRepoMeta[] = [
     stars: 0,
     forks: 0,
     updatedAt: "2026-04-06T00:28:12Z"
-  },
-  {
-    fullName: "shahronit/magento-automation",
-    name: "magento-automation",
-    url: "https://github.com/shahronit/magento-automation",
-    description: null,
-    language: null,
-    stars: 0,
-    forks: 0,
-    updatedAt: "2025-04-19T05:10:55Z"
   }
 ];
 

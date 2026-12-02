@@ -26,7 +26,7 @@ const chapters: readonly Chapter[] = [
   {
     step: "04",
     title: "Selected work",
-    summary: "Ten public GitHub repos as case studies—agents, studio tooling, and regression kits.",
+    summary: "Nine public GitHub repos as case studies—agents, studio tooling, and regression kits.",
     href: "/work",
     accent: "from-charcoal via-violet/60 to-charcoal",
   },

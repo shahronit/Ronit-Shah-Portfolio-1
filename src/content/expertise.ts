@@ -57,7 +57,7 @@ export const expertise: ExpertiseCard[] = [
     ],
     value: "Shortens regression cycles without sacrificing signal.",
     tools: ["Playwright", "Selenium", "Java"],
-    relatedProjectSlugs: ["utam-ai-agent", "magento-automation"],
+    relatedProjectSlugs: ["utam-ai-agent", "salesforce-qa-studio"],
   },
   {
     id: "qa-leadership",
