@@ -3,7 +3,8 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Selected Work",
-  description: "Portfolio and case studies from Siddharth Shah — WeBridgify, Kosmonk, and freelance brands.",
+  description:
+    "Salesforce QA programs and innovation work from Ronit N. Shah — Astound, Tech Mahindra, automation initiatives.",
   path: "/work",
 });
 
@@ -15,8 +16,8 @@ export default function WorkPage() {
           Selected work
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Filter by category. Typographic covers stand in for campaign assets until you supply
-          licensed creative files.
+          Filter by category. Typographic covers stand in until you add sanitized test artifacts or
+          diagrams you are cleared to share.
         </p>
         <div className="mt-12">
           <WorkGrid />

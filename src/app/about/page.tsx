@@ -1,4 +1,4 @@
-import { profile, education } from "@/content/profile";
+import { profile, education, awards } from "@/content/profile";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -13,7 +13,7 @@ export default function AboutPage() {
       <div className="mx-auto max-w-3xl">
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-violet">About</p>
         <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-          Strategy, storytelling, and show-day execution
+          Quality engineered for the Salesforce stack
         </h1>
         <div className="mt-8 space-y-4 text-lg leading-relaxed text-charcoal/90">
           {profile.summaryNarrative.split("\n\n").map((para) => (
@@ -26,11 +26,9 @@ export default function AboutPage() {
             {education.map((entry) => (
               <li key={entry.course + entry.period} className="py-6">
                 <p className="font-medium">{entry.course}</p>
-                <p className="text-sm text-muted">
-                  {entry.institute} · {entry.board}
-                </p>
+                <p className="text-sm text-muted">{entry.institute}</p>
                 <p className="mt-1 text-sm">
-                  {entry.period} · Score: {entry.score}
+                  {entry.period}
                   {entry.specialization ? ` · ${entry.specialization}` : ""}
                 </p>
               </li>
@@ -38,10 +36,20 @@ export default function AboutPage() {
           </ul>
         </section>
         <section className="mt-12">
-          <h2 className="font-heading text-2xl font-semibold">Beyond the desk</h2>
-          <p className="mt-3 text-muted">
-            Languages: {profile.languages.join(", ")}. Interests: {profile.hobbies.join(", ")}.
-          </p>
+          <h2 className="font-heading text-2xl font-semibold">Awards</h2>
+          <ul className="mt-6 space-y-4">
+            {awards.map((award) => (
+              <li key={award.title} className="rounded-xl border border-charcoal/10 p-5">
+                <p className="font-medium">{award.title}</p>
+                <p className="text-sm text-violet">{award.organization}</p>
+                <p className="mt-1 text-sm text-muted">{award.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="mt-12">
+          <h2 className="font-heading text-2xl font-semibold">Languages</h2>
+          <p className="mt-3 text-muted">{profile.languages.join(" · ")}</p>
         </section>
       </div>
     </div>

@@ -16,6 +16,7 @@ export function HeroSection() {
             {profile.headline}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted">{profile.valueProposition}</p>
+          <p className="mt-2 text-sm text-muted">{profile.location}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/work"
@@ -46,11 +47,11 @@ export function HeroSection() {
         <div className="reveal-delay relative aspect-[4/5] max-h-[420px] w-full overflow-hidden rounded-2xl border border-charcoal/10 bg-gradient-to-br from-violet/15 via-ivory to-lime/30 p-8 lg:max-h-none">
           <div className="flex h-full flex-col justify-between">
             <p className="font-heading text-5xl font-bold text-charcoal/90 sm:text-6xl">
-              {profile.fullName.split(" ")[0]}
+              Salesforce
             </p>
             <div>
-              <p className="text-sm text-muted">MBA Marketing · NBS</p>
-              <p className="mt-2 font-heading text-2xl text-violet">Social × Events</p>
+              <p className="text-sm text-muted">QA · Automation · Leadership</p>
+              <p className="mt-2 font-heading text-2xl text-violet">7× certified</p>
             </div>
           </div>
         </div>

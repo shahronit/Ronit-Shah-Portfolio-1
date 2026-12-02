@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { calculateMarketingTenure } from "@/lib/experience";
+import { calculateQaTenure } from "@/lib/experience";
 
-describe("calculateMarketingTenure", () => {
-  it("returns 12 months overlap-adjusted as of Dec 2026", () => {
-    const result = calculateMarketingTenure(new Date("2026-12-03"));
-    expect(result.totalMonths).toBe(12);
-    expect(result.label).toContain("12");
+describe("calculateQaTenure", () => {
+  it("returns continuous employment months as of Dec 2026", () => {
+    const result = calculateQaTenure(new Date("2026-12-03"));
+    expect(result.totalMonths).toBe(75);
+    expect(result.label).toContain("75");
   });
 });

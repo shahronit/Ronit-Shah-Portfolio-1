@@ -1,11 +1,15 @@
 import { impactMetrics } from "@/content/profile";
-import { calculateMarketingTenure } from "@/lib/experience";
+import { calculateQaTenure } from "@/lib/experience";
 
 export function ImpactMetricsSection() {
-  const tenure = calculateMarketingTenure();
+  const tenure = calculateQaTenure();
   const metrics = impactMetrics.map((m) =>
-    m.label === "Client-facing marketing"
-      ? { ...m, value: String(tenure.totalMonths), detail: tenure.label }
+    m.label === "Software testing experience"
+      ? {
+          ...m,
+          value: tenure.totalMonths >= 72 ? "6+" : String(Math.floor(tenure.totalMonths / 12)),
+          detail: `${tenure.label} (overlap-adjusted, Dec 2026)`,
+        }
       : m
   );
 
@@ -16,7 +20,7 @@ export function ImpactMetricsSection() {
           Proof, not guesswork
         </h2>
         <p className="mt-3 max-w-2xl text-ivory/70">
-          Every number below maps to the resume — no invented ROAS, budgets, or client logos.
+          Metrics trace directly to the resume—no invented test counts, defect rates, or client logos.
         </p>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {metrics.map((metric) => (

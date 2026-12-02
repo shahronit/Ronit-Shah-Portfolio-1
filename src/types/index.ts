@@ -9,6 +9,7 @@ export type Profile = {
   headline: string;
   valueProposition: string;
   summaryNarrative: string;
+  location: string;
   email: string;
   phone: string;
   linkedIn: string;
@@ -24,6 +25,12 @@ export type EducationEntry = {
   board: string;
   score: string;
   period: string;
+};
+
+export type Award = {
+  title: string;
+  organization: string;
+  description: string;
 };
 
 export type ExperienceEntry = {
@@ -47,11 +54,10 @@ export type ExpertiseCard = {
 };
 
 export type ProjectCategory =
-  | "Social Media Campaigns"
-  | "Brand Campaigns"
-  | "Content Creation"
-  | "Entrepreneurship"
-  | "Freelance";
+  | "Salesforce QA"
+  | "Test Automation"
+  | "AI & QA Innovation"
+  | "Leadership";
 
 export type CaseStudySection = {
   id: string;
@@ -93,7 +99,7 @@ export type ImpactMetric = {
 
 export type InquiryType =
   | "Full-Time Opportunity"
-  | "Freelance Project"
-  | "Brand Collaboration"
-  | "Marketing Consultation"
+  | "Contract / Consulting"
+  | "Salesforce QA Engagement"
+  | "Test Automation Consultation"
   | "General Inquiry";

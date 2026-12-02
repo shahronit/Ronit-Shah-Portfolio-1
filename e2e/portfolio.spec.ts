@@ -2,20 +2,20 @@ import { test, expect } from "@playwright/test";
 
 test("home loads and navigates to work", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Campaigns people watch/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Traceable quality/);
   await page.getByRole("link", { name: /View my work/i }).first().click();
   await expect(page).toHaveURL(/\/work/);
 });
 
 test("case study page renders", async ({ page }) => {
-  await page.goto("/work/webridgify");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("WeBridgify");
+  await page.goto("/work/astound-salesforce-multicloud");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Multicloud/);
 });
 
 test("resume download link is present", async ({ page }) => {
   await page.goto("/experience");
   const download = page.getByRole("link", { name: /Download PDF/i });
-  await expect(download).toHaveAttribute("href", /Siddharth-Shah-Resume\.pdf/);
+  await expect(download).toHaveAttribute("href", /Ronit-Shah-Resume\.pdf/);
 });
 
 test("contact form validation", async ({ page }) => {

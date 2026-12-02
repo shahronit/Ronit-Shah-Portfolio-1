@@ -19,7 +19,8 @@ export default function HomePage() {
                 Selected work
               </h2>
               <p className="mt-2 max-w-xl text-muted">
-                Real clients and competition builds — case studies include only verified facts.
+                Salesforce programs, automation, and innovation initiatives—case studies use verified
+                resume facts only.
               </p>
             </div>
             <Link

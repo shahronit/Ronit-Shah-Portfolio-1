@@ -2,21 +2,53 @@ import type { Certification } from "@/types";
 
 export const certifications: Certification[] = [
   {
-    name: "Prompt Engineering Course: Master AI Prompts with Hands-On Practice",
-    authority: "FreeAcademy.ai",
-    description:
-      "Prompt design, AI interaction techniques, and practical engineering for ChatGPT and other LLMs.",
+    name: "Salesforce Certified Business Analyst",
+    authority: "Salesforce",
+    description: "Business analysis on the Salesforce platform.",
   },
   {
-    name: "Digital Marketing Certification",
-    authority: "HubSpot Academy",
-    description:
-      "Digital channels, customer journey mapping, campaign planning, social media marketing, and analytics fundamentals.",
+    name: "Salesforce Certified Platform Administrator I",
+    authority: "Salesforce",
+    description: "Core platform administration and configuration.",
   },
   {
-    name: "Mastering MS Excel",
-    authority: "Skill Nation",
-    description:
-      "Advanced functions, data analysis, pivot tables, lookups, and interactive dashboards.",
+    name: "Salesforce Certified Platform Foundation",
+    authority: "Salesforce",
+    description: "Foundational Salesforce platform knowledge.",
+  },
+  {
+    name: "Salesforce Certified Experience Cloud Consultant",
+    authority: "Salesforce",
+    description: "Experience Cloud consulting credential.",
+  },
+  {
+    name: "Salesforce Certified Agentforce Specialist",
+    authority: "Salesforce",
+    description: "Agentforce specialist certification.",
+  },
+  {
+    name: "Salesforce Certified Agentforce Sales Consultant (formerly Sales Cloud Consultant)",
+    authority: "Salesforce",
+    description: "Sales Cloud / Agentforce sales consulting.",
+  },
+  {
+    name: "Salesforce Certified Agentforce Service Consultant (formerly Service Cloud Consultant)",
+    authority: "Salesforce",
+    description: "Service Cloud / Agentforce service consulting.",
+  },
+  {
+    name: "ISTQB Foundation Level",
+    authority: "ISTQB",
+    description: "Foundation level software testing certification.",
+  },
+  {
+    name: "Claude Certified Architect – Foundations",
+    authority: "Anthropic",
+    description: "Foundations certification listed on resume.",
+  },
+  {
+    name: "Google AI Professional Certified",
+    authority: "Google",
+    description: "AI professional certification listed on resume.",
   },
 ];

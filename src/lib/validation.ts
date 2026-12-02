@@ -2,9 +2,9 @@ import { z } from "zod";
 
 export const inquiryTypes = [
   "Full-Time Opportunity",
-  "Freelance Project",
-  "Brand Collaboration",
-  "Marketing Consultation",
+  "Contract / Consulting",
+  "Salesforce QA Engagement",
+  "Test Automation Consultation",
   "General Inquiry",
 ] as const;
 

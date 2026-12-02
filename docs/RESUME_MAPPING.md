@@ -1,21 +1,18 @@
 # Resume mapping
 
-Source: `public/documents/Siddharth-Shah-Resume.pdf`
+Source: `public/documents/Ronit-Shah-Resume.pdf` (Shah_Ronit_Resume_Updated_30-11-2026)
 
 | Resume section | Content file / UI surface |
 | --- | --- |
-| Name, email, phone, LinkedIn | `src/content/profile.ts`, header/footer/contact |
+| Name, contact, LinkedIn, location | `src/content/profile.ts`, header/footer/contact |
 | Profile summary | `profile.summaryNarrative`, About page |
-| Academic details | `profile.education`, About page |
-| Core skills | `src/content/expertise.ts` |
-| Technical proficiency | `src/content/tools.ts`, Expertise page |
-| Digifinity internship | `experience.ts` id `digifinity` |
-| Kosmonk role | `experience.ts`, project `kosmonk-social` |
-| Business Bazigar / WeBridgify | `experience.ts`, project `webridgify` |
-| Freelance clients | `experience.ts`, projects + `freelance-reel-growth` |
-| View metrics (10K+, 500K+) | `freelance-reel-growth` outcomes only |
-| Position of responsibility | `experience.ts` cultural + garba |
-| Certifications | `certifications.ts` |
-| Volunteer entries | `experience.ts` volunteer ids |
-| Hobbies, languages | `profile.ts`, About footer section |
-| PDF file | `public/documents/Siddharth-Shah-Resume.pdf` |
+| Skills | `src/content/expertise.ts`, `src/content/tools.ts` |
+| Astound Digital | `experience.ts`, project `astound-salesforce-multicloud`, `mcp-playwright-lightning` |
+| Tech Mahindra | `experience.ts`, project `tech-mahindra-salesforce-ecommerce`, awards |
+| Lodestone | `experience.ts` |
+| AI initiatives | `projects.ts` innovation slugs |
+| Education | `profile.education` |
+| Certificates | `certifications.ts` |
+| Awards | `profile.awards`, About page |
+| Languages | `profile.languages` |
+| PDF file | `public/documents/Ronit-Shah-Resume.pdf` |

@@ -5,7 +5,8 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Expertise",
-  description: "Marketing expertise derived from Siddharth Shah's resume — strategy, content, events, and tools.",
+  description:
+    "Salesforce QA expertise for Ronit N. Shah — platform testing, automation, integrations, and leadership.",
   path: "/expertise",
 });
 
@@ -15,8 +16,8 @@ export default function ExpertisePage() {
       <div className="mx-auto max-w-6xl">
         <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">Expertise</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Capabilities grounded in agency work, entrepreneurship, freelance delivery, and campus
-          production — no filler categories.
+          Skills drawn from the resume—Salesforce clouds, STLC discipline, API validation, and
+          automation.
         </p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {expertise.map((card) => (
@@ -40,7 +41,7 @@ export default function ExpertisePage() {
         </div>
         <section className="mt-20">
           <h2 className="font-heading text-2xl font-semibold">Tools & technology</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {toolCategories.map((cat) => (
               <div key={cat.category} className="rounded-xl border border-charcoal/10 p-5">
                 <p className="text-sm font-medium">{cat.category}</p>

@@ -2,15 +2,25 @@ import type { ToolCategory } from "@/types";
 
 export const toolCategories: ToolCategory[] = [
   {
-    category: "Creative & design",
-    tools: ["CapCut", "Canva"],
+    category: "Salesforce & domains",
+    tools: [
+      "Sales Cloud",
+      "Service Cloud",
+      "Experience Cloud",
+      "B2B Commerce / SFCC",
+      "Field Service Lightning",
+    ],
   },
   {
-    category: "Productivity & analysis",
-    tools: ["Microsoft Excel", "Microsoft Office"],
+    category: "Test management",
+    tools: ["Jira", "TestRail", "Zephyr", "Xray"],
   },
   {
-    category: "AI & workflow",
-    tools: ["ChatGPT", "AI tools (general)"],
+    category: "Automation & APIs",
+    tools: ["Playwright", "Selenium (Java)", "Postman", "GraphQL", "SQL"],
+  },
+  {
+    category: "Methods",
+    tools: ["Agile / Scrum", "SDLC", "STLC", "BDD"],
   },
 ];

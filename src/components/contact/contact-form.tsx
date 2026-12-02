@@ -109,7 +109,7 @@ export function ContactForm() {
           required
           rows={5}
           className="mt-1.5"
-          placeholder="Tell me about the brand, timeline, and what success looks like."
+          placeholder="Share the Salesforce org, timeline, and quality goals."
         />
       </div>
 

@@ -6,7 +6,8 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Experience",
-  description: "Professional experience timeline for Siddharth Shah — internships, agency work, events, and volunteer roles.",
+  description:
+    "Professional experience for Ronit N. Shah — Astound Digital, Tech Mahindra, and Lodestone Software Services.",
   path: "/experience",
 });
 
@@ -18,11 +19,11 @@ export default function ExperiencePage() {
           Experience
         </h1>
         <p className="mt-4 text-lg text-muted">
-          A chronological view of marketing roles, entrepreneurship, and campus production leadership.
+          Salesforce QA, e-commerce integrations, and QA leadership across enterprise delivery.
         </p>
         <div className="mt-8 rounded-2xl border border-charcoal/10 bg-lime/20 p-6">
           <p className="font-medium">Resume</p>
-          <p className="mt-1 text-sm text-muted">Download or preview the latest PDF.</p>
+          <p className="mt-1 text-sm text-muted">Download or preview the latest PDF (30 Nov 2026).</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
               href={profile.resumePath}

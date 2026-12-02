@@ -5,7 +5,7 @@ import path from "node:path";
 
 const pdfPath =
   process.argv[2] ??
-  path.join(process.cwd(), "public/documents/Siddharth-Shah-Resume.pdf");
+  path.join(process.cwd(), "public/documents/Ronit-Shah-Resume.pdf");
 const snapshotPath = path.join(process.cwd(), "scripts/.resume-snapshot.txt");
 
 function extractText(file) {

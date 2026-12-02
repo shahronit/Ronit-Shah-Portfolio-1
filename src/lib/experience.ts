@@ -1,12 +1,7 @@
 import { experience } from "@/content/experience";
 import type { DateRange } from "@/types";
 
-const MARKETING_ROLE_IDS = new Set([
-  "freelance-social",
-  "kosmonk",
-  "business-bazigar",
-  "digifinity",
-]);
+const QA_EMPLOYMENT_IDS = new Set(["lodestone", "tech-mahindra", "astound"]);
 
 function parseMonth(value: string): number {
   const [year, month] = value.split("-").map(Number);
@@ -32,12 +27,9 @@ export type MergedTenure = {
   label: string;
 };
 
-/**
- * Merge overlapping marketing tenure windows (Digifinity, WeBridgify, Kosmonk, freelance).
- */
-export function calculateMarketingTenure(asOf: Date = new Date("2026-12-03")): MergedTenure {
+export function calculateQaTenure(asOf: Date = new Date("2026-12-03")): MergedTenure {
   const ranges = experience
-    .filter((e) => MARKETING_ROLE_IDS.has(e.id))
+    .filter((e) => QA_EMPLOYMENT_IDS.has(e.id))
     .map((e) => e.period);
 
   const intervals = ranges
@@ -80,7 +72,7 @@ export function calculateMarketingTenure(asOf: Date = new Date("2026-12-03")): M
 
   return {
     totalMonths: mergedMonths,
-    label: `${mergedMonths} months of client-facing marketing work`,
+    label: `${mergedMonths} months of professional QA experience`,
   };
 }
 
@@ -103,3 +95,6 @@ export function formatPeriod(range: DateRange): string {
 }
 
 export { rangeToMonths };
+
+/** @deprecated use calculateQaTenure */
+export const calculateMarketingTenure = calculateQaTenure;

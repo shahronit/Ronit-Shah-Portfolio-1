@@ -1,84 +1,84 @@
-import type { EducationEntry, ImpactMetric, Profile } from "@/types";
+import type { Award, EducationEntry, ImpactMetric, Profile } from "@/types";
 
 export const profile: Profile = {
-  fullName: "Siddharth Shah",
-  designation: "Social media strategist & brand storyteller",
-  headline: "Campaigns people watch. Rooms people remember.",
+  fullName: "Ronit N. Shah",
+  designation: "Senior Salesforce QA Engineer | Salesforce QA Consultant",
+  headline: "Traceable quality across every Salesforce release.",
   valueProposition:
-    "I turn briefs into scroll-stopping social stories and live experiences that connect brands with the audiences they need to grow.",
-  summaryNarrative: `I'm Siddharth Shah — an MBA Marketing student at Narayana Business School who works where creativity meets deadlines. From founding WeBridgify in NBS Business Bazigar to managing eight client accounts at Kosmonk and four freelance brands, I've learned to move from insight to execution: campaign ideas, reel scripts, shoot direction, on-camera presence, and polished delivery with editors and designers.
+    "I lead full-cycle Salesforce QA—from requirement analysis and traceable test design through Lightning, Experience Cloud, B2B Commerce, and FSL validation, to production sign-off and AI-assisted regression.",
+  summaryNarrative: `I'm Ronit N. Shah, a Salesforce QA professional based in Ahmedabad with 6+ years in software testing and Salesforce-focused delivery since 2022 across Sales Cloud, Service Cloud, Experience Cloud, B2B Commerce/SFCC, and Field Service Lightning.
 
-My philosophy is simple: understand the brand voice first, then build content people actually want to watch. I've coordinated events for 200+ attendees, led production teams, and grown organic reach on reels that crossed 10K and 500K views — always with real clients, real briefs, and measurable momentum.`,
-  email: "siddharth.mba25@nbs.edu.in",
-  phone: "+919054972891",
-  linkedIn: "https://www.linkedin.com/in/siddharth-shah-32b56725a/",
-  resumePath: "/documents/Siddharth-Shah-Resume.pdf",
-  languages: ["English", "Gujarati", "Hindi", "Marathi"],
-  hobbies: ["Football", "Travelling", "Cricket", "Motorcycling"],
+I combine disciplined STLC execution with hands-on platform validation—workflow rules, integrations, storefront flows, and data reconciliation—alongside QA leadership at scale: growing a delivery team from 2 to 25+ engineers and leading 14 members across concurrent product lines. Seven Salesforce certifications and ISTQB Foundation Level back my work in test planning, API testing, UAT partnership, and MCP-assisted Playwright automation for Lightning regression.
+
+My focus is simple: make quality visible, traceable, and repeatable so stakeholders ship with confidence.`,
+  location: "Ahmedabad, Gujarat, India",
+  email: "ronit.shah2010@gmail.com",
+  phone: "+91 76009 72891",
+  linkedIn: "https://www.linkedin.com/in/ronitshah20",
+  resumePath: "/documents/Ronit-Shah-Resume.pdf",
+  languages: ["English", "Hindi", "Gujarati", "Marathi"],
+  hobbies: [],
 };
 
 export const education: EducationEntry[] = [
   {
-    course: "MBA + PGPCE",
-    specialization: "Marketing",
-    institute: "Narayana Business School",
-    board: "Gujarat Technological University",
-    score: "6.53",
-    period: "Jul 2025 – Jul 2027",
+    course: "Master of Computer Applications (MCA)",
+    institute: "Charotar University of Science & Technology (CHARUSAT)",
+    board: "CHARUSAT",
+    score: "Completed",
+    period: "2020",
   },
   {
-    course: "B.Com Honours",
-    specialization: "Business & Management",
-    institute: "GLS University",
-    board: "Gujarat Law Society",
-    score: "66%",
-    period: "Jul 2022 – Apr 2025",
+    course: "Bachelor of Science — Information Technology (BSc IT)",
+    institute: "K.J. Somaiya College of Science & Commerce, Mumbai",
+    board: "K.J. Somaiya",
+    score: "Completed",
+    period: "2018",
+  },
+];
+
+export const awards: Award[] = [
+  {
+    title: "Pat on Back Award",
+    organization: "Tech Mahindra",
+    description: "Recognized for delivery quality and cross-team coordination.",
   },
   {
-    course: "12th Commerce",
-    institute: "Seventh Day Adventist Higher Secondary School",
-    board: "CISCE (ICSE/ISC)",
-    score: "72.8%",
-    period: "Jul 2021 – Jun 2022",
-  },
-  {
-    course: "10th General Studies",
-    institute: "Podar International School",
-    board: "CISCE (ICSE/ISC)",
-    score: "87.83%",
-    period: "Jul 2019 – Jul 2020",
+    title: "Bravo Award",
+    organization: "Tech Mahindra",
+    description: "Recognized for delivery quality and cross-team coordination.",
   },
 ];
 
 export const impactMetrics: ImpactMetric[] = [
   {
-    label: "Client-facing marketing",
-    value: "12",
-    detail: "Months of overlap-adjusted marketing work (Dec 2026)",
+    label: "Software testing experience",
+    value: "6+",
+    detail: "Years overall (per resume)",
   },
   {
-    label: "Agency client accounts",
-    value: "8",
-    detail: "End-to-end social at Kosmonk IT Pvt. Ltd.",
+    label: "Salesforce QA focus",
+    value: "2022",
+    detail: "Salesforce-focused delivery since 2022",
   },
   {
-    label: "Freelance clients",
-    value: "4",
-    detail: "Graphics & video delivery",
+    label: "Salesforce certifications",
+    value: "7",
+    detail: "Salesforce credentials listed on resume",
   },
   {
-    label: "Reel performance",
-    value: "500K+",
-    detail: "Peak organic views (aggregate freelance practice)",
+    label: "Team scale-up",
+    value: "25+",
+    detail: "QA team growth at Tech Mahindra (from 2) within 1.5 years",
   },
   {
-    label: "Event production",
-    value: "200+",
-    detail: "Attendees on CulComm flagship events",
+    label: "Concurrent leadership",
+    value: "14",
+    detail: "QA members led across two product lines",
   },
   {
-    label: "Bazigar competition",
-    value: "Highest revenue",
-    detail: "WeBridgify at NBS Business Bazigar",
+    label: "ISTQB",
+    value: "Foundation",
+    detail: "ISTQB Foundation Level certified",
   },
 ];
