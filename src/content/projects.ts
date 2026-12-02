@@ -47,7 +47,7 @@ export const projects: PortfolioProject[] = [
     period: { start: "2022-01", end: "2025-05" },
     coverLabel: "Tech Mahindra",
     coverImage: "/images/graphics/salesforce-cloud.svg",
-    brandLogo: "/images/brands/tech-mahindra.svg",
+    brandLogo: "/images/brands/tech-mahindra.png",
     relatedGithubRepos: ["shahronit/magento-automation", "shahronit/Coal-ERP-Web"],
     objective:
       "Lead quality for Salesforce-integrated e-commerce workflows while scaling QA capacity and release discipline.",

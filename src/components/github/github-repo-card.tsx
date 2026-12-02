@@ -1,7 +1,15 @@
 import { ExternalLink, GitFork, Star } from "lucide-react";
+import { getRepoReadme } from "@/lib/readme";
 import type { GithubRepoMeta } from "@/types";
 
 export function GithubRepoCard({ repo }: { repo: GithubRepoMeta }) {
+  const readme = getRepoReadme(repo.fullName);
+  const blurb =
+    readme?.tagline ||
+    readme?.summary?.[0] ||
+    repo.description ||
+    "Open repository on GitHub for implementation details.";
+
   return (
     <a
       href={repo.url}
@@ -15,9 +23,7 @@ export function GithubRepoCard({ repo }: { repo: GithubRepoMeta }) {
         </span>
         <ExternalLink className="size-4 shrink-0 text-muted" />
       </div>
-      <p className="mt-2 flex-1 text-sm text-muted line-clamp-3">
-        {repo.description ?? "Open repository on GitHub for implementation details."}
-      </p>
+      <p className="mt-2 flex-1 text-sm text-muted line-clamp-3">{blurb}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted">
         {repo.language ? (
           <span className="rounded-full bg-violet/10 px-2 py-0.5 text-violet">{repo.language}</span>

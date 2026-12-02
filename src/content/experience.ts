@@ -19,7 +19,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "tech-mahindra",
-    brandLogo: "/images/brands/tech-mahindra.svg",
+    brandLogo: "/images/brands/tech-mahindra.png",
     organization: "Tech Mahindra",
     role: "Senior Test Engineer (QA Lead)",
     period: { start: "2022-01", end: "2025-05" },

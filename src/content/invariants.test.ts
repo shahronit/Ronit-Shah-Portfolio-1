@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { projects } from "@/content/projects";
 import { certifications } from "@/content/certifications";
-import { githubRepos } from "@/content/github";
-import { githubProfile } from "@/content/github";
+import { githubRepos, githubProfile } from "@/content/github";
+import { repoReadmes } from "@/content/repo-readmes";
 
 describe("portfolio content invariants", () => {
   it("uses shahronit as the GitHub profile", () => {
@@ -24,6 +24,18 @@ describe("portfolio content invariants", () => {
       for (const related of project.relatedGithubRepos ?? []) {
         expect(names.has(related)).toBe(true);
       }
+    }
+  });
+
+  it("has synced README entries for mapped GitHub repos", () => {
+    const mapped = new Set<string>();
+    for (const project of projects) {
+      if (project.githubRepo) mapped.add(project.githubRepo);
+      for (const related of project.relatedGithubRepos ?? []) mapped.add(related);
+    }
+    for (const fullName of mapped) {
+      expect(repoReadmes[fullName]).toBeDefined();
+      expect(repoReadmes[fullName]?.missing).not.toBe(true);
     }
   });
 

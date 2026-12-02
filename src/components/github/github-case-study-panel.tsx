@@ -11,7 +11,6 @@ export function GithubCaseStudyPanel({ project }: { project: PortfolioProject })
   const related = project.relatedGithubRepos
     ? getGithubRepos(project.relatedGithubRepos)
   : [];
-
   const showPortfolio = false;
 
   return (

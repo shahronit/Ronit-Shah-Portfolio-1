@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "sync:github": "node scripts/sync-github.mjs"
+    "sync:github": "node scripts/sync-github.mjs",
+    "sync:github-readmes": "node scripts/sync-github-readmes.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

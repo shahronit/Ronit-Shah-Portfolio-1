@@ -6,6 +6,8 @@ import { formatPeriod } from "@/lib/experience";
 import { buildMetadata, creativeWorkJsonLd } from "@/lib/seo";
 import { BrandLogo } from "@/components/brands/brand-logo";
 import { GithubCaseStudyPanel } from "@/components/github/github-case-study-panel";
+import { RepoReadmeContext } from "@/components/github/repo-readme-context";
+import { getReadmesForProject } from "@/lib/readme";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -32,6 +34,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   if (!project) notFound();
 
   const jsonLd = creativeWorkJsonLd(slug);
+  const readmeEntries = getReadmesForProject(project.githubRepo, project.relatedGithubRepos);
 
   return (
     <article className="px-4 py-16 sm:px-6 lg:px-8">
@@ -111,6 +114,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </section>
         ))}
         <GithubCaseStudyPanel project={project} />
+        <RepoReadmeContext entries={readmeEntries} />
       </div>
     </article>
   );

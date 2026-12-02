@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 
+/** Astound + Tech Mahindra logos downloaded from official sites — see docs/BRAND_ASSETS.md */
 const logos = [
-  { src: "/images/brands/astound.svg", alt: "Astound Digital" },
-  { src: "/images/brands/tech-mahindra.svg", alt: "Tech Mahindra" },
-  { src: "/images/brands/lodestone.svg", alt: "Lodestone Software Services" },
+  { src: "/images/brands/astound.svg", alt: "Astound Digital", width: 200, height: 40 },
+  { src: "/images/brands/tech-mahindra.png", alt: "Tech Mahindra", width: 180, height: 50 },
+  { src: "/images/brands/lodestone.svg", alt: "Lodestone Software Services", width: 160, height: 40 },
 ];
 
 export function EmployerLogosSection() {
@@ -18,7 +19,13 @@ export function EmployerLogosSection() {
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-10 md:gap-16">
             {logos.map((logo) => (
               <li key={logo.alt} className="grayscale transition hover:grayscale-0">
-                <Image src={logo.src} alt={logo.alt} width={180} height={48} className="h-10 w-auto" />
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={logo.width}
+                  height={logo.height}
+                  className="h-10 w-auto max-h-12 object-contain"
+                />
               </li>
             ))}
           </ul>
